@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brigade · rotas, swaps and tips for independent restaurants</title>
+<meta name="description" content="Brigade builds next week's rota from your covers forecast, handles shift swaps on staff phones and splits tips fairly under the 2023 Tips Act. For independent restaurants, cafés and bars.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Gab;src:url(assets/fonts/gabarito-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Gab;src:url(assets/fonts/gabarito-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Gol;src:url(assets/fonts/golos-text-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Gol;src:url(assets/fonts/golos-text-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Gol;src:url(assets/fonts/golos-text-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Kode;src:url(assets/fonts/kode-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Kode;src:url(assets/fonts/kode-mono-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--aub:#24152b;--aub2:#331f3d;--aub3:#4a3256;--cream:#fbf6ec;--cream2:#f1eadb;--saf:#f2a516;--chi:#e0452c;--herb:#3f8f5b;--ink:#24152b;--mute:#8a7f8e;--pad:clamp(16px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--aub)}
+body{font-family:Gol,system-ui,sans-serif;font-size:18.5px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden}
+img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+.h{font:800 clamp(40px,5.4vw,84px)/1.0 Gab,sans-serif;letter-spacing:-.025em;margin-bottom:26px}
+.h em{font-style:normal;color:var(--chi)}
+.dark .h em{color:var(--saf)}
+.kick{display:inline-block;font:600 13px/1 Kode;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:30px;background:var(--saf);color:var(--aub);margin-bottom:24px}
+.lede{font-size:clamp(19px,1.55vw,22px);max-width:700px;color:#57475e}
+.dark .lede{color:#cfc3d3}
+.sec{padding:clamp(100px,13vw,190px) var(--pad);position:relative}
+.dark{background:var(--aub);color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 Gol;text-decoration:none;padding:16px 22px;background:var(--chi);color:#fff;border:0;border-radius:40px;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+[data-r]{opacity:0}
+/* header */
+#top{position:fixed;left:0;right:0;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);background:#24152bf0;color:var(--cream);backdrop-filter:blur(8px)}
+#top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+#top .brand img{width:32px;height:32px}
+#top .brand b{font:800 23px/1 Gab;letter-spacing:-.01em}
+#top nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+#top nav a{text-decoration:none;opacity:.8}
+#top .btn{padding:11px 18px;font-size:14px}
+@media(max-width:900px){#top nav{display:none}#top .btn{margin-left:auto}}
+
+/* HERO: the week builds itself */
+#week{height:600vh;position:relative;background:var(--aub)}
+#week .stage{position:sticky;top:0;height:100vh;overflow:hidden;color:var(--cream)}
+#week .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 70% 60%,#4a325688,transparent 70%)}
+.hcopy{position:absolute;left:var(--pad);top:110px;width:min(420px,31vw);z-index:3}
+.hcopy h1{font:800 clamp(40px,5.4vw,80px)/.98 Gab;letter-spacing:-.03em}
+.hcopy h1 em{font-style:normal;color:var(--saf)}
+.hcopy p{margin-top:20px;font-size:18.5px;color:#cfc3d3}
+.steps3{list-style:none;margin-top:30px;font:400 14px/1.4 Kode;color:#9d8fa3}
+.steps3 li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #ffffff1a}
+.steps3 li i{width:10px;height:10px;border-radius:50%;background:#ffffff33;flex:none}
+.steps3 li.on{color:var(--cream)}.steps3 li.on i{background:var(--saf)}
+.appw{position:absolute;left:calc(var(--pad) + min(440px,33vw));right:var(--pad);top:96px;bottom:32px;z-index:2}
+.app{position:absolute;left:0;top:0;width:880px;height:660px;transform-origin:0 0;background:var(--cream);color:var(--ink);border-radius:16px;box-shadow:0 40px 80px #0008;overflow:visible;font-size:13px}
+.app .tb{height:52px;display:flex;align-items:center;gap:12px;padding:0 18px 0 16px;border-bottom:1px solid #24152b14}
+.app .tb img{width:26px;height:26px}
+.app .tb b{font:800 16px/1 Gab}
+.app .tb .loc{font:600 12px/1 Kode;color:var(--mute);padding:7px 10px;border-radius:20px;background:var(--cream2)}
+.app .tb .wk{margin-left:auto;font:600 12px/1 Kode}
+.app .tb .pub{font:600 13px/1 Gol;padding:10px 16px;border-radius:20px;background:var(--aub);color:var(--cream);transition:background .3s,transform .15s}
+.app .tb .pub.go{background:var(--herb)}
+.app .tb .fill{font:600 13px/1 Gol;padding:10px 16px;border-radius:20px;background:var(--saf);color:var(--aub);position:relative}
+.app .tb .fill::after{content:"";position:absolute;inset:-5px;border-radius:24px;border:2px solid var(--saf);opacity:var(--pl,0);transform:scale(calc(1 + var(--pl,0)*.12))}
+.fc{position:absolute;left:120px;right:18px;top:64px;height:84px}
+.fc svg{width:100%;height:100%;overflow:visible}
+.fc text{font:400 10px Kode;fill:#8a7f8e}
+.gridw{position:absolute;left:0;right:0;top:156px;bottom:58px}
+.days{position:absolute;left:120px;right:18px;top:0;height:26px;display:grid;grid-template-columns:repeat(7,1fr);font:600 11px/26px Kode;color:var(--mute);text-align:center}
+.staff{position:absolute;left:0;width:120px;top:26px;bottom:0}
+.staff div{height:52px;display:flex;align-items:center;gap:9px;padding-left:16px;font-weight:600;font-size:13px;border-top:1px solid #24152b0d}
+.staff div i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 Kode;font-style:normal;color:#fff;flex:none}
+.staff div small{display:block;font:400 10px/1 Kode;color:var(--mute);margin-top:3px}
+.cells{position:absolute;left:120px;right:18px;top:26px;bottom:0;background-image:linear-gradient(90deg,#24152b0d 1px,transparent 1px),linear-gradient(#24152b0d 1px,transparent 1px);background-size:calc(100%/7) 52px}
+.tile{position:absolute;height:40px;border-radius:9px;padding:6px 8px;font:600 11px/1.15 Kode;color:#fff;box-shadow:0 3px 0 #0002;transform-origin:50% 100%;will-change:transform}
+.tile small{display:block;font:400 9.5px/1.2 Kode;opacity:.85}
+.tile.k{background:var(--herb)}.tile.f{background:var(--saf);color:var(--aub)}.tile.b{background:var(--chi)}
+.tile.bad{box-shadow:0 0 0 3px #e0452c,0 3px 0 #0002}
+.flag{position:absolute;font:600 11px/1.2 Kode;background:var(--aub);color:var(--cream);padding:6px 9px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none}
+.foot{position:absolute;left:120px;right:18px;bottom:12px;height:34px;display:flex;align-items:center;gap:14px;font:600 11px/1 Kode;color:var(--mute)}
+.foot .bar{flex:1;height:10px;border-radius:6px;background:var(--cream2);position:relative;overflow:visible}
+.foot .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--herb);width:0}
+.foot .bar b{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--aub);left:70%}
+.notes{position:absolute;right:-30px;top:60px;width:240px;z-index:5;pointer-events:none}
+.note{position:absolute;right:0;width:240px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 14px 30px #0005;font-size:12.5px;line-height:1.35;color:var(--ink);opacity:0}
+.note b{display:block;font:600 10px/1.4 Kode;color:var(--mute);letter-spacing:.06em}
+@media(max-width:900px){.hcopy{top:80px;left:16px;right:16px;width:auto}.hcopy h1{font-size:36px}.hcopy p,.steps3 li:not(.on){display:none}.steps3{margin-top:10px}.appw{left:10px;right:10px;top:250px;bottom:20px}.notes{display:none}}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:70px}
+.how article{background:#fff;border-radius:20px;padding:30px;min-height:420px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 #24152b14}
+.how .n{font:600 13px/1 Kode;color:var(--chi)}
+.how h3{font:800 30px/1.1 Gab}
+.how p{color:#57475e;font-size:17px}
+.how .ill{margin-top:auto;height:150px;border-radius:12px;background:var(--cream2);position:relative;overflow:hidden}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.how article{min-height:0}}
+
+/* SWAPS: phones */
+.swap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;align-items:center;margin-top:60px}
+.phones{display:flex;gap:22px;justify-content:center}
+.phone{width:230px;height:470px;border-radius:38px;background:#120a16;padding:10px;box-shadow:0 30px 60px #0007;flex:none}
+.phone .scr{height:100%;border-radius:30px;background:var(--cream);overflow:hidden;position:relative;color:var(--ink);padding:40px 14px 14px}
+.phone h4{font:800 18px/1.1 Gab;margin-bottom:12px}
+.pc{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;font-size:12.5px;line-height:1.35;box-shadow:0 1px 0 #24152b14}
+.pc b{display:block;font:600 10px/1.4 Kode;color:var(--mute)}
+.pc .row{display:flex;gap:8px;margin-top:10px}
+.pc .row span{flex:1;text-align:center;padding:8px;border-radius:20px;font:600 12px/1 Gol;background:var(--cream2)}
+.pc .row span.y{background:var(--herb);color:#fff}
+.swapsteps{list-style:none;margin-top:30px}
+.swapsteps li{padding:16px 0 16px 46px;border-top:1px solid #ffffff1f;position:relative;color:#cfc3d3;transition:color .3s}
+.swapsteps li::before{content:attr(data-i);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font:600 12px/30px Kode;text-align:center}
+.swapsteps li.on{color:var(--cream)}.swapsteps li.on::before{background:var(--saf);color:var(--aub)}
+@media(max-width:900px){.swap{grid-template-columns:minmax(0,1fr)}.phone{width:200px;height:410px}.phones .phone:nth-child(2){display:none}}
+
+/* TIPS calculator */
+.tips{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;margin-top:60px;align-items:start}
+.calc{background:#fff;border-radius:20px;padding:30px;box-shadow:0 1px 0 #24152b14}
+.calc label{display:block;font:600 12px/1 Kode;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.calc .big{font:800 54px/1 Gab;margin-bottom:10px}
+.calc input[type=range]{width:100%;accent-color:var(--chi);margin-bottom:24px}
+.split{display:grid;gap:10px}
+.split div{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.split i{height:14px;border-radius:8px;background:var(--saf);display:block;transition:width .4s}
+.split div:nth-child(3n+2) i{background:var(--herb)}.split div:nth-child(3n) i{background:var(--chi)}
+.split span:last-child{font:600 14px/1 Kode;text-align:right}
+.tips ul{list-style:none;margin-top:26px}
+.tips li{padding:12px 0 12px 30px;border-top:1px solid #24152b14;position:relative;font-size:17px}
+.tips li::before{content:"";position:absolute;left:0;top:19px;width:16px;height:9px;border-left:2.5px solid var(--herb);border-bottom:2.5px solid var(--herb);transform:rotate(-45deg)}
+@media(max-width:900px){.tips{grid-template-columns:minmax(0,1fr)}.split div{grid-template-columns:80px minmax(0,1fr) 60px;font-size:13px}}
+
+/* BAND */
+#band{height:115vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 14vh}
+#band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.55)}
+#band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#24152bdd,#24152b00 60%)}
+#band p{position:relative;z-index:1;color:var(--cream);font:800 clamp(42px,6.6vw,108px)/.98 Gab;letter-spacing:-.03em;max-width:1200px}
+#band p em{font-style:normal;color:var(--saf)}
+
+/* TIMESHEETS */
+.ts{margin-top:60px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 #24152b14}
+.ts .r{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr .8fr;padding:16px 26px;border-top:1px solid #24152b0d;font-size:16px;align-items:center}
+.ts .r:first-child{border-top:0;font:600 12px/1 Kode;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--cream2)}
+.ts .r span:nth-child(n+2){font-family:Kode}
+.ts .d{font:600 12px/1 Kode;padding:6px 9px;border-radius:12px;justify-self:start}
+.ts .d.ok{background:#3f8f5b22;color:var(--herb)}.ts .d.ov{background:#e0452c22;color:var(--chi)}
+@media(max-width:900px){.ts .r{grid-template-columns:1.2fr 1fr .9fr;font-size:13px;padding:12px 14px}.ts .r span:nth-child(3),.ts .r span:nth-child(4){display:none}}
+
+/* CASE */
+.case{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:60px}
+.case figure{position:relative;overflow:hidden;border-radius:18px}
+.case img{width:100%;height:100%;object-fit:cover}
+.case .a{grid-column:1/span 7;height:500px}
+.case .b{grid-column:8/span 5;height:240px}
+.case .c{grid-column:8/span 5;height:238px}
+.case blockquote{grid-column:1/span 7;font:600 clamp(24px,2.4vw,34px)/1.3 Gab;margin-top:20px}
+.case blockquote cite{display:block;font:400 13px/1.4 Kode;font-style:normal;color:#cfc3d3;margin-top:14px}
+.case .nums{grid-column:8/span 5;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case .nums b{display:block;font:800 52px/1 Gab;color:var(--saf)}
+.case .nums span{font-size:15px;color:#cfc3d3}
+@media(max-width:900px){.case>*{grid-column:1/-1!important;height:auto!important}.case figure{height:240px!important}}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:60px}
+.feat div{background:#fff;border-radius:18px;padding:26px 24px;min-height:220px;box-shadow:0 1px 0 #24152b14}
+.feat i{display:block;width:40px;height:40px;border-radius:12px;margin-bottom:18px;background:var(--c)}
+.feat h3{font:800 22px/1.15 Gab;margin-bottom:8px}
+.feat p{font-size:15.5px;color:#57475e}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat div{min-height:0;padding:18px}}
+
+/* PRICING */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:60px}
+.tier{background:var(--aub2);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;min-height:520px}
+.tier.mid{background:var(--saf);color:var(--aub)}
+.tier small{font:600 12px/1 Kode;letter-spacing:.1em;text-transform:uppercase}
+.tier h3{font:800 34px/1 Gab}
+.tier .p{font:800 54px/1 Gab}.tier .p span{font:400 16px/1 Gol;opacity:.7}
+.tier ul{list-style:none;flex:1;font-size:16px}
+.tier li{padding:9px 0;border-top:1px solid #ffffff1f}
+.tier.mid li{border-color:#24152b22}
+.tier .btn{justify-content:center}
+.tier.mid .btn{background:var(--aub)}
+@media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}.tier{min-height:0}}
+
+/* FAQ */
+.faq{margin-top:60px;max-width:1000px}
+.faq details{background:#fff;border-radius:16px;padding:22px 26px;margin-bottom:12px;box-shadow:0 1px 0 #24152b14}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:800 22px/1.3 Gab}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--saf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 14h10M14 9v10' stroke='%2324152b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:#57475e;max-width:800px}
+/* CTA */
+#start{min-height:100vh;background:linear-gradient(90deg,#24152bf2,#24152bc0 55%,#24152b66),url(media/dining.jpg) center/cover;color:var(--cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:70px;align-items:center}
+form{background:var(--cream);color:var(--ink);border-radius:22px;padding:32px;display:grid;gap:14px}
+form h3{font:800 26px/1.15 Gab}
+label{font:600 12px/1 Kode;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:grid;gap:8px}
+input,select{font:400 17px/1.3 Gol;color:var(--ink);background:#fff;border:1px solid #24152b22;border-radius:12px;padding:13px 14px;text-transform:none;letter-spacing:0}
+form .btn{justify-content:center;margin-top:6px}
+form .ok{display:none;color:var(--herb);font-weight:600}
+@media(max-width:900px){#start{grid-template-columns:minmax(0,1fr)}}
+footer{padding:80px var(--pad) 40px;background:var(--aub);color:#cfc3d3;overflow:hidden}
+footer .big{font:800 clamp(56px,15vw,240px)/.9 Gab;letter-spacing:-.05em;color:var(--cream)}
+footer .big em{font-style:normal;color:var(--saf)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:60px 0;font-size:16px}
+footer .cols b{display:block;color:var(--cream);margin-bottom:10px}
+footer .cols a{display:block;text-decoration:none;padding:3px 0}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 12px/1.5 Kode;color:#8a7f8e}
+@media(max-width:900px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head><body>
+
+<header id="top">
+  <a class="brand" href="#"><img src="src/img/logo.svg" alt=""><b>Brigade</b></a>
+  <nav><a href="#how">How it works</a><a href="#swaps">Swaps</a><a href="#tips">Tips</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#start">Try it free</a>
+</header>
+
+<section id="week">
+  <div class="stage">
+    <div class="hcopy">
+      <h1>Next week's rota, <em>done</em> before service.</h1>
+      <p>Brigade reads your covers forecast, knows who's free, and builds the week in seconds. Swaps and tips sort themselves out on staff phones.</p>
+      <ol class="steps3" id="s3"><li class="on"><i></i>Forecast the covers</li><li><i></i>Fill the week</li><li><i></i>Fix the clash</li><li><i></i>Publish to phones</li></ol>
+    </div>
+    <div class="appw" id="appw">
+      <div class="app" id="app">
+        <div class="tb"><img src="src/img/logo.svg" alt=""><b>Brigade</b><span class="loc">The Low Light · Quayside</span><span class="wk">WEEK OF 7 DEC</span><span class="fill" id="fillb">Auto-fill</span><span class="pub" id="pub">Publish</span></div>
+        <div class="fc"><svg viewBox="0 0 742 84" preserveAspectRatio="none" id="fcs"><path id="fcA" fill="#f2a51633"/><path id="fcL" fill="none" stroke="#f2a516" stroke-width="2.5"/><text x="0" y="10">COVERS FORECAST</text></svg></div>
+        <div class="gridw">
+          <div class="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          <div class="staff" id="staff"></div>
+          <div class="cells" id="cells"></div>
+        </div>
+        <div class="foot"><span>LABOUR</span><div class="bar"><i id="lab"></i><b></b></div><span id="labt">0% OF SALES · TARGET 28%</span></div>
+        <div class="notes" id="notes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <span class="kick" data-r>How it works</span>
+  <h2 class="h" data-r>Three taps on <em>Sunday</em> night.</h2>
+  <p class="lede" data-r>No spreadsheet, no group chat, no "who's on Friday?" at 4pm. Brigade does the dull part and leaves the judgement to you.</p>
+  <div class="how">
+    <article data-r><span class="n">01 · FORECAST</span><h3>It knows Friday will be busy.</h3><p>Covers from your till and bookings, last year's December, the match at St James' Park and the weather. You can nudge any day.</p><div class="ill"><img src="media/glasses.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div></article>
+    <article data-r><span class="n">02 · FILL</span><h3>It builds the week around people.</h3><p>Availability, contracted hours, who can close, who's under 18, who's on holiday. You get a rota that fits the forecast and the law.</p><div class="ill"><img src="media/pass.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div></article>
+    <article data-r><span class="n">03 · PUBLISH</span><h3>Everyone knows by Monday.</h3><p>Shifts land on staff phones with one tap. Changes after that are swaps between staff, approved by you in a second.</p><div class="ill"><img src="media/service.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div></article>
+  </div>
+</section>
+
+<section class="sec dark" id="swaps">
+  <span class="kick" data-r>Shift swaps</span>
+  <h2 class="h" data-r>Swaps without the <em>group chat</em>.</h2>
+  <div class="swap">
+    <div data-r><p class="lede">Staff swap shifts between themselves on their phones. Brigade checks the swap still works (skills, hours, breaks) before it asks you to approve.</p>
+      <ol class="swapsteps" id="sst"><li data-i="1" class="on">Sam can't do Friday and offers the shift</li><li data-i="2">Lena picks it up, Brigade checks she can close</li><li data-i="3">You approve with one tap; both rotas update</li></ol></div>
+    <div class="phones" data-r>
+      <div class="phone"><div class="scr" id="ph1"><h4>My shifts</h4><div class="pc"><b>FRI 11 DEC · BAR</b>17:00 – 00:30<div class="row"><span class="y" id="offer">Offer shift</span><span>Keep</span></div></div><div class="pc"><b>SAT 12 DEC · BAR</b>18:00 – 01:00</div><div class="pc"><b>SUN 13 DEC · BAR</b>12:00 – 18:00</div></div></div>
+      <div class="phone"><div class="scr" id="ph2"><h4>Up for grabs</h4><div class="pc" id="grab"><b>FRI 11 DEC · BAR · FROM SAM</b>17:00 – 00:30<div class="row"><span class="y">Take it</span></div></div><div class="pc" id="ok" style="opacity:0"><b>APPROVED BY JO</b>You're on Friday. Have a good one.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tips">
+  <span class="kick" data-r>Tips</span>
+  <h2 class="h" data-r>Every penny, <em>split fairly</em>.</h2>
+  <div class="tips">
+    <div data-r><p class="lede">Since October 2024 the law says all tips go to staff, split fairly, with a written policy and records kept for three years. Brigade does the maths from hours actually worked and writes the records for you.</p><ul><li>Your written tips policy, drafted and shared</li><li>Card tips pulled from your till each night</li><li>Splits by hours, role points or both</li><li>Records kept for three years, ready to download</li></ul></div>
+    <div class="calc" data-r>
+      <label>Card tips this week</label><div class="big" id="tt">£1,840</div>
+      <input type="range" id="tr" min="400" max="4000" step="20" value="1840" aria-label="Tips this week">
+      <label>Split by hours worked</label>
+      <div class="split" id="split"></div>
+    </div>
+  </div>
+</section>
+
+<section id="band">
+  <video src="media/kitchen.mp4" poster="media/kitchen.jpg" muted loop playsinline autoplay></video>
+  <p data-r>Friday, 7:42pm. <em>Fully staffed.</em></p>
+</section>
+
+<section class="sec" id="timesheets">
+  <span class="kick" data-r>Timesheets</span>
+  <h2 class="h" data-r>Clocked in, <em>checked</em>, paid right.</h2>
+  <p class="lede" data-r>Staff clock in on their phone when they're at the door. Brigade compares it with the rota and flags the difference before payroll, not after.</p>
+  <div class="ts" data-r>
+    <div class="r"><span>Name</span><span>Rota</span><span>Clocked</span><span>Break</span><span>Diff</span></div>
+    <div class="r"><span>Jo · kitchen</span><span>14:00–23:00</span><span>13:56–23:08</span><span>30 min</span><span class="d ok">+0:12</span></div>
+    <div class="r"><span>Sam · bar</span><span>17:00–00:30</span><span>17:02–00:41</span><span>30 min</span><span class="d ok">+0:09</span></div>
+    <div class="r"><span>Priya · floor</span><span>17:00–23:00</span><span>16:58–23:59</span><span>20 min</span><span class="d ov">+1:01</span></div>
+    <div class="r"><span>Tom · kitchen</span><span>10:00–16:00</span><span>10:05–16:00</span><span>20 min</span><span class="d ok">−0:05</span></div>
+    <div class="r"><span>Aisha · floor</span><span>18:00–23:00</span><span>17:59–23:02</span><span>none</span><span class="d ok">+0:03</span></div>
+  </div>
+</section>
+
+<section class="sec dark" id="case">
+  <span class="kick" data-r>Case study</span>
+  <h2 class="h" data-r>The Low Light, <em>Newcastle</em>.</h2>
+  <p class="lede" data-r>A 70-cover bistro and bar on the Quayside with 22 staff, three of them full time. They moved off a shared spreadsheet in March.</p>
+  <div class="case">
+    <figure class="a" data-r><img src="media/quayside.jpg" alt="A curved bridge over a river lit up at night" loading="lazy"></figure>
+    <figure class="b" data-r><img src="media/plating.jpg" alt="A chef plating a dish" loading="lazy"></figure>
+    <figure class="c" data-r><img src="media/tyne.jpg" alt="An arched steel bridge over a river at night" loading="lazy"></figure>
+    <blockquote data-r>"Sunday nights used to be three hours on the rota and a fight in the group chat. Now it's ten minutes and a cup of tea."<cite>HEAD CHEF · THE LOW LIGHT</cite></blockquote>
+    <div class="nums" data-r><div><b data-n="10" data-s=" min">0 min</b><span>to build a week, down from three hours</span></div><div><b data-n="2.4" data-s="%">0%</b><span>lower labour cost against sales</span></div><div><b data-n="96" data-s="%">0%</b><span>of swaps sorted without the manager</span></div><div><b data-n="0">0</b><span>missed shifts since August</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <span class="kick" data-r>Everything else</span>
+  <h2 class="h" data-r>The bits you'd <em>forget</em>.</h2>
+  <div class="feat">
+    <div data-r><i style="--c:var(--saf)"></i><h3>Holiday</h3><p>Accrual for zero-hours staff worked out properly, requests on phones.</p></div>
+    <div data-r><i style="--c:var(--herb)"></i><h3>Availability</h3><p>Students' term times, school runs, second jobs. Set once, respected every week.</p></div>
+    <div data-r><i style="--c:var(--chi)"></i><h3>Under-18s</h3><p>Brigade won't put a 17-year-old on a shift past 10pm or without a break.</p></div>
+    <div data-r><i style="--c:var(--aub3)"></i><h3>Payroll export</h3><p>Hours, holiday and tips in the file your payroll provider wants.</p></div>
+    <div data-r><i style="--c:var(--herb)"></i><h3>Training expiry</h3><p>Food hygiene and allergen certificates, with a nudge a month before they lapse.</p></div>
+    <div data-r><i style="--c:var(--saf)"></i><h3>Right to work</h3><p>Checks recorded at hiring, reminders when a visa date comes round.</p></div>
+    <div data-r><i style="--c:var(--chi)"></i><h3>Several sites</h3><p>Share staff between your places and see labour across all of them.</p></div>
+    <div data-r><i style="--c:var(--aub3)"></i><h3>Announcements</h3><p>New menu, broken dishwasher, staff party. One message, read receipts.</p></div>
+  </div>
+</section>
+
+<section class="sec dark" id="pricing">
+  <span class="kick" data-r>Pricing</span>
+  <h2 class="h" data-r>Priced per site, <em>not</em> per head.</h2>
+  <p class="lede" data-r>Seasonal staff, students and part-timers don't cost you extra. Thirty days free, no card needed.</p>
+  <div class="tiers">
+    <div class="tier" data-r><small>Café</small><h3>Up to 15 staff</h3><div class="p">£39<span> / site / month</span></div><ul><li>Rota and forecasting</li><li>Swaps on phones</li><li>Timesheets</li><li>Email support</li></ul><a class="btn" href="#start">Start free</a></div>
+    <div class="tier mid" data-r><small>Restaurant</small><h3>Up to 50 staff</h3><div class="p">£79<span> / site / month</span></div><ul><li>Everything in Café</li><li>Tips and tronc, with records</li><li>Payroll export</li><li>Training and right-to-work</li><li>Phone support in service hours</li></ul><a class="btn" href="#start">Start free</a></div>
+    <div class="tier" data-r><small>Group</small><h3>Three sites or more</h3><div class="p">£65<span> / site / month</span></div><ul><li>Everything in Restaurant</li><li>Share staff across sites</li><li>Group labour reports</li><li>A named person to call</li></ul><a class="btn" href="#start">Talk to us</a></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <span class="kick" data-r>Questions</span>
+  <h2 class="h" data-r>Asked at the <em>pass</em>.</h2>
+  <div class="faq">
+    <details open><summary>Do my staff need to download anything?</summary><p>An app for iPhone and Android, or they can use it in a browser. It takes about two minutes to join from a text message.</p></details>
+    <details><summary>Does it work with my till?</summary><p>Brigade connects to the tills most UK independents use, for covers and card tips. If yours isn't listed, a nightly CSV works too.</p></details>
+    <details><summary>Can I still change the rota by hand?</summary><p>Always. Drag any shift anywhere. Auto-fill is a first draft, not a decision.</p></details>
+    <details><summary>Is the tips split legally compliant?</summary><p>It follows the Employment (Allocation of Tips) Act and the statutory code of practice: written policy, fair split, records kept three years. You still decide what "fair" means for your team.</p></details>
+    <details><summary>What happens after the free trial?</summary><p>Nothing, unless you add a card. Your rotas stay readable for a year either way.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div><span class="kick" data-r>Try it free</span><h2 class="h" data-r>Build next week's rota <em>tonight</em>.</h2><p class="lede" data-r style="color:#cfc3d3">Thirty days free. Import your staff from a spreadsheet and you'll have a draft week before the end of service.</p></div>
+  <form data-r onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+    <h3>Start your trial</h3>
+    <label>Your name<input required placeholder="Jo Armstrong"></label>
+    <label>Venue<input required placeholder="The Low Light"></label>
+    <label>Staff<select><option>Under 15</option><option>15 to 50</option><option>More than 50</option></select></label>
+    <button class="btn">Create my rota</button>
+    <p class="ok">Done. Check your email for the link.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="big">Brigade<em>.</em></div>
+  <div class="cols">
+    <div><b>Product</b><a href="#how">Rotas</a><a href="#swaps">Swaps</a><a href="#tips">Tips</a><a href="#timesheets">Timesheets</a></div>
+    <div><b>Company</b><a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a></div>
+    <div><b>Help</b><a href="#faq">FAQ</a><a href="#">Guides</a><a href="#">Status</a></div>
+    <div><b>Contact</b><a href="#start">Start free</a><a href="#">Newcastle · Leeds</a></div>
+  </div>
+  <div class="fine"><span>Brigade is a fictional company</span><span>Site by LOLCorp PVT LTD</span></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+let time=0;
+
+/* ---------- HERO: shifts drop into the week under gravity ---------- */
+const app=$('#app'),appw=$('#appw');
+function fit(){const r=appw.getBoundingClientRect();const s=Math.min(r.width/880,r.height/660);app.style.transform=`scale(${s})`;app.style.left=((r.width-880*s)/2)+'px'}
+fit();addEventListener('resize',fit);
+const STAFF=[['Jo','Head chef','k','#3f8f5b'],['Tom','Chef','k','#3f8f5b'],['Ben','KP','k','#3f8f5b'],['Priya','Floor','f','#d18c0c'],['Aisha','Floor','f','#d18c0c'],['Lena','Floor · bar','f','#d18c0c'],['Sam','Bar','b','#e0452c'],['Kit','Bar','b','#e0452c']];
+$('#staff').innerHTML=STAFF.map(s=>`<div><i style="background:${s[3]}">${s[0][0]}</i><span>${s[0]}<small>${s[1]}</small></span></div>`).join('');
+const FC=[60,48,62,78,128,142,96];// covers per day
+{const W=742,H=84,pts=FC.map((c,i)=>[(i+.5)*W/7,H-c/150*H*.86]);let d=`M0 ${pts[0][1]} `;pts.forEach((p,i)=>{if(i){const q=pts[i-1],mx=(q[0]+p[0])/2;d+=`C${mx} ${q[1]} ${mx} ${p[1]} ${p[0]} ${p[1]} `}else d+=`L${p[0]} ${p[1]} `});d+=`L${W} ${pts[6][1]}`;$('#fcL').setAttribute('d',d);$('#fcA').setAttribute('d',d+` L${W} ${H} L0 ${H}Z`);const L=$('#fcL').getTotalLength();$('#fcL').style.strokeDasharray=L;window.FCL=L}
+// shifts: [staff, day, label]
+const SH=[[0,0,'14–23'],[0,1,'14–23'],[0,3,'14–23'],[0,4,'14–00'],[0,5,'14–00'],[1,0,'10–16'],[1,2,'10–18'],[1,3,'16–23'],[1,4,'16–23'],[1,5,'10–18'],[1,6,'10–18'],[2,3,'17–23'],[2,4,'17–00'],[2,5,'17–00'],[2,6,'12–18'],
+ [3,0,'17–23'],[3,2,'17–23'],[3,4,'17–23'],[3,5,'12–18'],[4,1,'17–23'],[4,3,'17–23'],[4,4,'18–23'],[4,5,'17–00'],[4,6,'12–18'],[5,2,'12–18'],[5,3,'17–23'],[5,5,'18–00'],[5,6,'12–18'],
+ [6,0,'17–00'],[6,1,'17–00'],[6,3,'17–00'],[6,4,'17–00'],[6,5,'18–01'],[7,2,'17–00'],[7,4,'18–01'],[7,5,'17–00'],[7,6,'12–18']];
+const CLASH=17;// Priya Fri: on holiday, moves to Lena
+const cells=$('#cells');const CW=742/7,RH=52;
+const T=SH.map(([r,d,l],i)=>{const e=document.createElement('div');e.className='tile '+STAFF[r][2];e.innerHTML=`${l}<small>${STAFF[r][1].split(' ')[0].toUpperCase()}</small>`;e.style.left=(d*CW+5)+'px';e.style.top=(r*RH+6)+'px';e.style.width=(CW-10)+'px';cells.appendChild(e);
+  // drop order: day by day, a little stagger by row
+  return{e,r,d,ord:d*1.0+r*.11,y:-700,v:0,on:false,sq:0}});
+const order=[...T].sort((a,b)=>a.ord-b.ord);order.forEach((t,i)=>t.th=(i+1)/order.length);
+const flag=document.createElement('div');flag.className='flag';flag.textContent='Priya is on holiday Fri';cells.appendChild(flag);
+const notes=$('#notes');const NOTE=[['SAM · 06:12','You\'re on Fri 17:00 – 00:30 at The Low Light.'],['LENA · 06:12','New shift: Fri 17:00 – 23:00, floor.'],['JO · 06:13','Week published. 37 shifts, 8 people.'],['AISHA · 06:13','You\'re on Sat 17:00 – 00:00.']];
+NOTE.forEach(n=>{const d=document.createElement('div');d.className='note';d.innerHTML=`<b>${n[0]}</b>${n[1]}`;notes.appendChild(d)});
+let p=0;
+function target(){const r=$('#week').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function frame(dt){
+  const fcK=Math.max(sm(0,.06,p),cl((time-.1)/1.2));$('#fcL').style.strokeDashoffset=FCL*(1-fcK);$('#fcA').style.opacity=fcK;
+  // fill progress: the first days drop by themselves, scroll fills the rest
+  const fill=Math.max(cl((time-1.2)/2.2)*.3,sm(.06,.42,p));
+  $('#fillb').style.setProperty('--pl',(fill>0&&fill<1?(Math.sin(time*8)*.5+.5):0).toFixed(2));
+  const clash=sm(.45,.5,p),move=sm(.55,.62,p),pub=sm(.74,.78,p);
+  for(const t of T){const want=fill>=t.th;
+    if(want&&!t.on){t.on=true;t.y=-260-t.r*20;t.v=0}
+    if(!want&&t.on){t.on=false}
+    if(t.on){t.v+=2600*dt;t.y+=t.v*dt;if(t.y>0){t.y=0;if(t.v>140){t.sq=Math.min(.3,t.v/2600);t.v=-t.v*.32}else t.v=0}}
+    else{t.y=Math.max(-700,t.y-1800*dt)}
+    t.sq*=Math.exp(-dt*14);
+    let x=0,yy=t.y,extra='';
+    if(T.indexOf(t)===CLASH&&t.on){const sh=clash*(1-move)*Math.sin(time*40)*4;x=sh;yy+=move*2*RH;t.e.classList.toggle('bad',clash>.5&&move<.5);if(move>.5){t.e.className='tile f';t.e.innerHTML='17–23<small>LENA</small>'}else{t.e.className='tile f'+(clash>.5?' bad':'');t.e.innerHTML='17–23<small>FLOOR</small>'}}
+    if(pub>0&&pub<1)extra=` scale(${1+Math.sin(pub*Math.PI)*.06})`;
+    t.e.style.opacity=t.on||t.y>-600?1:0;
+    t.e.style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px) scale(${(1+t.sq).toFixed(3)},${(1-t.sq).toFixed(3)})${extra}`;
+    if(pub>.5)t.e.style.boxShadow='0 0 0 2px #3f8f5b66,0 3px 0 #0002';else t.e.style.boxShadow=''}
+  const ct=T[CLASH];flag.style.left=(ct.d*CW-40)+'px';flag.style.top=(ct.r*RH-26)+'px';flag.style.opacity=clash*(1-move);
+  // labour bar settles under target after the fix
+  const lab=lerp(0,lerp(31.2,27.4,move),sm(.1,.42,p));$('#lab').style.width=(lab/40*100)+'%';$('#lab').style.background=lab>28?'#e0452c':'#3f8f5b';$('#labt').textContent=lab.toFixed(1)+'% OF SALES · TARGET 28%';
+  const pb=$('#pub');pb.classList.toggle('go',pub>.5);pb.textContent=pub>.5?'Published ✓':'Publish';
+  // notifications fly out to staff phones
+  $$('.note').forEach((n,i)=>{const k=sm(.78+i*.03,.84+i*.03,p);n.style.opacity=k;n.style.transform=`translate(${((1-k)*-260).toFixed(1)}px,${(i*78+(1-k)*120).toFixed(1)}px) rotate(${((1-k)*-8).toFixed(2)}deg)`});
+  const st=p<.06?0:p<.45?1:p<.7?2:3;$$('#s3 li').forEach((l,i)=>l.classList.toggle('on',i<=st))
+}
+
+/* ---------- SWAPS loop ---------- */
+function swaps(){const el=$('#swaps');if(el._t0==null)return;const k=((time-el._t0)%7.5)/7.5;const s=k<.33?0:k<.66?1:2;$$('#sst li').forEach((l,i)=>l.classList.toggle('on',i<=s));
+  $('#offer').style.transform=s===0&&k>.2?'scale(.94)':'none';$('#grab').style.opacity=s>=1?1:.35;$('#grab').style.transform=s>=1?'none':'translateY(10px)';$('#ok').style.opacity=s===2?1:0}
+
+/* ---------- TIPS split ---------- */
+const TW=[['Jo',38],['Tom',34],['Ben',22],['Priya',26],['Aisha',30],['Lena',24],['Sam',36],['Kit',20]];const tot=TW.reduce((s,t)=>s+t[1],0);
+function tips(){const v=+$('#tr').value;$('#tt').textContent='£'+v.toLocaleString('en-GB');const mx=Math.max(...TW.map(t=>t[1]));$('#split').innerHTML=TW.map(t=>`<div><span>${t[0]} · ${t[1]}h</span><i style="width:${(t[1]/mx*100).toFixed(1)}%"></i><span>£${(v*t[1]/tot).toFixed(2)}</span></div>`).join('')}
+$('#tr').addEventListener('input',tips);tips();
+
+/* ---------- clock-driven reveals: tiles drop in ---------- */
+const watch=[...document.querySelectorAll('[data-r],[data-n]'),$('#swaps')];
+function reveal(){
+  for(const el of watch){if(el._t0!=null)continue;const r=el.getBoundingClientRect();if(r.top<innerHeight*.88&&r.bottom>0)el._t0=time}
+  for(const el of $$('[data-r]')){if(el._t0==null||el._done)continue;const k=cl((time-el._t0)/.8);let y;if(k<.45)y=-30*(1-(k/.45)**2);else{const u=(k-.45)/.55;y=-Math.abs(Math.sin(u*Math.PI*1.5))*Math.exp(-u*5)*9}el.style.opacity=cl(k*5);el.style.translate=`0 ${y.toFixed(1)}px`;if(k>=1){el._done=1;el.style.translate='none'}}
+  for(const b of $$('[data-n]')){if(b._t0==null||b._dn)continue;const n=+b.dataset.n,suf=b.dataset.s||'',dec=String(n).includes('.')?1:0,k=cl((time-b._t0-.3)/1.4),v=n*(1-Math.pow(1-k,3));b.textContent=(dec?v.toFixed(1):Math.round(v))+suf;if(k>=1)b._dn=1}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+  p+=(target()-p)*Math.min(1,dt*5);
+  const r=$('#week').getBoundingClientRect();if(r.bottom>0)frame(dt);
+  reveal();swaps();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body></html>

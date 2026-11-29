@@ -1,6 +1,15 @@
 {
- "updated": "2026-11-28T10:20:37Z",
+ "updated": "2026-11-29T10:17:13Z",
  "items": [
+  {
+   "slug": "brigade",
+   "title": "Brigade",
+   "kind": "Rota app · Web app",
+   "blurb": "A rota app for independent restaurants: scroll and next week's shifts drop into the grid with gravity, a clash fixes itself and the week is sent to staff phones.",
+   "url": "https://showcase.lolcorp.co.uk/brigade/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/brigade.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/brigade.jpg"
+  },
   {
    "slug": "clackworks",
    "title": "Clackworks",
