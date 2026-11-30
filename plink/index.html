@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plink · cleaning spray in a tablet, launching 12 January</title>
+<meta name="description" content="Plink is cleaning spray that arrives as a tablet. Drop it in our glass bottle, add tap water, and it fizzes into a full bottle of spray. Join the waitlist for the January launch.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Fun;src:url(assets/fonts/funnel-display-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Fun;src:url(assets/fonts/funnel-display-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Lex;src:url(assets/fonts/lexend-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Lex;src:url(assets/fonts/lexend-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Lex;src:url(assets/fonts/lexend-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Xan;src:url(assets/fonts/xanh-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Xan;src:url(assets/fonts/xanh-mono-latin-400-italic.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{--deep:#0f3b34;--deep2:#174a42;--mint:#bfe9d9;--mint2:#8fd6bd;--paper:#f6faf6;--paper2:#e8f2ec;--lemon:#ffd84a;--lav:#b9a6e8;--ink:#10231f;--mute:#5d7570;--pad:clamp(16px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--deep)}
+body{font-family:Lex,system-ui,sans-serif;font-weight:300;font-size:19px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+b,strong{font-weight:600}
+.h{font:800 clamp(40px,5.6vw,88px)/.98 Fun,sans-serif;letter-spacing:-.035em;margin-bottom:26px}
+.h em{font:400 italic 1em/1 Xan;letter-spacing:-.02em;color:var(--deep2)}
+.dark .h em{color:var(--lemon)}
+.kick{display:inline-flex;align-items:center;gap:10px;font:400 16px/1 Xan;letter-spacing:.02em;margin-bottom:22px;color:var(--deep2)}
+.kick::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lemon);box-shadow:16px -8px 0 -3px var(--mint2)}
+.dark .kick{color:var(--mint)}
+.lede{font-size:clamp(19px,1.6vw,23px);max-width:680px;color:#3e5752}
+.dark .lede{color:#b9d6cc}
+.sec{padding:clamp(100px,13vw,190px) var(--pad);position:relative}
+.dark{background:var(--deep);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 Lex;text-decoration:none;padding:17px 24px;background:var(--lemon);color:var(--deep);border:0;border-radius:40px;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn.deep{background:var(--deep);color:var(--paper)}
+[data-r]{opacity:0}
+/* header */
+#top{position:fixed;left:0;right:0;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);background:#f6faf6e8;backdrop-filter:blur(8px)}
+#top .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+#top .brand img{width:32px;height:32px}
+#top .brand b{font:800 26px/1 Fun;letter-spacing:-.04em}
+#top nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:400}
+#top nav a{text-decoration:none}
+#top .btn{padding:11px 18px;font-size:14px}
+@media(max-width:900px){#top nav{display:none}#top .btn{margin-left:auto}}
+
+/* HERO: the bottle */
+#drop{height:600vh;position:relative;background:var(--paper)}
+#drop .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(55% 70% at 66% 62%,#e2f4ec,#f6faf6 70%)}
+#bt{position:absolute;inset:0;width:100%;height:100%}
+.hc{position:absolute;left:var(--pad);top:120px;width:min(520px,40vw);z-index:2}
+.hc h1{font:800 clamp(44px,6.2vw,98px)/.92 Fun;letter-spacing:-.045em}
+.hc h1 span{display:block}
+.hc h1 em{font:400 italic 1em/1 Xan;color:var(--deep2);letter-spacing:-.03em}
+.hc p{margin-top:24px;font-size:20px;color:#3e5752;max-width:430px}
+.hc .row{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.hc .row small{font:400 15px/1.3 Xan;color:var(--mute)}
+.chips{position:absolute;left:var(--pad);bottom:34px;display:flex;gap:8px;z-index:2}
+.chips span{font:600 13px/1 Lex;padding:11px 15px;border-radius:30px;background:#0f3b3410;color:var(--mute);transition:background .3s,color .3s}
+.chips span.on{background:var(--deep);color:var(--paper)}
+@media(max-width:900px){.hc{top:84px;left:16px;right:16px;width:auto}.hc h1{font-size:42px}.hc p{display:none}.hc .row{margin-top:14px}.chips{left:16px;right:16px;bottom:16px;flex-wrap:wrap}.chips span{padding:8px 11px;font-size:11px}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:70px;align-items:center}
+.stack{display:flex;align-items:flex-end;gap:14px;height:360px;padding:0 10px;border-bottom:2px solid var(--ink)}
+.stack div{flex:1;display:flex;flex-direction:column-reverse;gap:6px;align-items:center}
+.stack i{display:block;width:100%;max-width:56px;height:24px;border-radius:7px;background:var(--mint2)}
+.stack .tab i{height:12px;max-width:40px;border-radius:50%;background:var(--lemon)}
+.stack small{font:400 14px/1.3 Xan;color:var(--mute);text-align:center;margin-top:10px}
+.stats{display:grid;gap:22px}
+.stats div{padding:22px 0;border-top:1px solid #10231f22}
+.stats b{display:block;font:800 clamp(44px,4.6vw,72px)/1 Fun;letter-spacing:-.04em}
+.stats span{color:#3e5752;font-size:17px}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.stack{height:240px}}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:70px}
+.how article{background:#fff;border-radius:28px;padding:32px 30px;min-height:460px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 40px #0f3b3412}
+.how .n{font:400 italic 40px/1 Xan;color:var(--mint2)}
+.how h3{font:800 34px/1 Fun;letter-spacing:-.03em}
+.how p{font-size:17px;color:#3e5752}
+.how img{margin-top:auto;height:190px;width:100%;object-fit:cover;border-radius:18px}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.how article{min-height:0}}
+
+/* SCENTS */
+.scents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;margin-top:60px;align-items:center}
+.sbig{position:relative;height:560px;border-radius:30px;overflow:hidden}
+.sbig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.mini{position:absolute;right:40px;bottom:40px;width:120px;height:260px}
+.mini .glass{position:absolute;inset:40px 0 0;border-radius:30px 30px 22px 22px;background:#ffffff44;box-shadow:inset 0 0 0 3px #ffffffaa,0 20px 40px #0004;overflow:hidden;backdrop-filter:blur(6px)}
+.mini .water{position:absolute;left:0;right:0;bottom:0;height:78%;background:var(--sc,#bfe9d9);transition:background .6s;opacity:.85}
+.mini .neck{position:absolute;left:38px;width:44px;top:16px;height:30px;border-radius:8px 8px 0 0;background:#ffffff66;box-shadow:inset 0 0 0 3px #ffffffaa}
+.mini .cap{position:absolute;left:30px;width:60px;top:0;height:22px;border-radius:8px;background:var(--deep)}
+.slist{display:grid;gap:12px}
+.slist button{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;text-align:left;padding:18px 20px;border:0;border-radius:22px;background:#fff;cursor:pointer;font:400 17px/1.35 Lex;color:var(--ink);box-shadow:0 1px 0 #0f3b3414;transition:transform .2s,box-shadow .2s}
+.slist button i{width:44px;height:44px;border-radius:50%;background:var(--sc)}
+.slist button b{display:block;font:800 22px/1.1 Fun;letter-spacing:-.02em}
+.slist button small{font:400 15px/1 Xan;color:var(--mute)}
+.slist button.on{box-shadow:0 0 0 3px var(--deep);transform:translateX(6px)}
+@media(max-width:900px){.scents{grid-template-columns:minmax(0,1fr)}.sbig{height:360px}.mini{transform:scale(.7);transform-origin:100% 100%}}
+
+/* RANGE */
+.range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:60px}
+.range article{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 1px 0 #0f3b3414;display:flex;flex-direction:column}
+.range img{height:230px;width:100%;object-fit:cover}
+.range div{padding:22px}
+.range h3{font:800 24px/1.1 Fun;letter-spacing:-.02em;margin-bottom:6px}
+.range p{font-size:15.5px;color:#3e5752}
+.range small{display:block;margin-top:12px;font:400 15px/1 Xan;color:var(--deep2)}
+@media(max-width:900px){.range{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.range img{height:140px}}
+
+/* BAND */
+#band{height:115vh;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 var(--pad)}
+#band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.62)}
+#band p{position:relative;z-index:1;color:#fff;font:800 clamp(44px,7vw,116px)/.95 Fun;letter-spacing:-.045em;max-width:1200px}
+#band p em{font:400 italic 1em/1 Xan;color:var(--lemon)}
+
+/* LAUNCH */
+.cd{display:flex;gap:14px;margin-top:50px;flex-wrap:wrap}
+.cd div{background:var(--deep2);border-radius:24px;padding:22px 26px;min-width:150px}
+.cd b{display:block;font:800 72px/1 Fun;letter-spacing:-.04em;color:var(--lemon)}
+.cd span{font:400 16px/1 Xan;color:var(--mint)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:70px}
+.tier{background:var(--deep2);border-radius:28px;padding:32px 30px;display:flex;flex-direction:column;gap:14px;min-height:500px}
+.tier.mid{background:var(--mint);color:var(--deep)}
+.tier small{font:400 16px/1 Xan;color:var(--mint)}
+.tier.mid small{color:var(--deep2)}
+.tier h3{font:800 34px/1 Fun;letter-spacing:-.03em}
+.tier .p{font:800 56px/1 Fun;letter-spacing:-.04em}
+.tier .p s{font:400 20px/1 Lex;opacity:.55;margin-left:8px}
+.tier ul{list-style:none;flex:1;font-size:16px}
+.tier li{padding:9px 0;border-top:1px solid #ffffff1f}
+.tier.mid li{border-color:#0f3b3422}
+.tier .btn{justify-content:center}
+.tier.mid .btn{background:var(--deep);color:var(--paper)}
+@media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}.tier{min-height:0}.cd b{font-size:48px}.cd div{min-width:0;flex:1;padding:16px}}
+
+/* REFER */
+.refer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px;margin-top:60px;align-items:center}
+.queue{background:#fff;border-radius:28px;padding:34px;box-shadow:0 20px 40px #0f3b3412}
+.queue .pos{font:800 84px/1 Fun;letter-spacing:-.05em}
+.queue .pos small{font:400 18px/1 Xan;color:var(--mute);margin-left:8px}
+.lane{position:relative;height:56px;margin:26px 0 18px;border-radius:30px;background:var(--paper2)}
+.lane i{position:absolute;top:8px;width:40px;height:40px;border-radius:50%;background:var(--lemon);box-shadow:0 4px 10px #0f3b3433;transition:left .6s cubic-bezier(.3,1.6,.5,1)}
+.lane span{position:absolute;top:50%;transform:translateY(-50%);font:400 14px/1 Xan;color:var(--mute)}
+.queue input{width:100%;accent-color:var(--deep)}
+.queue p{margin-top:16px;font-size:16px;color:#3e5752}
+@media(max-width:900px){.refer{grid-template-columns:minmax(0,1fr)}.queue .pos{font-size:56px}}
+
+/* STORY */
+.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:60px}
+.story figure{border-radius:26px;overflow:hidden;position:relative}
+.story img{width:100%;height:100%;object-fit:cover}
+.story figcaption{position:absolute;left:16px;bottom:14px;font:400 15px/1.3 Xan;color:#fff;background:#0f3b34bb;padding:8px 12px;border-radius:14px}
+.story .a{grid-column:1/span 7;height:520px}.story .b{grid-column:8/span 5;height:330px;margin-top:90px}
+.story .t{grid-column:2/span 6;font:500 clamp(24px,2.3vw,32px)/1.35 Fun;letter-spacing:-.01em}
+.story .t small{display:block;font:400 16px/1.4 Xan;color:var(--mute);margin-top:16px}
+.story .c{grid-column:8/span 5;height:300px;margin-top:-60px}
+@media(max-width:900px){.story>*{grid-column:1/-1!important;margin:0!important;height:auto!important}.story figure{height:260px!important}}
+
+/* FAQ */
+.faq{margin-top:60px;max-width:1000px}
+.faq details{border-radius:24px;background:#fff;padding:22px 28px;margin-bottom:12px;box-shadow:0 1px 0 #0f3b3414}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:800 24px/1.25 Fun;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--mint);box-shadow:inset 0 0 0 9px var(--mint),inset 0 0 0 30px var(--deep);transition:box-shadow .3s}
+.faq details[open] summary::after{box-shadow:inset 0 0 0 4px var(--mint),inset 0 0 0 30px var(--lemon)}
+.faq details p{margin-top:12px;color:#3e5752;max-width:800px}
+/* JOIN */
+#join{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:70px;align-items:center;background:linear-gradient(90deg,#0f3b34f2,#0f3b34c4 55%,#0f3b3466),url(media/sparkle.jpg) center/cover;color:var(--paper)}
+form{background:var(--paper);color:var(--ink);border-radius:30px;padding:34px;display:grid;gap:14px}
+form h3{font:800 30px/1.05 Fun;letter-spacing:-.03em}
+label{font:400 15px/1 Xan;color:var(--mute);display:grid;gap:8px}
+input[type=email],input[type=text],select{font:400 17px/1.3 Lex;color:var(--ink);background:#fff;border:1.5px solid #0f3b3422;border-radius:16px;padding:14px}
+form .btn{justify-content:center;margin-top:6px}
+form .ok{display:none;font:400 18px/1.4 Xan;color:var(--deep2)}
+@media(max-width:900px){#join{grid-template-columns:minmax(0,1fr)}}
+footer{padding:80px var(--pad) 40px;background:var(--deep);color:#b9d6cc;overflow:hidden}
+footer .big{font:800 clamp(80px,22vw,360px)/.8 Fun;letter-spacing:-.07em;color:var(--mint)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:60px 0;font-size:16px}
+footer .cols b{display:block;color:var(--paper);margin-bottom:10px}
+footer .cols a{display:block;text-decoration:none;padding:3px 0}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 14px/1.5 Xan;color:#7fa69a}
+@media(max-width:900px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head><body>
+
+<header id="top">
+  <a class="brand" href="#"><img src="src/img/logo.svg" alt=""><b>plink</b></a>
+  <nav><a href="#how">How it works</a><a href="#scents">Scents</a><a href="#range">The range</a><a href="#launch">Launch offer</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#join">Join the waitlist</a>
+</header>
+
+<section id="drop">
+  <div class="stage">
+    <canvas id="bt" aria-label="A tablet dropping into a glass bottle of water and fizzing into cleaning spray"></canvas>
+    <div class="hc">
+      <h1><span>Drop it.</span><span>Fizz it.</span><span><em>Spray.</em></span></h1>
+      <p>Cleaning spray that arrives as a tablet. Tap water does the rest, in a glass bottle you keep for good.</p>
+      <div class="row"><a class="btn" href="#join">Join the waitlist</a><small>Launching 12 January</small></div>
+    </div>
+    <div class="chips" id="chips"><span class="on">01 Drop</span><span>02 Fizz</span><span>03 Screw on</span><span>04 Spray</span></div>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <span class="kick" data-r>Why a tablet</span>
+  <h2 class="h" data-r>Your spray is <em>mostly</em> water.</h2>
+  <p class="lede" data-r>So why ship it? A Plink tablet is the 3% that does the cleaning. You already have the other 97% on tap.</p>
+  <div class="why">
+    <div data-r><div class="stack" id="stack"></div></div>
+    <div class="stats">
+      <div data-r><b>3 g</b><span>a tablet, against roughly 500 g for a bottle of ready-made spray</span></div>
+      <div data-r><b>12 bottles</b><span>of spray fit through your letterbox in one slim pack</span></div>
+      <div data-r><b>1 bottle</b><span>of thick glass, for as long as you don't drop it on tiles</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0">
+  <span class="kick" data-r>How it works</span>
+  <h2 class="h" data-r>Two minutes of <em>fizz</em>.</h2>
+  <div class="how">
+    <article data-r><span class="n">one</span><h3>Fill</h3><p>Fill the glass bottle with 500 ml of tap water, up to the line. Warm water fizzes faster.</p><img src="media/tap.jpg" alt="Water running from a kitchen tap into a sink" loading="lazy"></article>
+    <article data-r><span class="n">two</span><h3>Drop</h3><p>Drop in a tablet. It fizzes for about two minutes and turns the water the colour of its scent.</p><img src="media/lemondark.jpg" alt="Lemon slices with bubbles in water" loading="lazy"></article>
+    <article data-r><span class="n">three</span><h3>Spray</h3><p>Screw the trigger back on and clean as usual. When it runs out, drop in the next one.</p><img src="media/sink.jpg" alt="A gloved hand wiping a steel sink" loading="lazy"></article>
+  </div>
+</section>
+
+<section class="sec dark" id="scents">
+  <span class="kick" data-r>Scents</span>
+  <h2 class="h" data-r>Four tablets, <em>four</em> colours.</h2>
+  <p class="lede" data-r>Plant-based surfactants, scented with essential oils. The colour fades as it works, so you can see when the bottle is going off.</p>
+  <div class="scents">
+    <div class="sbig" data-r id="sbig"><img src="media/lemon.jpg" alt="Lemon" data-k="0"><img src="media/lavender.jpg" alt="Lavender field" data-k="1" style="opacity:0"><img src="media/lime.jpg" alt="Lime slices in water" data-k="2" style="opacity:0"><img src="media/jars.jpg" alt="Glass jars with plants" data-k="3" style="opacity:0"><div class="mini" id="mini"><div class="cap"></div><div class="neck"></div><div class="glass"><div class="water"></div></div></div></div>
+    <div class="slist" id="slist" data-r>
+      <button class="on" data-k="0" style="--sc:#ffe27a"><i></i><span><b>Lemon &amp; Thyme</b>Kitchen counters and hobs</span><small>yellow</small></button>
+      <button data-k="1" style="--sc:#c8b8f0"><i></i><span><b>Lavender &amp; Cedar</b>Bathrooms and tiles</span><small>lilac</small></button>
+      <button data-k="2" style="--sc:#a8e6a0"><i></i><span><b>Lime &amp; Basil</b>Glass, mirrors and steel</span><small>green</small></button>
+      <button data-k="3" style="--sc:#e6efe9"><i></i><span><b>Fragrance-free</b>For sensitive noses</span><small>clear</small></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="range">
+  <span class="kick" data-r>The range</span>
+  <h2 class="h" data-r>One bottle, <em>every</em> room.</h2>
+  <p class="lede" data-r>Four formulas at launch. They all use the same bottle, so switching is just a rinse.</p>
+  <div class="range">
+    <article data-r><img src="media/sink.jpg" alt="Cleaning a kitchen sink" loading="lazy"><div><h3>Kitchen</h3><p>Cuts grease on hobs and counters. Food-safe once wiped.</p><small>12 tablets · £14</small></div></article>
+    <article data-r><img src="media/bathroom.jpg" alt="A bright bathroom" loading="lazy"><div><h3>Bathroom</h3><p>Lifts limescale from taps and tiles. Glasgow water is soft; we made it work for hard water too.</p><small>12 tablets · £14</small></div></article>
+    <article data-r><img src="media/tap.jpg" alt="A kitchen tap" loading="lazy"><div><h3>Glass &amp; steel</h3><p>Streak-free on mirrors, windows and stainless steel.</p><small>12 tablets · £14</small></div></article>
+    <article data-r><img src="media/bottles.jpg" alt="Clear glass swing-top bottles" loading="lazy"><div><h3>Floor</h3><p>One tablet in a bucket of warm water. Safe on wood and stone.</p><small>8 tablets · £12</small></div></article>
+  </div>
+</section>
+
+<section id="band">
+  <video src="media/fizz.mp4" poster="media/fizz.jpg" muted loop playsinline autoplay></video>
+  <p data-r>Two minutes of fizz. <em>Years</em> of bottle.</p>
+</section>
+
+<section class="sec dark" id="launch">
+  <span class="kick" data-r>Launch</span>
+  <h2 class="h" data-r>Dropping <em>12 January</em>.</h2>
+  <p class="lede" data-r>Waitlist members get first dibs on the launch box and a price that's locked for as long as you subscribe.</p>
+  <div class="cd" id="cd" data-r><div><b>43</b><span>days</span></div><div><b>13</b><span>hours</span></div><div><b>52</b><span>minutes</span></div></div>
+  <div class="tiers">
+    <div class="tier" data-r><small>Try it</small><h3>Starter</h3><div class="p">£22<s>£28</s></div><ul><li>One glass bottle and trigger</li><li>12 tablets, one scent</li><li>Free delivery</li></ul><a class="btn" href="#join">Reserve</a></div>
+    <div class="tier mid" data-r><small>Most people</small><h3>Whole home</h3><div class="p">£48<s>£62</s></div><ul><li>Three glass bottles</li><li>36 tablets, mix your scents</li><li>Refills every 3 months, skip anytime</li><li>Launch price locked</li></ul><a class="btn" href="#join">Reserve</a></div>
+    <div class="tier" data-r><small>Refill only</small><h3>Tablets</h3><div class="p">£14</div><ul><li>12 tablets in a letterbox pack</li><li>Compostable paper pouch</li><li>Any bottle works</li></ul><a class="btn" href="#join">Reserve</a></div>
+  </div>
+</section>
+
+<section class="sec" id="refer">
+  <span class="kick" data-r>Move up the list</span>
+  <h2 class="h" data-r>Bring a friend, <em>skip</em> the queue.</h2>
+  <div class="refer">
+    <div data-r><p class="lede">The first 2,000 boxes ship on launch day. Every friend who joins with your link moves you up 150 places.</p></div>
+    <div class="queue" data-r><div class="pos" id="qp">#4,812<small>in the queue</small></div><div class="lane" id="lane"><span style="left:16px">back</span><span style="right:16px">launch day</span><i id="qi"></i></div><input type="range" id="qr" min="0" max="20" value="0" aria-label="Friends invited"><p id="qt">Invite friends and watch your place move. 0 friends invited.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="story" style="padding-top:0">
+  <span class="kick" data-r>From Glasgow</span>
+  <h2 class="h" data-r>Made in a <em>tenement</em> kitchen.</h2>
+  <div class="story">
+    <figure class="a" data-r><img src="media/glasgow.jpg" alt="Old stone buildings on a hill in a Scottish city" loading="lazy"><figcaption>the West End, where it started</figcaption></figure>
+    <figure class="b" data-r><img src="media/tenement.jpg" alt="Red sandstone tenements at sunset" loading="lazy"><figcaption>tenement flat no. 2/1</figcaption></figure>
+    <div class="t" data-r>"We were rinsing out the fifth plastic spray bottle of the month and realised we were recycling water. Two years and four hundred test tablets later, here we are."<small>the two people behind Plink, Glasgow</small></div>
+    <figure class="c" data-r><img src="media/bottles.jpg" alt="Glass bottles" loading="lazy"><figcaption>prototype bottle 7 of 11</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <span class="kick" data-r>Questions</span>
+  <h2 class="h" data-r>Before you <em>drop</em> one.</h2>
+  <div class="faq">
+    <details open><summary>Does it clean as well as the stuff in plastic?</summary><p>Yes. We tested every formula against the best-selling sprays on the same surfaces and the same mess. Bathroom took the longest to get right.</p></details>
+    <details><summary>How long does a bottle last once mixed?</summary><p>About three months. The colour fades as the formula ages, so you can see when it's time.</p></details>
+    <details><summary>Is it safe around kids and pets?</summary><p>Keep tablets out of reach like any cleaning product. Once mixed and wiped, surfaces are safe for food and paws.</p></details>
+    <details><summary>Can I use my own bottle?</summary><p>Any 500 ml spray bottle works. Ours is glass because it lasts and looks better on the side.</p></details>
+    <details><summary>When will I be charged?</summary><p>Not until your box ships in January. Joining the waitlist is free.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="join">
+  <div><span class="kick" data-r>Waitlist</span><h2 class="h" data-r>Get the first <em>fizz</em>.</h2><p class="lede" data-r>Join now and we'll email you the day before launch with your early-bird link. No spam, one email a month at most.</p></div>
+  <form data-r onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+    <h3>Join the waitlist</h3>
+    <label>First name<input type="text" required placeholder="Morven"></label>
+    <label>Email<input type="email" required placeholder="you@example.com"></label>
+    <label>Most interested in<select><option>Whole home</option><option>Starter</option><option>Tablets only</option></select></label>
+    <button class="btn">Save my place</button>
+    <p class="ok">You're on the list. Check your inbox for your link.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="big">plink</div>
+  <div class="cols">
+    <div><b>Shop</b><a href="#launch">Launch box</a><a href="#scents">Scents</a><a href="#range">The range</a></div>
+    <div><b>About</b><a href="#story">Our story</a><a href="#why">Why tablets</a><a href="#">Ingredients</a></div>
+    <div><b>Help</b><a href="#faq">FAQ</a><a href="#">Delivery</a><a href="#">Contact</a></div>
+    <div><b>Follow</b><a href="#join">Newsletter</a><a href="#">Glasgow, Scotland</a></div>
+  </div>
+  <div class="fine"><span>Plink is a fictional company</span><span>Site by LOLCorp PVT LTD</span></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(7);let time=0;
+
+/* ---------- HERO: tablet, splash, fizz, spray ---------- */
+const cv=$('#bt'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR}
+size();addEventListener('resize',size);
+function geo(){const mob=W<900;const s=Math.min(H/870,mob?W/480:W/1250)*(mob?.9:1);const bx=mob?W*.5:W*.66,base=mob?H*.86:H*.9;return{s,bx,base,bw:250*s,bh:470*s,nw:74*s,nh:62*s}}
+// water surface: a chain of damped springs coupled to their neighbours
+const NS=48,SH=new Float32Array(NS),SV=new Float32Array(NS);
+const tab={y:-260,v:0,state:'air',x:0,rot:.3,vr:0},drops=[],bubs=[],mist=[];
+let dye=0,diss=0,p=0;
+function target(){const r=$('#drop').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function bottlePath(g,inset=0){const {bx,base,bw,bh,nw,nh}=g,l=bx-bw/2+inset,r=bx+bw/2-inset,top=base-bh+inset,sh=60*g.s;cx.beginPath();
+  cx.moveTo(bx-nw/2+inset,top-nh);cx.lineTo(bx-nw/2+inset,top);cx.bezierCurveTo(bx-nw/2,top+sh*.4,l,top+sh*.3,l,top+sh);cx.lineTo(l,base-40*g.s);cx.quadraticCurveTo(l,base-inset,l+40*g.s,base-inset);cx.lineTo(r-40*g.s,base-inset);cx.quadraticCurveTo(r,base-inset,r,base-40*g.s);cx.lineTo(r,top+sh);cx.bezierCurveTo(r,top+sh*.3,bx+nw/2,top+sh*.4,bx+nw/2-inset,top);cx.lineTo(bx+nw/2-inset,top-nh);cx.closePath()}
+function frame(dt){
+  const g=geo(),{s,bx,base,bw,bh,nw,nh}=g;const wl=base-bh*.78;// water line
+  const capOn=sm(.6,.72,p),spray=sm(.74,.8,p)*(1-sm(.95,1,p));
+  // tablet: dropped on load, falls, splashes, sinks with drag, rests on the bottom
+  if(tab.state==='air'&&time>.5){tab.v+=1500*dt*s;tab.y+=tab.v*dt;tab.rot+=dt*3;if(base-bh-nh+tab.y*s>wl-10*s&&tab.y>0){}}
+  const ty=()=>base-bh-nh-30*s+tab.y;// tablet centre y in px
+  if(tab.state==='air'&&time>.5&&ty()>=wl){tab.state='water';const i=Math.round(NS/2);for(let k=-3;k<=3;k++){const j=i+k;if(j>=0&&j<NS)SV[j]-=(260-Math.abs(k)*60)*s}
+    for(let k=0;k<16;k++)drops.push({x:bx+(R()-.5)*30*s,y:wl,vx:(R()-.5)*260*s,vy:-(180+R()*260)*s,l:1});tab.v*=.25}
+  if(tab.state==='water'){tab.v+=(260*s-tab.v*2.2)*dt;tab.y+=tab.v*dt;tab.rot+=dt*(1-cl((ty()-wl)/(bh*.6)))*1.4;const floor=base-26*s;if(ty()>floor){tab.y-=ty()-floor;tab.v=0;tab.state='rest'}}
+  // dissolving: slowly by time once in water, faster with scroll
+  if(tab.state!=='air')diss=Math.max(diss,Math.min(1,diss+dt*.04),sm(.05,.55,p));
+  dye+= (Math.min(1,diss*1.15)-dye)*Math.min(1,dt*2);
+  // bubbles
+  const tsz=(1-diss*.85)*28*s;
+  if(tab.state!=='air'&&diss<.98){const rate=(tab.state==='rest'?120:70)*(1-diss*.6)*(1+sm(.05,.55,p));let n=rate*dt;while(n>0){if(R()<n)bubs.push({x:bx+(R()-.5)*tsz*1.4,y:ty()-tsz*.3,r:(1.6+R()*3.6)*s,vy:-20*s,ph:R()*6,w:.5+R()});n--}}
+  for(const b of bubs){b.vy+=(-420*s*(b.r/(3*s))**.5-b.vy*3)*dt;b.y+=b.vy*dt;b.x+=Math.sin(time*7*b.w+b.ph)*12*s*dt;b.r+=dt*.6*s;
+    if(b.y<=wl+surf(b.x,g)){b.dead=1;const j=Math.round((b.x-(bx-bw/2))/bw*(NS-1));if(j>=0&&j<NS)SV[j]-=26*s}}
+  for(let i=bubs.length-1;i>=0;i--)if(bubs[i].dead)bubs.splice(i,1);
+  // surface springs, plus a slow idle slosh so it is never still
+  for(let i=0;i<NS;i++){const l=SH[Math.max(0,i-1)],r=SH[Math.min(NS-1,i+1)];SV[i]+=(-60*SH[i]+90*(l+r-2*SH[i]))*dt;SV[i]*=1-2.2*dt}
+  for(let i=0;i<NS;i++)SH[i]+=SV[i]*dt;
+  for(const d of drops){d.vy+=1500*s*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>wl&&d.vy>0)d.l=0}
+  for(let i=drops.length-1;i>=0;i--)if(!drops[i].l)drops.splice(i,1);
+  // spray mist
+  const nzx=bx-nw/2-34*s,nzy=base-bh-nh-58*s;
+  if(spray>.2){const n=Math.floor(dt*220*spray);for(let k=0;k<n;k++){const a=Math.PI+(R()-.5)*.5;const sp=(500+R()*400)*s;mist.push({x:nzx,y:nzy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,r:(1+R()*2.5)*s})}}
+  for(const m of mist){m.vx*=1-2.6*dt;m.vy=m.vy*(1-2.6*dt)+60*s*dt;m.x+=m.vx*dt;m.y+=m.vy*dt;m.l-=dt*.9}
+  for(let i=mist.length-1;i>=0;i--)if(mist[i].l<=0)mist.splice(i,1);
+
+  // ---- draw ----
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+  // shadow
+  cx.fillStyle='rgba(15,59,52,.12)';cx.beginPath();cx.ellipse(bx,base+6*s,bw*.62,16*s,0,0,7);cx.fill();
+  // water body with surface
+  cx.save();bottlePath(g,7*s);cx.clip();
+  const c0=[214,238,236],c1=[150,222,170];const col=c0.map((v,i)=>Math.round(lerp(v,c1[i],dye)));
+  const gw=cx.createLinearGradient(0,wl,0,base);gw.addColorStop(0,`rgba(${col},.75)`);gw.addColorStop(1,`rgba(${col.map(v=>v-30)},.9)`);cx.fillStyle=gw;
+  cx.beginPath();const x0=bx-bw/2;cx.moveTo(x0,base+10);for(let i=0;i<NS;i++)cx.lineTo(x0+i/(NS-1)*bw,wl+SH[i]+Math.sin(time*1.6+i*.35)*1.6*s);cx.lineTo(x0+bw,base+10);cx.closePath();cx.fill();
+  // dye cloud around the tablet
+  if(tab.state!=='air'){const rg=cx.createRadialGradient(bx,ty(),2,bx,ty(),lerp(30,260,diss)*s);rg.addColorStop(0,`rgba(255,216,74,${.55*(1-diss*.6)})`);rg.addColorStop(1,'rgba(143,214,189,0)');cx.fillStyle=rg;cx.fillRect(x0,wl,bw,bh)}
+  // bubbles
+  for(const b of bubs){cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=1*s;cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.stroke();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.35,0,7);cx.fill()}
+  cx.restore();
+  // tablet (outside clip so it shows while falling)
+  if(tsz>2*s){cx.save();cx.translate(bx,ty());cx.rotate(tab.rot);cx.fillStyle='#ffd84a';cx.beginPath();cx.ellipse(0,0,tsz,tsz*.42,0,0,7);cx.fill();cx.fillStyle='#e9bd22';cx.beginPath();cx.ellipse(0,tsz*.12,tsz,tsz*.42,0,0,Math.PI);cx.fill();cx.fillStyle='#fff3';cx.beginPath();cx.ellipse(-tsz*.3,-tsz*.12,tsz*.35,tsz*.12,0,0,7);cx.fill();cx.restore()}
+  // droplets
+  cx.fillStyle='rgba(143,214,189,.9)';for(const d of drops){cx.beginPath();cx.arc(d.x,d.y,3*s,0,7);cx.fill()}
+  // glass
+  bottlePath(g);cx.fillStyle='rgba(255,255,255,.18)';cx.fill();cx.lineWidth=5*s;cx.strokeStyle='rgba(15,59,52,.28)';cx.stroke();
+  cx.lineWidth=2*s;cx.strokeStyle='rgba(255,255,255,.9)';cx.stroke();
+  cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.roundRect(bx-bw/2+18*s,base-bh+80*s,10*s,bh*.62,6*s);cx.fill();
+  cx.fillStyle='rgba(255,255,255,.25)';cx.beginPath();cx.roundRect(bx+bw/2-30*s,base-bh+100*s,6*s,bh*.4,4*s);cx.fill();
+  // fill line + printed mark
+  cx.strokeStyle='rgba(15,59,52,.35)';cx.lineWidth=1.5*s;cx.beginPath();cx.moveTo(bx+bw/2-44*s,base-bh*.78);cx.lineTo(bx+bw/2-18*s,base-bh*.78);cx.stroke();
+  cx.fillStyle='rgba(15,59,52,.55)';cx.font=`800 ${44*s}px Fun`;cx.textAlign='center';cx.fillText('plink',bx,base-bh*.3);cx.font=`400 ${15*s}px Xan`;cx.fillText('500 ml · tap water',bx,base-bh*.3+26*s);cx.textAlign='left';
+  // trigger head: comes down and screws on (a few turns of wobble), then the lever pulls
+  if(capOn>0){const y=lerp(-300*s,0,capOn)+(capOn<1?Math.sin(capOn*Math.PI*6)*4*s*(1-capOn):0),pull=spray>.2?Math.sin(time*10)*.5+.5:0;cx.save();cx.translate(bx,base-bh-nh+y);
+    cx.fillStyle='#0f3b34';cx.beginPath();cx.roundRect(-nw/2-8*s,-10*s,nw+16*s,34*s,8*s);cx.fill();// collar
+    cx.beginPath();cx.roundRect(-nw/2-20*s,-78*s,nw+44*s,70*s,[22*s,26*s,10*s,10*s]);cx.fill();// head
+    cx.beginPath();cx.roundRect(-nw/2-60*s,-64*s,46*s,22*s,8*s);cx.fill();// nozzle
+    cx.fillStyle='#ffd84a';cx.beginPath();cx.roundRect(-nw/2-62*s,-62*s,10*s,18*s,4*s);cx.fill();
+    cx.save();cx.translate(-nw/2-8*s,-30*s);cx.rotate(-.25-pull*.25);cx.fillStyle='#174a42';cx.beginPath();cx.roundRect(-14*s,0,22*s,66*s,10*s);cx.fill();cx.restore();// trigger
+    cx.restore()}
+  // mist
+  for(const m of mist){cx.fillStyle=`rgba(143,214,189,${(m.l*.7).toFixed(3)})`;cx.beginPath();cx.arc(m.x,m.y,m.r*(2-m.l),0,7);cx.fill()}
+  const st=p<.05&&diss<.15?0:p<.58?1:p<.74?2:3;$$('#chips span').forEach((c,i)=>c.classList.toggle('on',i===st));
+}
+function surf(x,g){const j=Math.round((x-(g.bx-g.bw/2))/g.bw*(NS-1));return j>=0&&j<NS?SH[j]:0}
+
+/* ---------- why: tablets vs bottles ---------- */
+$('#stack').innerHTML='<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>12 bottles</small></div><div class="tab"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><small>12 tablets</small></div>';
+
+/* ---------- scents ---------- */
+const SC=['#ffe27a','#c8b8f0','#a8e6a0','#e6efe9'];
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;$$('#slist button').forEach(x=>x.classList.toggle('on',x===b));$$('#sbig img').forEach(im=>im.style.opacity=+im.dataset.k===k?1:0);$('#mini').style.setProperty('--sc',SC[k])});
+$('#mini').style.setProperty('--sc',SC[0]);
+
+/* ---------- countdown (to 12 Jan 2027, 9am UK) ---------- */
+function cd(){let ms=Date.UTC(2027,0,12,9)-Date.now();if(ms>100*864e5)ms=Date.UTC(2027,0,12,9)-Date.UTC(2026,10,30,10,8);if(ms<0)return;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);const b=$$('#cd b');b[0].textContent=d;b[1].textContent=h;b[2].textContent=m}
+cd();setInterval(cd,30000);
+
+/* ---------- queue ---------- */
+function q(){const n=+$('#qr').value,pos=Math.max(1,4812-n*150);$('#qp').firstChild.textContent='#'+pos.toLocaleString('en-GB');$('#qt').textContent=`Invite friends and watch your place move. ${n} friend${n===1?'':'s'} invited${pos<=2000?': you\'re in the launch-day batch.':'.'}`;const lane=$('#lane').clientWidth;$('#qi').style.left=(8+(1-pos/4812)*(lane-56))+'px';$('#qi').style.background=pos<=2000?'#8fd6bd':'#ffd84a'}
+$('#qr').addEventListener('input',q);q();addEventListener('resize',q);
+
+/* ---------- clock-driven reveals: blocks rise like bubbles ---------- */
+const watch=[...document.querySelectorAll('[data-r]')];
+function reveal(){
+  for(const el of watch){if(el._t0!=null)continue;const r=el.getBoundingClientRect();if(r.top<innerHeight*.88&&r.bottom>0)el._t0=time}
+  for(const el of watch){if(el._t0==null||el._done)continue;const k=cl((time-el._t0)/1.0),e=1-Math.exp(-5*k)*Math.cos(6*k);el.style.opacity=cl(k*3);el.style.translate=`0 ${((1-e)*40).toFixed(1)}px`;el.style.rotate=`${(Math.sin(k*9)*(1-k)*1.2).toFixed(2)}deg`;if(k>=1){el._done=1;el.style.translate='none';el.style.rotate='none'}}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+  p+=(target()-p)*Math.min(1,dt*5);
+  const r=$('#drop').getBoundingClientRect();if(r.bottom>0)frame(dt);
+  reveal();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body></html>

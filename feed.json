@@ -1,6 +1,15 @@
 {
- "updated": "2026-11-29T10:17:13Z",
+ "updated": "2026-11-30T10:18:36Z",
  "items": [
+  {
+   "slug": "plink",
+   "title": "Plink",
+   "kind": "Product launch · Website",
+   "blurb": "A launch site where a cleaning tablet drops into a glass bottle, fizzes into spray as you scroll, then the trigger screws on and sprays.",
+   "url": "https://showcase.lolcorp.co.uk/plink/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/plink.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/plink.jpg"
+  },
   {
    "slug": "brigade",
    "title": "Brigade",
