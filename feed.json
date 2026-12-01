@@ -1,6 +1,15 @@
 {
- "updated": "2026-11-30T10:18:36Z",
+ "updated": "2026-12-01T10:09:35Z",
  "items": [
+  {
+   "slug": "ashlar",
+   "title": "Ashlar &amp; Lime",
+   "kind": "Architecture · Website",
+   "blurb": "An architecture studio website where sheets of tracing paper flutter onto the desk and draw themselves, until the finished model shows through.",
+   "url": "https://showcase.lolcorp.co.uk/ashlar/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/ashlar.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/ashlar.jpg"
+  },
   {
    "slug": "plink",
    "title": "Plink",

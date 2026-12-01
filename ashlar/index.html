@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashlar &amp; Lime · architects for daylight-led homes in Scotland</title>
+<meta name="description" content="Ashlar & Lime is a small Edinburgh architecture studio designing stone houses around the low Scottish sun. New homes, extensions and careful work to old buildings.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Gil;src:url(assets/fonts/gilda-display-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:IT;src:url(assets/fonts/inter-tight-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:IT;src:url(assets/fonts/inter-tight-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:IT;src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:AP;src:url(assets/fonts/anonymous-pro-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:AP;src:url(assets/fonts/anonymous-pro-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--paper:#f1ede4;--paper2:#e6e0d4;--lime:#faf8f3;--gr:#2b2b29;--gr2:#3d3d3a;--sand:#c9a77a;--sand2:#a98656;--slate:#5d6670;--oxide:#9c4a2f;--mute:#7a766d;--pad:clamp(16px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--gr)}
+body{font-family:IT,system-ui,sans-serif;font-weight:300;font-size:19px;line-height:1.62;color:var(--gr);background:var(--paper);overflow-x:hidden}
+img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+b,strong{font-weight:600}
+.h{font:400 clamp(42px,5.6vw,88px)/1.02 Gil,Georgia,serif;letter-spacing:-.015em;margin-bottom:28px}
+.h i{font-style:normal;color:var(--sand2)}
+.dark .h i{color:var(--sand)}
+.kick{display:flex;align-items:center;gap:14px;font:400 13px/1 AP;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:26px}
+.kick::before{content:attr(data-n);color:var(--oxide);font-weight:700}
+.kick::after{content:"";height:1px;width:60px;background:currentColor;opacity:.5}
+.lede{font-size:clamp(19px,1.6vw,23px);max-width:680px;color:#4a4842}
+.dark .lede{color:#c9c4b8}
+.sec{padding:clamp(100px,13vw,190px) var(--pad);position:relative}
+.dark{background:var(--gr);color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:14px;font:400 14px/1 AP;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:18px 24px;background:var(--gr);color:var(--lime);border:0;cursor:pointer;transition:gap .3s}
+.btn::after{content:"";width:24px;height:1px;background:currentColor}
+.btn:hover{gap:22px}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+[data-r]{opacity:0}
+/* header */
+#top{position:fixed;left:0;right:0;top:0;z-index:50;height:66px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);background:#f1ede4ee;backdrop-filter:blur(6px);border-bottom:1px solid #2b2b2918}
+#top .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+#top .brand img{width:30px;height:30px}
+#top .brand b{font:400 23px/1 Gil;font-weight:400}
+#top nav{display:flex;gap:28px;margin-left:auto;font:400 13px/1 AP;letter-spacing:.1em;text-transform:uppercase}
+#top nav a{text-decoration:none}
+#top .btn{padding:12px 16px;font-size:12px}
+@media(max-width:900px){#top nav{display:none}#top .btn{margin-left:auto}}
+
+/* HERO: tracing paper on the desk */
+#desk{height:620vh;position:relative}
+#desk .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(70% 80% at 64% 58%,#ebe6dc,#d8d2c6 90%)}
+#desk .stage::before{content:"";position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .37 0 0 0 0 .32 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hc{position:absolute;left:var(--pad);top:120px;width:min(440px,33vw);z-index:5}
+.hc h1{font:400 clamp(44px,5.4vw,84px)/1 Gil;letter-spacing:-.02em}
+.hc h1 i{font-style:normal;color:var(--sand2)}
+.hc p{margin-top:24px;font-size:19px;color:#4a4842;max-width:390px}
+.sheets{list-style:none;margin-top:34px;font:400 13px/1.4 AP;letter-spacing:.06em;color:var(--mute)}
+.sheets li{display:grid;grid-template-columns:40px 1fr;padding:10px 0;border-top:1px solid #2b2b2922;transition:color .4s}
+.sheets li b{color:var(--oxide);font-weight:700}
+.sheets li.on{color:var(--gr)}
+.table{position:absolute;left:calc(var(--pad) + min(480px,36vw));right:var(--pad);top:100px;bottom:40px;z-index:2}
+.pile{position:absolute;left:50%;top:50%;width:640px;height:452px;margin:-226px 0 0 -320px;transform-origin:50% 50%}
+.photo{position:absolute;inset:0;background:url(media/model.jpg) center/cover;box-shadow:0 30px 60px #2b2b2944;opacity:0}
+.sheet{position:absolute;inset:0;background:#fbfaf5c8;box-shadow:0 1px 0 #fff inset,0 8px 24px #2b2b2922;transform-origin:50% 50%;will-change:transform}
+.sheet::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#9bb2c414 1px,transparent 1px),linear-gradient(90deg,#9bb2c414 1px,transparent 1px);background-size:20px 20px}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.sheet svg .l{fill:none;stroke:#3a3a37;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.sheet svg .t{fill:none;stroke:#3a3a37;stroke-width:.7;opacity:.6}
+.sheet svg .r{fill:none;stroke:#9c4a2f;stroke-width:1.2;stroke-linecap:round}
+.sheet svg .rd{fill:none;stroke:#9c4a2f;stroke-width:1;stroke-dasharray:4 5}
+.sheet svg text{font:400 11px AP;fill:#3a3a37;letter-spacing:.06em}
+.sheet svg text.r2{fill:#9c4a2f;font:700 12px AP}
+.sheet .tb{position:absolute;right:14px;bottom:12px;font:400 10px/1.4 AP;color:#5a5852;text-align:right;letter-spacing:.08em;border-top:1px solid #3a3a3766;padding-top:4px;mix-blend-mode:multiply}
+@media(max-width:900px){.hc{top:84px;left:16px;right:16px;width:auto}.hc h1{font-size:40px}.hc p{display:none}.sheets{margin-top:12px}.sheets li{display:none}.sheets li.on:not(:has(+ li.on)){display:grid}.table{left:0;right:0;top:250px;bottom:20px}}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center;margin-top:60px}
+.intro img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.intro .facts{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.intro .facts div{border-top:1px solid #2b2b2933;padding-top:14px}
+.intro .facts b{display:block;font:400 44px/1 Gil;font-weight:400;color:var(--gr)}
+.intro .facts span{font:400 13px/1.4 AP;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+/* PROCESS */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:1px solid #2b2b2933}
+.proc article{padding:30px 26px 34px 0;border-right:1px solid #2b2b2922;min-height:360px}
+.proc article+article{padding-left:26px}
+.proc article:last-child{border-right:0}
+.proc small{font:700 13px/1 AP;color:var(--oxide);letter-spacing:.12em}
+.proc h3{font:400 32px/1.1 Gil;margin:16px 0 12px}
+.proc p{font-size:17px;color:#4a4842}
+.proc .wk{display:block;margin-top:22px;font:400 13px/1.4 AP;color:var(--mute);letter-spacing:.06em}
+.matimg{margin-top:80px;position:relative}
+.matimg img{width:100%;height:560px;object-fit:cover}
+.matimg figcaption{position:absolute;left:24px;bottom:22px;background:#f1ede4ee;padding:16px 20px;font:400 13px/1.5 AP;letter-spacing:.06em;max-width:380px}
+@media(max-width:900px){.proc{grid-template-columns:minmax(0,1fr)}.proc article{border-right:0;border-bottom:1px solid #2b2b2922;padding:24px 0!important;min-height:0}.matimg img{height:300px}}
+
+/* PROJECTS: index with cursor preview */
+.idx{margin-top:60px;border-top:1px solid #ffffff33;position:relative}
+.idx a{display:grid;grid-template-columns:70px minmax(0,1fr) 220px 90px;gap:20px;align-items:baseline;padding:28px 0;border-bottom:1px solid #ffffff22;text-decoration:none;transition:padding .3s,color .3s}
+.idx a:hover{padding-left:16px;color:var(--sand)}
+.idx a span{font:400 13px/1 AP;color:#9d988c;letter-spacing:.08em}
+.idx a b{font:400 clamp(28px,3vw,44px)/1.1 Gil;font-weight:400}
+.prev{position:fixed;left:0;top:0;width:360px;height:240px;pointer-events:none;z-index:40;opacity:0;transition:opacity .25s;background:center/cover;box-shadow:0 20px 40px #0008}
+@media(max-width:900px){.idx a{grid-template-columns:40px minmax(0,1fr);gap:10px}.idx a span:nth-child(3),.idx a span:nth-child(4){grid-column:2}}
+
+/* LIGHT: winter and summer sun */
+.light{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;margin-top:60px;align-items:center}
+.lsvg{background:var(--lime);border:1px solid #2b2b2922;padding:10px}
+.lsvg text{font:400 12px AP;fill:#5a5852}
+.lsvg .big{font:400 30px Gil;fill:#2b2b29}
+.light input{width:100%;accent-color:var(--oxide);margin:24px 0 10px}
+.light .months{display:flex;justify-content:space-between;font:400 12px/1 AP;color:var(--mute);letter-spacing:.06em}
+@media(max-width:900px){.light{grid-template-columns:minmax(0,1fr)}}
+
+/* BAND */
+#band{height:120vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 12vh}
+#band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2b2b29cc,#2b2b2900 55%)}
+#band p{position:relative;z-index:1;color:var(--lime);font:400 clamp(44px,6.6vw,108px)/1 Gil;letter-spacing:-.02em;max-width:1200px}
+#band p i{font-style:normal;color:var(--sand)}
+
+/* MATERIALS */
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:60px}
+.mats div{padding:26px 22px;min-height:260px;display:flex;flex-direction:column;gap:10px;background:var(--lime);border:1px solid #2b2b2918}
+.mats i{display:block;height:70px;margin-bottom:8px;background:var(--c)}
+.mats h3{font:400 26px/1.1 Gil}
+.mats p{font-size:15px;color:#4a4842}
+.mats small{margin-top:auto;font:400 12px/1.4 AP;color:var(--oxide);letter-spacing:.08em}
+@media(max-width:900px){.mats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mats div{min-height:0}}
+
+/* INTERIOR */
+#inside{height:120vh;background:url(media/interior.jpg) center/cover;position:relative;display:flex;align-items:center;padding:0 var(--pad)}
+#inside blockquote{background:#f1ede4f0;padding:44px 46px;max-width:560px;font:400 clamp(24px,2.3vw,32px)/1.35 Gil}
+#inside cite{display:block;margin-top:18px;font:400 13px/1.4 AP;font-style:normal;letter-spacing:.08em;color:var(--mute)}
+
+/* STUDIO */
+.studio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:60px}
+.studio figure{position:relative;overflow:hidden}
+.studio img{width:100%;height:100%;object-fit:cover}
+.studio figcaption{position:absolute;left:14px;bottom:12px;font:400 12px/1.4 AP;letter-spacing:.08em;color:#fff;background:#2b2b29aa;padding:6px 10px}
+.studio .a{grid-column:1/span 5;height:560px}.studio .b{grid-column:6/span 7;height:340px}.studio .c{grid-column:6/span 3;height:200px}
+.studio .addr{grid-column:9/span 4;font-size:17px}
+.studio .addr b{display:block;font:400 30px/1.15 Gil;font-weight:400;margin-bottom:10px}
+@media(max-width:900px){.studio>*{grid-column:1/-1!important;height:auto!important}.studio figure{height:240px!important}}
+
+/* FEES */
+.fees{margin-top:60px;max-width:1100px;border-top:1px solid #2b2b2933}
+.fees .row{display:grid;grid-template-columns:90px minmax(0,1fr) 200px;gap:20px;padding:24px 0;border-bottom:1px solid #2b2b2922;align-items:baseline}
+.fees .row span:first-child{font:700 13px/1 AP;color:var(--oxide);letter-spacing:.1em}
+.fees h3{font:400 26px/1.2 Gil}
+.fees p{font-size:16px;color:#4a4842;margin-top:4px}
+.fees .row span:last-child{font:400 15px/1.4 AP;text-align:right}
+@media(max-width:900px){.fees .row{grid-template-columns:minmax(0,1fr)}.fees .row span:last-child{text-align:left}}
+
+/* FAQ */
+.faq{margin-top:60px;max-width:1000px}
+.faq details{border-top:1px solid #2b2b2933;padding:24px 0}
+.faq details:last-child{border-bottom:1px solid #2b2b2933}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:400 26px/1.3 Gil}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:22px;height:22px;margin-top:6px;background:linear-gradient(var(--gr),var(--gr)) center/100% 1px no-repeat,linear-gradient(var(--gr),var(--gr)) center/1px 100% no-repeat;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:#4a4842;max-width:800px}
+/* CONTACT */
+#contact{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:70px;align-items:center;background:linear-gradient(90deg,#2b2b29f2,#2b2b29cc 55%,#2b2b2966),url(media/cottage.jpg) center/cover;color:var(--lime)}
+form{background:var(--paper);color:var(--gr);padding:34px;display:grid;gap:16px}
+form h3{font:400 30px/1.1 Gil}
+label{font:400 12px/1 AP;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:grid;gap:8px}
+input,select,textarea{font:300 17px/1.4 IT;color:var(--gr);background:transparent;border:0;border-bottom:1px solid #2b2b2955;padding:10px 0;text-transform:none;letter-spacing:0}
+form .btn{justify-content:center;margin-top:8px}
+form .ok{display:none;font:400 14px/1.5 AP}
+@media(max-width:900px){#contact{grid-template-columns:minmax(0,1fr)}}
+footer{padding:80px var(--pad) 40px;background:var(--gr);color:#c9c4b8;overflow:hidden}
+footer .big{font:400 clamp(48px,11vw,180px)/.95 Gil;letter-spacing:-.02em;color:var(--lime)}
+footer .big i{font-style:normal;color:var(--sand)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:60px 0;font-size:16px}
+footer .cols b{display:block;color:var(--lime);font-weight:400;font-family:AP;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:12px}
+footer .cols a{display:block;text-decoration:none;padding:3px 0}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 12px/1.5 AP;color:#8b867b;letter-spacing:.06em}
+@media(max-width:900px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head><body>
+
+<header id="top">
+  <a class="brand" href="#"><img src="src/img/logo.svg" alt=""><b>Ashlar &amp; Lime</b></a>
+  <nav><a href="#practice">Practice</a><a href="#projects">Projects</a><a href="#light">Light</a><a href="#materials">Materials</a><a href="#studio">Studio</a></nav>
+  <a class="btn" href="#contact">Start a project</a>
+</header>
+
+<section id="desk">
+  <div class="stage">
+    <div class="hc">
+      <h1>Houses drawn around <i>the low sun</i>.</h1>
+      <p>A small Edinburgh studio designing stone homes, extensions and careful repairs, one sheet of tracing paper at a time.</p>
+      <ol class="sheets" id="sheets"><li class="on"><b>01</b>Site, Kirk Brae, Fife</li><li><b>02</b>Ground floor plan</li><li><b>03</b>South elevation</li><li><b>04</b>Section, winter and summer sun</li><li><b>05</b>The model</li></ol>
+    </div>
+    <div class="table" id="table"><div class="pile" id="pile">
+      <div class="photo" id="photo"></div>
+      <div class="sheet"><svg viewBox="0 0 640 452">
+        <path class="t" d="M20 380 C140 350 220 400 330 360 S520 320 620 340"/><path class="t" d="M20 330 C150 300 230 350 340 310 S520 270 620 290"/><path class="t" d="M20 280 C160 250 250 300 350 262 S520 220 620 240"/><path class="t" d="M20 228 C170 200 260 250 360 214 S520 170 620 190"/><path class="t" d="M20 176 C180 150 270 198 370 166 S520 120 620 140"/>
+        <path class="l" d="M300 230 L392 206 L404 250 L360 262 L366 286 L318 298 Z"/><path class="l" d="M330 240 L372 229 L380 256 L338 266 Z"/>
+        <path class="l" d="M80 70 L80 120 M70 92 L80 70 L90 92"/><text x="74" y="138">N</text>
+        <path class="rd" d="M120 300 Q330 40 560 300"/><circle class="r" cx="170" cy="214" r="6"/><circle class="r" cx="330" cy="114" r="8"/><circle class="r" cx="500" cy="220" r="6"/>
+        <text class="r2" x="300" y="100">NOON 21 JUN</text><text x="120" y="420">SITE · KIRK BRAE · FIFE</text>
+        <path class="l" d="M440 360 L580 360 M440 356 L440 364 M580 356 L580 364"/><text x="486" y="380">20 m</text>
+      </svg><div class="tb">A&amp;L · KIRK BRAE<br>SK-01 · 1:500</div></div>
+      <div class="sheet"><svg viewBox="0 0 640 452">
+        <path class="l" d="M110 90 H350 V200 H520 V360 H110 Z"/><path class="l" d="M120 100 H340 V210 H510 V350 H120 Z"/>
+        <path class="l" d="M240 100 V350 M120 230 H240 M350 210 V350 M420 210 V280 H510"/>
+        <path class="t" d="M250 210 L340 300 M250 240 L330 320 M250 270 L310 330 M260 300 L290 330 M280 210 L340 270 M310 210 L340 240"/>
+        <path class="l" d="M200 350 a40 40 0 0 1 40 -40 M350 260 a34 34 0 0 0 34 34 M140 230 a30 30 0 0 0 30 -30"/>
+        <path class="l" d="M150 360 H210 M380 360 H480 M520 260 V320" style="stroke-width:3"/>
+        <text x="150" y="170">KITCHEN</text><text x="130" y="290">BOOT ROOM</text><text x="262" y="182">HALL</text><text x="270" y="290" class="r2">COURT</text><text x="390" y="250">STUDY</text><text x="410" y="330">LIVING</text>
+        <path class="r" d="M110 400 H520 M110 394 V406 M520 394 V406"/><text class="r2" x="290" y="420">16 400</text>
+      </svg><div class="tb">A&amp;L · KIRK BRAE<br>GA-10 · GROUND · 1:100</div></div>
+      <div class="sheet"><svg viewBox="0 0 640 452">
+        <path class="l" d="M40 360 H600"/>
+        <path class="l" d="M90 360 V220 L170 140 L250 220 V360"/><path class="l" d="M250 360 V260 H380 V360"/><path class="l" d="M380 360 V200 L470 120 L560 200 V360"/>
+        <path class="t" d="M90 250 H250 M90 280 H250 M90 310 H250 M90 340 H250 M380 230 H560 M380 260 H560 M380 290 H560 M380 320 H560"/>
+        <path class="t" d="M120 250 V280 M170 280 V310 M210 250 V280 M140 310 V340 M200 310 V340 M410 230 V260 M460 260 V290 M510 230 V260 M430 290 V320 M500 290 V320"/>
+        <path class="l" d="M140 270 H200 V340 H140 Z M150 270 V340 M270 280 H360 V360 M420 250 H520 V330 H420 Z M470 250 V330"/>
+        <path class="r" d="M600 120 V360"/><text class="r2" x="606" y="125">+7.2</text><text class="r2" x="606" y="365">±0</text>
+        <text x="60" y="410">SOUTH ELEVATION · ASHLAR + LIME HARL</text>
+      </svg><div class="tb">A&amp;L · KIRK BRAE<br>EL-20 · SOUTH · 1:100</div></div>
+      <div class="sheet"><svg viewBox="0 0 640 452">
+        <path class="l" d="M60 360 H580"/><path class="l" d="M120 360 V200 L300 90 L480 200 V360"/><path class="l" d="M135 360 V210 L300 108 L465 210 V360"/>
+        <path class="l" d="M135 250 H465"/><path class="l" d="M465 250 V330 M455 250 V330" style="stroke-width:2.5"/>
+        <path class="r" d="M600 300 L465 326"/><path class="r" d="M600 300 L470 326 L370 345"/><text class="r2" x="520" y="296">21 DEC · 11°</text>
+        <path class="rd" d="M600 70 L465 280"/><path class="rd" d="M465 280 L440 320"/><text class="r2" x="520" y="64">21 JUN · 57°</text>
+        <path class="t" d="M370 345 L300 360 M380 340 L330 360"/>
+        <text x="200" y="300">LIVING</text><text x="230" y="180">BEDROOM</text><text x="60" y="410">SECTION A-A · LOW WINTER SUN REACHES THE BACK WALL</text>
+      </svg><div class="tb">A&amp;L · KIRK BRAE<br>SE-30 · A-A · 1:50</div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <span class="kick" data-n="01" data-r>Practice</span>
+  <h2 class="h" data-r>Thick walls, <i>low light</i>, long lives.</h2>
+  <div class="intro">
+    <div data-r><p class="lede">In Scotland the winter sun barely clears the horizon at noon. We start every house there: where the light comes from on the darkest day, how deep it can reach, and what the walls are made of when it lands.</p>
+      <div class="facts"><div><b>14</b><span>years in the Old Town</span></div><div><b>62</b><span>houses and extensions built</span></div><div><b>6</b><span>people in the studio</span></div><div><b>3</b><span>RIAS awards</span></div></div></div>
+    <img src="media/model.jpg" alt="A white card model of a stone house with a courtyard on an oak plinth in low sun" data-r>
+  </div>
+</section>
+
+<section class="sec" id="process" style="padding-top:0">
+  <span class="kick" data-n="02" data-r>How we work</span>
+  <h2 class="h" data-r>Pencil first, <i>stone</i> last.</h2>
+  <div class="proc">
+    <article data-r><small>STAGE 1</small><h3>Walk the site</h3><p>A day on site with you, a compass and a flask. We note the sun, the wind, the neighbours and the views you'd miss.</p><span class="wk">2 weeks</span></article>
+    <article data-r><small>STAGE 2</small><h3>Draw by hand</h3><p>Sketches on tracing paper, then a card model you can hold up to the window at home.</p><span class="wk">6 to 8 weeks</span></article>
+    <article data-r><small>STAGE 3</small><h3>Planning &amp; detail</h3><p>Planning, building warrant and every junction drawn, so the builder never has to guess.</p><span class="wk">4 to 6 months</span></article>
+    <article data-r><small>STAGE 4</small><h3>On site</h3><p>We visit every fortnight, choose stone at the quarry with you and stay until the last lime coat has cured.</p><span class="wk">9 to 14 months</span></article>
+  </div>
+  <figure class="matimg" data-r><img src="media/materials.jpg" alt="A sandstone block, lime plaster, oiled oak and steel on tracing paper" loading="lazy"><figcaption>THE PALETTE FOR KIRK BRAE · CLASHACH SANDSTONE · LIME HARL · OILED OAK · BLACKENED STEEL</figcaption></figure>
+</section>
+
+<section class="sec dark" id="projects">
+  <span class="kick" data-n="03" data-r>Projects</span>
+  <h2 class="h" data-r>Selected <i>work</i>.</h2>
+  <div class="idx" id="idx" data-r>
+    <a href="#" data-img="media/model.jpg"><span>2026</span><b>Kirk Brae House</b><span>NEW HOUSE · FIFE</span><span>ON SITE</span></a>
+    <a href="#" data-img="media/cottage.jpg"><span>2025</span><b>Glen Shiel Byre</b><span>CONVERSION · HIGHLANDS</span><span>BUILT</span></a>
+    <a href="#" data-img="media/newtown.jpg"><span>2024</span><b>Drummond Place</b><span>TOWNHOUSE · EDINBURGH</span><span>BUILT</span></a>
+    <a href="#" data-img="media/interior.jpg"><span>2023</span><b>The Lime Room</b><span>EXTENSION · PERTHSHIRE</span><span>BUILT</span></a>
+    <a href="#" data-img="media/tower.jpg"><span>2022</span><b>Ardgour Tower</b><span>REPAIR · ARGYLL</span><span>BUILT</span></a>
+    <a href="#" data-img="media/coast.jpg"><span>2021</span><b>Shore Cottage</b><span>NEW HOUSE · EAST NEUK</span><span>BUILT</span></a>
+  </div>
+  <div class="prev" id="prev"></div>
+</section>
+
+<section class="sec" id="light">
+  <span class="kick" data-n="04" data-r>Light</span>
+  <h2 class="h" data-r>How deep does <i>December</i> reach?</h2>
+  <div class="light">
+    <div data-r><p class="lede">At 56° north the noon sun moves from 11° above the horizon in December to 57° in June. Slide through the year and watch where the light lands in a Kirk Brae room.</p>
+      <input type="range" id="mo" min="0" max="11" value="11" aria-label="Month"><div class="months"><span>JAN</span><span>APR</span><span>JUL</span><span>OCT</span><span>DEC</span></div></div>
+    <div class="lsvg" data-r><svg viewBox="0 0 700 390" id="lsvg">
+      <path d="M40 320 H660" stroke="#2b2b29" stroke-width="1.5"/><path d="M120 320 V120 L330 40 L540 120 V320" fill="none" stroke="#2b2b29" stroke-width="1.5"/>
+      <rect x="532" y="200" width="16" height="90" fill="#faf8f3" stroke="#2b2b29"/><polygon id="lp" fill="#c9a77a77"/><line id="lr" stroke="#9c4a2f" stroke-width="1.5"/>
+      <text x="140" y="350">SECTION · LIVING ROOM · SOUTH WINDOW</text><text class="big" x="40" y="62" id="lt">11°</text><text x="140" y="372" id="lm">NOON SUN · 21 DECEMBER</text>
+    </svg></div>
+  </div>
+</section>
+
+<section id="band">
+  <video src="media/sunmodel.mp4" poster="media/model.jpg" muted loop playsinline autoplay></video>
+  <p data-r>Drawn by hand. <i>Built in stone.</i></p>
+</section>
+
+<section class="sec" id="materials">
+  <span class="kick" data-n="05" data-r>Materials</span>
+  <h2 class="h" data-r>Five things, <i>close</i> to home.</h2>
+  <p class="lede" data-r>We use as few materials as we can, from as near as we can, and we tell you the distance on every drawing.</p>
+  <div class="mats">
+    <div data-r><i style="--c:linear-gradient(135deg,#d4b07a,#b8915a)"></i><h3>Sandstone</h3><p>Ashlar and rubble from working Scottish quarries.</p><small>62 MILES · MORAY</small></div>
+    <div data-r><i style="--c:linear-gradient(135deg,#f3efe6,#ddd6c8)"></i><h3>Lime</h3><p>Breathable harl and plaster that let old walls dry.</p><small>38 MILES · FIFE</small></div>
+    <div data-r><i style="--c:linear-gradient(135deg,#b88a55,#8f6438)"></i><h3>Oak</h3><p>Homegrown, air-dried, oiled, never varnished.</p><small>71 MILES · PERTHSHIRE</small></div>
+    <div data-r><i style="--c:linear-gradient(135deg,#4a4a48,#232322)"></i><h3>Steel</h3><p>Blackened by hand for lintels, rails and hinges.</p><small>12 MILES · LEITH</small></div>
+    <div data-r><i style="--c:linear-gradient(135deg,#6d7680,#4d555e)"></i><h3>Slate</h3><p>Reclaimed Ballachulish slate for roofs and sills.</p><small>RECLAIMED</small></div>
+  </div>
+</section>
+
+<section id="inside">
+  <blockquote data-r>"In January the sun comes all the way across the floor to the bench. We sit there with coffee and it feels like the house was built for that ten minutes."<cite>CLIENTS · THE LIME ROOM, PERTHSHIRE</cite></blockquote>
+</section>
+
+<section class="sec" id="studio">
+  <span class="kick" data-n="06" data-r>Studio</span>
+  <h2 class="h" data-r>Up a close in <i>the Old Town</i>.</h2>
+  <div class="studio">
+    <figure class="a" data-r><img src="media/closes.jpg" alt="A steep cobbled street of tall stone buildings" loading="lazy"><figcaption>OUR CLOSE, OFF THE COWGATE</figcaption></figure>
+    <figure class="b" data-r><img src="media/skyline.jpg" alt="The Edinburgh skyline of spires and stone" loading="lazy"><figcaption>THE VIEW FROM THE DRAWING ROOM</figcaption></figure>
+    <figure class="c" data-r><img src="media/royalmile.jpg" alt="A long stone street with a spire" loading="lazy"></figure>
+    <div class="addr" data-r><b>Ashlar &amp; Lime</b>3 Blackfriars Close<br>Edinburgh EH1 1NB<br>0131 496 0237<br><br>Visits by appointment. The model room is open on Thursday afternoons.</div>
+  </div>
+</section>
+
+<section class="sec" id="fees" style="padding-top:0">
+  <span class="kick" data-n="07" data-r>Fees</span>
+  <h2 class="h" data-r>What it <i>costs</i>, early.</h2>
+  <p class="lede" data-r>Fixed fees for the first stages, then a percentage of the build. You'll know the total before you sign anything.</p>
+  <div class="fees" data-r>
+    <div class="row"><span>STAGE 1</span><div><h3>Site visit and brief</h3><p>A day together on site and a written brief with a realistic budget.</p></div><span>£950 fixed</span></div>
+    <div class="row"><span>STAGE 2</span><div><h3>Concept design</h3><p>Sketches, a card model and a cost check with a quantity surveyor.</p></div><span>£4,800 fixed</span></div>
+    <div class="row"><span>STAGE 3</span><div><h3>Planning, warrant and detail</h3><p>Every drawing the council and the builder need.</p></div><span>6% of build</span></div>
+    <div class="row"><span>STAGE 4</span><div><h3>On site</h3><p>Fortnightly visits, valuations and the snagging list.</p></div><span>3% of build</span></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <span class="kick" data-n="08" data-r>Questions</span>
+  <h2 class="h" data-r>Before the <i>first</i> sketch.</h2>
+  <div class="faq">
+    <details open><summary>Do you only work in stone?</summary><p>Mostly, and with timber. We'll use what the site and budget call for, but we're happiest with materials that age well and can be repaired.</p></details>
+    <details><summary>Can you work on a listed building?</summary><p>Yes. About a third of our work is repair and change to listed and conservation-area buildings, with Historic Environment Scotland.</p></details>
+    <details><summary>How much does a new house cost to build?</summary><p>Most of our new houses cost £3,000 to £4,200 per square metre to build. We'll give you a realistic figure at the first meeting.</p></details>
+    <details><summary>Do you design outside Scotland?</summary><p>Occasionally, in the north of England. We need to be able to visit the site regularly.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div><span class="kick" data-n="09" data-r>Start a project</span><h2 class="h" data-r>Tell us about <i>the site</i>.</h2><p class="lede" data-r>Send a few lines and a photo or two. We'll reply within a week and, if it suits, arrange a day on site.</p></div>
+  <form data-r onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+    <h3>Start a project</h3>
+    <label>Name<input required placeholder="Isla Morton"></label>
+    <label>Where is the site?<input required placeholder="East Neuk, Fife"></label>
+    <label>What are you thinking of?<select><option>A new house</option><option>An extension</option><option>Repairs to an old building</option></select></label>
+    <label>Anything else<textarea rows="3" placeholder="A few lines about the place and the people"></textarea></label>
+    <button class="btn">Send</button>
+    <p class="ok">Thank you. We'll be in touch within a week.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="big">Ashlar <i>&amp;</i> Lime</div>
+  <div class="cols">
+    <div><b>Studio</b><a href="#practice">Practice</a><a href="#process">How we work</a><a href="#fees">Fees</a></div>
+    <div><b>Work</b><a href="#projects">Projects</a><a href="#light">Light studies</a><a href="#materials">Materials</a></div>
+    <div><b>Visit</b><a href="#studio">3 Blackfriars Close</a><a href="#studio">Edinburgh EH1 1NB</a></div>
+    <div><b>Contact</b><a href="#contact">Start a project</a><a href="#">Journal</a></div>
+  </div>
+  <div class="fine"><span>Ashlar &amp; Lime is a fictional studio</span><span>Site by LOLCorp PVT LTD</span></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+let time=0,p=0;
+
+/* ---------- HERO: tracing sheets flutter down onto the pile ---------- */
+const pile=$('#pile'),table=$('#table'),photo=$('#photo');
+function fit(){const r=table.getBoundingClientRect();const s=Math.min(r.width/700,r.height/520);pile.style.transform=`scale(${s})`}
+fit();addEventListener('resize',fit);
+const SH=$$('.sheet').map((el,i)=>{const lines=[...el.querySelectorAll('path,circle,line')];lines.forEach(l=>{const L=l.getTotalLength?l.getTotalLength():300;l._L=L;l.style.strokeDasharray=l.classList.contains('rd')?'':L;if(!l.classList.contains('rd'))l.style.strokeDashoffset=L});
+  return{el,lines,texts:[...el.querySelectorAll('text'),el.querySelector('.tb')],th:[0,.12,.27,.42][i],rest:{x:[-14,10,-6,8][i],y:[10,-6,6,-8][i],r:[-3.5,2.2,-1.4,3][i]},on:false,x:0,y:-900,vx:0,vy:0,r:0,t0:0,land:-1}});
+function target(){const r=$('#desk').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function sheetsFrame(dt){
+  for(const s of SH){const want=s.th===0?(time>.35||p>.01):p>=s.th;
+    if(want&&!s.on){s.on=true;s.t0=time;s.y=-620;s.x=s.rest.x+(Math.random()<2?((SH.indexOf(s)%2)?-120:140):0);s.vy=0;s.land=-1}
+    if(!want&&s.on){s.on=false}
+    if(s.on&&s.land<0){// falling leaf: drag-limited fall, side-slip that swings back and forth, tilt follows the slip
+      const lt=time-s.t0;s.vy+=(1100-0.0062*s.vy*Math.abs(s.vy))*dt;const sway=Math.sin(lt*3.1)*220*Math.exp(-lt*.9);
+      s.vx=sway;s.x+=(s.vx+(s.rest.x-s.x)*1.6)*dt;s.y+=s.vy*dt;s.r=lerp(s.r,s.rest.r+s.vx*.035,Math.min(1,dt*8));
+      if(s.y>=s.rest.y){s.y=s.rest.y;s.land=time}}
+    else if(s.on){const k=1-Math.exp(-(time-s.land)*7);s.x=lerp(s.x,s.rest.x,k*.5);s.r=lerp(s.r,s.rest.r,k*.5)}
+    else{s.y=Math.max(-900,s.y-1400*dt);s.land=-1}
+    // shadow lifts with height; a flat sheet casts a tight shadow
+    const h=cl((s.rest.y-s.y)/600);s.el.style.boxShadow=`0 1px 0 #fff inset,0 ${(8+h*60).toFixed(0)}px ${(24+h*50).toFixed(0)}px #2b2b29${h>.02?'33':'22'}`;
+    const sk=s.land<0&&s.on?Math.sin((time-s.t0)*3.1)*10*Math.exp(-(time-s.t0)*.9):0;
+    s.el.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) rotate(${s.r.toFixed(2)}deg) rotateX(${sk.toFixed(1)}deg) scale(${(1+h*.06).toFixed(3)})`;
+    // pencil lines draw in once the sheet is down
+    const dk=s.land>0?cl((time-s.land-.05)/1.6):0;s.lines.forEach((l,j)=>{if(l.classList.contains('rd')){l.style.opacity=dk>.5?1:0;return}const kk=cl(dk*1.4-j/s.lines.length*.4);l.style.strokeDashoffset=l._L*(1-kk)});
+    s.texts.forEach(t=>t&&(t.style.opacity=cl(dk*2-1)));
+    s.el.style.opacity=s.on||s.y>-850?lerp(1,.18,sm(.6,.72,p)):0}
+  // the built thing appears under the drawings
+  const ph=sm(.58,.72,p);photo.style.opacity=ph;photo.style.transform=`scale(${lerp(.94,1,ph)})`;
+  const ci=p<.12?0:p<.27?1:p<.42?2:p<.58?3:4;$$('#sheets li').forEach((l,i)=>l.classList.toggle('on',i<=ci))
+}
+
+/* ---------- PROJECTS cursor preview ---------- */
+const prev=$('#prev');$$('#idx a').forEach(a=>{a.addEventListener('mouseenter',()=>{prev.style.backgroundImage=`url(${a.dataset.img})`;prev.style.opacity=1});a.addEventListener('mouseleave',()=>prev.style.opacity=0)});
+addEventListener('mousemove',e=>{prev.style.transform=`translate(${e.clientX+24}px,${e.clientY-120}px)`});
+
+/* ---------- LIGHT: noon sun at 56°N through the year ---------- */
+const MN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'],DAY=[21,52,80,111,141,172,202,233,264,294,325,355];
+function light(){const m=+$('#mo').value,n=DAY[m],dec=23.44*Math.sin(2*Math.PI*(284+n)/365),el=90-55.95+dec;
+  const wx=540,wtop=200,wbot=290,t=Math.tan(el*Math.PI/180);// light enters between window head and sill, travels left and down to the floor (y=320)
+  const xh=wx-(320-wtop)/t,xs=wx-(320-wbot)/t;$('#lp').setAttribute('points',`${wx},${wtop} ${wx},${wbot} ${Math.max(125,xs)},320 ${Math.max(125,xh)},320`);
+  $('#lr').setAttribute('x1',wx+160);$('#lr').setAttribute('y1',wtop-160*t);$('#lr').setAttribute('x2',wx);$('#lr').setAttribute('y2',wtop);
+  $('#lt').textContent=Math.round(el)+'°';$('#lm').textContent='NOON SUN · 21 '+MN[m]+' · LIGHT REACHES '+((wx-Math.max(125,xh))/40).toFixed(1)+' M IN'}
+$('#mo').addEventListener('input',light);light();
+
+/* ---------- reveals: a hairline draws, then the block settles ---------- */
+const watch=[...document.querySelectorAll('[data-r]')];
+function reveal(){for(const el of watch){if(el._t0==null){const r=el.getBoundingClientRect();if(r.top<innerHeight*.88&&r.bottom>0)el._t0=time}
+  if(el._t0==null||el._done)continue;const k=cl((time-el._t0)/1.1),e=1-Math.pow(1-cl((k-.15)/.85),3);el.style.opacity=e;el.style.clipPath=`inset(0 0 ${((1-e)*14).toFixed(1)}% 0)`;el.style.translate=`0 ${((1-e)*12).toFixed(1)}px`;
+  el.style.boxShadow=k<1?`inset 0 1px 0 rgba(156,74,47,${(Math.sin(k*Math.PI)*.8).toFixed(2)})`:'';if(k>=1){el._done=1;el.style.clipPath='none';el.style.translate='none';el.style.boxShadow=''}}}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
+  p+=(target()-p)*Math.min(1,dt*5);const r=$('#desk').getBoundingClientRect();if(r.bottom>0)sheetsFrame(dt);
+  reveal();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body></html>
