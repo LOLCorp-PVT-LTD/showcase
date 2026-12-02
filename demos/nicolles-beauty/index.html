@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicolle&#x27;s Beauty &amp; Aesthetics · Beauty &amp; aesthetics in Shoeburyness (demo)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A demo website concept for Nicolle&#x27;s Beauty &amp; Aesthetics, 20 High Street, Shoeburyness SS3 9AH. Designed by LOLCorp PVT LTD.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#f7f3ef;--ink:#2a2420;--ac:#a87b5f;--sf:#ece2d8;--g:#6e7f73;--on:#fff;--r:14px;--fd:"Marcellus";--fb:"Outfit"}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb),system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.dsp{font-family:var(--fd),serif;font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.demo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:10px 16px;border-radius:99px;box-shadow:0 10px 30px #0004;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px)}
+.demo b{color:#ffd54a;font-weight:600}.demo a{color:#fff;opacity:.75;white-space:nowrap}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s}
+nav.s{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 #0000000f}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{font-family:var(--fd);font-size:26px;text-decoration:none;white-space:nowrap}
+.logo i{color:var(--ac);font-style:normal}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px}nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:var(--r);transition:transform .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px color-mix(in srgb,var(--ac) 40%,transparent)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn svg{width:18px;height:18px}
+.kick{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);font-weight:600;display:flex;gap:10px;align-items:center}
+.kick:before{content:"";width:28px;height:1.5px;background:currentColor}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 90px}
+.hero h1{font-size:clamp(52px,7.4vw,112px);margin:22px 0 24px}
+.hero p.l{font-size:19px;max-width:520px;opacity:.85}
+.hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero .w{position:relative;z-index:3;width:100%}
+canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.rate{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:14px;opacity:.85}.rate .st{color:var(--g);letter-spacing:2px;font-size:17px}
+/* split */
+.L-split .hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.coll{position:relative;height:620px}
+.coll img{position:absolute;object-fit:cover;border-radius:calc(var(--r)*2);box-shadow:0 30px 60px #0003;transition:transform .2s ease-out}
+.coll .a{width:78%;height:78%;right:0;top:0}.coll .b{width:52%;height:50%;left:0;bottom:0;border:8px solid var(--bg)}
+.coll .tag{position:absolute;left:8%;top:12%;background:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 10px 30px #0002;z-index:2;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* full */
+.L-full .hero{color:#fff;align-items:flex-end}
+.L-full .hero .bg{position:absolute;inset:0;z-index:0}
+.L-full .hero .bg img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,-1%)}}
+.L-full .hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0006 0%,#0000 30%,#000c 100%),linear-gradient(90deg,#000b,#0000 65%)}
+.L-full .hero h1,.L-full .hero p{text-shadow:0 2px 24px #0008}
+.L-full .hero h1 em{color:#f6dcb4}
+.L-full nav:not(.s){color:#fff}
+/* trade */
+.L-trade .hero{background:var(--ink);color:var(--bg)}
+.L-trade .hero .pic{position:absolute;right:0;top:0;bottom:0;width:50%;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);z-index:1}
+.L-trade .hero .pic img{width:100%;height:100%;object-fit:cover}
+.L-trade .hero .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),transparent 40%)}
+.L-trade .hero h1{max-width:640px;text-transform:uppercase;letter-spacing:0}
+.L-trade .hero h1 em{font-style:normal;color:var(--ac)}
+.L-trade .hero .w>div{max-width:620px}
+.L-trade nav:not(.s){color:var(--bg)}
+.badges{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.badges div{border:1.5px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:14px 18px;border-radius:var(--r)}
+.badges b{display:block;font-family:var(--fd);font-size:30px;color:var(--g);line-height:1}.badges span{font-size:13px;opacity:.7}
+.hazard{position:absolute;left:0;right:0;bottom:0;height:14px;z-index:3;background:repeating-linear-gradient(-45deg,var(--ac) 0 18px,var(--ink) 18px 36px);background-size:51px 14px;animation:hz 1.6s linear infinite}
+@keyframes hz{to{background-position:51px 0}}
+/* marquee */
+.L-marquee .hero{flex-direction:column;justify-content:center;padding-top:110px}
+.mq{white-space:nowrap;font-family:var(--fd);font-size:clamp(90px,15vw,230px);line-height:.95;text-transform:uppercase;width:100%;overflow:hidden;position:relative;z-index:1}
+.mq span{display:inline-block;animation:mq 26s linear infinite;padding-right:.4em}
+.mq.r span{animation-direction:reverse;-webkit-text-stroke:2px var(--ink);color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.L-marquee .mid{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:40px;align-items:center;margin:34px auto;width:100%}
+.L-marquee .mid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:0 40px 80px #0006}
+.L-marquee .mid h1{font-size:clamp(40px,4.4vw,64px);margin:16px 0}
+.L-marquee .mid .rt{align-self:end;padding-bottom:30px}
+/* editorial */
+.L-editorial .hero{text-align:center;flex-direction:column;justify-content:flex-start;padding-top:150px}
+.L-editorial .hero .kick{justify-content:center}.L-editorial .hero .kick:after{content:"";width:28px;height:1.5px;background:currentColor}
+.L-editorial .hero p.l{margin:0 auto}.L-editorial .hero .cta{justify-content:center}
+.L-editorial .hero h1{font-size:clamp(56px,8.4vw,128px)}
+.trio{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:28px;align-items:end;margin-top:70px}
+.trio img{width:100%;object-fit:cover}
+.trio .c{aspect-ratio:3/3.6;border-radius:999px 999px 0 0}
+.trio .s1,.trio .s2{aspect-ratio:3/4;border-radius:var(--r)}.trio .s1{transform:translateY(-40px)}
+/* arch */
+.L-arch .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.archi{position:relative}
+.archi img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px var(--r) var(--r)}
+.ring{position:absolute;left:-60px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;box-shadow:0 20px 40px #0003}
+.ring svg{position:absolute;inset:0;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ring b{font-family:var(--fd);font-size:34px}
+/* cards */
+.L-cards .hero .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.fan{position:relative;height:600px}
+.fan img{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:3/4;object-fit:cover;border-radius:calc(var(--r)*1.5);box-shadow:0 30px 60px #0004;transition:transform 1s cubic-bezier(.6,.05,.2,1),z-index 0s .5s}
+/* sections */
+section{padding:130px 0;position:relative}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+.sh h2{font-size:clamp(44px,5.2vw,76px);max-width:760px;margin-top:18px}
+.sh p{max-width:380px;opacity:.75}
+.strip{background:var(--ink);color:var(--bg);padding:26px 0;overflow:hidden}
+.strip .t{display:flex;width:max-content;animation:mq 30s linear infinite}
+.strip span{font-family:var(--fd);font-size:30px;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.strip span:after{content:"✦";color:var(--ac);font-size:20px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.svc div{background:var(--sf);padding:34px 30px 38px;border-radius:calc(var(--r)*1.4);transition:transform .35s,background .35s,color .35s;position:relative;overflow:hidden}
+.svc div:hover{transform:translateY(-6px);background:var(--ac);color:var(--on)}
+.svc small{font-size:13px;opacity:.55;letter-spacing:.1em}
+.svc h3{font-size:32px;margin:40px 0 10px}
+.svc p{opacity:.8;font-size:16px}
+.gal{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:300px 300px;gap:22px}
+.gal figure{overflow:hidden;border-radius:calc(var(--r)*1.4);position:relative}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about .big{font-family:var(--fd);font-size:clamp(34px,3.6vw,52px);line-height:1.12}
+.about ul{list-style:none;margin-top:34px}
+.about li{padding:20px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);display:flex;gap:18px;font-size:19px}
+.about li b{color:var(--ac);font-family:var(--fd)}
+.visit{background:var(--sf)}
+.vg{display:grid;grid-template-columns:1fr 1.25fr;gap:50px}
+.card{background:var(--bg);border-radius:calc(var(--r)*1.4);padding:40px}
+.card h3{font-size:34px;margin-bottom:20px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:16px}
+.card dt{opacity:.6}
+.card .addr{font-size:19px;margin-bottom:26px}
+.map{border-radius:calc(var(--r)*1.4);overflow:hidden;min-height:440px;background:var(--sf) url(img/3.jpg) center/cover}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:saturate(.7)}
+.end{text-align:center;padding:160px 0 150px;background:var(--ac);color:var(--on);overflow:hidden}
+.end h2{font-size:clamp(56px,8vw,128px)}
+.end h2 em{color:inherit;opacity:.85}
+.end p{max-width:520px;margin:24px auto 40px;opacity:.85;font-size:19px}
+.end .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.end .btn{background:var(--on);color:var(--ac)}.end .btn.o{background:transparent;color:var(--on)}
+footer{background:var(--ink);color:var(--bg);padding:70px 0 110px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{font-size:34px;white-space:normal}footer .wrap>div{min-width:0}footer p{opacity:.65;margin-top:8px}
+footer a{opacity:.8}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero .rv{transition-delay:calc(var(--d,0)*120ms)}
+.pole{position:absolute;right:6%;top:18%;width:34px;height:300px;border-radius:17px;background:repeating-linear-gradient(-50deg,var(--ac) 0 22px,#fff 22px 44px,#1f4fa8 44px 66px,#fff 66px 88px);background-size:100% 400px;animation:pole 3s linear infinite;z-index:3;box-shadow:inset -8px 0 14px #0006,inset 6px 0 10px #fff6,0 0 0 6px #222,0 0 0 8px #555}
+@keyframes pole{to{background-position:0 400px}}
+@media (max-width:900px){
+ body{font-size:16px}.logo{font-size:20px;overflow:hidden;text-overflow:ellipsis;min-width:0}.mq{max-width:100vw}.wrap{padding:0 20px}nav ul{display:none}nav .btn{padding:10px 16px}
+ .hero{min-height:auto;padding:110px 0 70px}
+ .L-split .hero .w,.L-arch .hero .w,.L-cards .hero .w,.about,.vg{grid-template-columns:minmax(0,1fr);gap:40px}
+ .coll{height:420px}.fan{height:440px}.ring{left:10px;bottom:-30px;width:120px;height:120px}
+ .L-trade .hero .pic{position:relative;width:100%;height:280px;clip-path:none;margin-top:40px}.L-trade .hero{flex-direction:column}
+ .L-marquee .mid{grid-template-columns:minmax(0,1fr);margin:20px 0;gap:24px;padding:0 20px}.L-marquee .mid .rt{padding:0}
+ .trio{grid-template-columns:1fr 1fr;gap:12px}.trio .s2{display:none}.trio .s1{transform:none}
+ section{padding:84px 0}.svc{grid-template-columns:minmax(0,1fr)}.svc h3{margin-top:24px}
+ .gal{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.gal figure{height:260px}.gal figure:first-child{grid-row:auto}
+ .pole{right:14px;top:84px;height:140px;width:22px}
+ .demo{font-size:12px;bottom:10px}.demo a{display:none}
+ .card{padding:28px}
+}
+</style></head>
+<body class="L-arch">
+<nav><div class="wrap"><a class="logo" href="#top">Nicolle&#x27;s<i>.</i></a><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#visit">Visit</a></li></ul><a class="btn" href="tel:+447791063215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Call</span></a></div></nav>
+<header class="hero" id="top"><canvas class="fx" data-k="glow"></canvas><div class="wrap w"><div><span class="kick rv" style="--d:1">Beauty &amp; aesthetics · Shoeburyness High Street</span><h1 class="rv" style="--d:2">Time set aside<br><em>just for you.</em></h1><p class="l rv" style="--d:3">Beauty treatments, aesthetics and massage on Shoeburyness High Street. Calm, careful and personal.</p><div class="cta rv" style="--d:4"><a class="btn" href="tel:+447791063215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 07791 063215</a><a class="btn o" href="https://wa.me/447791063215"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>WhatsApp us</a></div><div class="rate rv" style="--d:5"><span class="st">★★★★★</span><span><b>5.0</b> from 7 Google reviews</span></div></div><div class="archi rv" style="--d:3"><img src="img/0.jpg" alt="Beauty &amp; aesthetics"><div class="ring"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><text font-size="11.5" letter-spacing="2.4" fill="currentColor"><textPath href="#cp">NICOLLE&#x27;S · SHOEBURYNESS · </textPath></text></svg><b>✦</b></div></div></div></header>
+<div class="strip" aria-hidden="true"><div class="t"><span>Rated 5.0 on Google</span><span>Consultation first, always</span><span>Book by phone or message</span><span>Beauty &amp; aesthetics</span><span>Shoeburyness</span><span>Rated 5.0 on Google</span><span>Consultation first, always</span><span>Book by phone or message</span><span>Beauty &amp; aesthetics</span><span>Shoeburyness</span><span>Rated 5.0 on Google</span><span>Consultation first, always</span><span>Book by phone or message</span><span>Beauty &amp; aesthetics</span><span>Shoeburyness</span><span>Rated 5.0 on Google</span><span>Consultation first, always</span><span>Book by phone or message</span><span>Beauty &amp; aesthetics</span><span>Shoeburyness</span></div></div>
+<section id="services"><div class="wrap"><div class="sh rv"><div><span class="kick">What we do</span><h2>Everything you need, <em>done properly.</em></h2></div><p>Get in touch for prices and availability. We'll always tell you straight.</p></div><div class="svc"><div class="rv" style="transition-delay:0ms"><small>01</small><h3>Facials</h3><p>Cleanse, treat and glow.</p></div><div class="rv" style="transition-delay:90ms"><small>02</small><h3>Aesthetics</h3><p>Consultation-led treatments.</p></div><div class="rv" style="transition-delay:180ms"><small>03</small><h3>Massage</h3><p>Unwind properly.</p></div><div class="rv" style="transition-delay:0ms"><small>04</small><h3>Brows &amp; lashes</h3><p>Shape, tint and lift.</p></div><div class="rv" style="transition-delay:90ms"><small>05</small><h3>Waxing</h3><p>Quick and gentle.</p></div><div class="rv" style="transition-delay:180ms"><small>06</small><h3>Gift vouchers</h3><p>Treat someone you love.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap gal"><figure class="rv"><img src="img/3.jpg" alt="" loading="lazy"></figure><figure class="rv"><img src="img/1.jpg" alt="" loading="lazy"></figure><figure class="rv"><img src="img/2.jpg" alt="" loading="lazy"></figure></div></section>
+<section id="about"><div class="wrap about"><div class="rv"><span class="kick">About us</span><p class="big" style="margin-top:22px">Nicolle&#x27;s is a beauty &amp; aesthetics in Shoeburyness, run by people who care about doing it properly, every single time.</p></div><div class="rv"><ul><li><b>01</b>Rated 5.0 on Google</li><li><b>02</b>Consultation first, always</li><li><b>03</b>Book by phone or message</li></ul></div></div></section>
+<section class="visit" id="visit"><div class="wrap"><div class="sh rv"><div><span class="kick">Find us</span><h2>Come and <em>say hello.</em></h2></div></div><div class="vg"><div class="card rv"><h3>Nicolle&#x27;s Beauty &amp; Aesthetics</h3><p class="addr">20 High Street, Shoeburyness SS3 9AH</p><dl><dt>Tue–Sat</dt><dd>10:00–16:00</dd><dt>Sun–Mon</dt><dd>Closed</dd><dt>Phone</dt><dd><a href="tel:+447791063215">07791 063215</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/nicollesbeautyaesthetics/" rel="noopener">Follow us</a></dd></dl><a class="btn" style="margin-top:30px" href="https://www.google.com/maps/search/?api=1&query=Nicolle%27s%20Beauty%20%26%20Aesthetics%2C%2020%20High%20Street%2C%20Shoeburyness%20SS3%209AH" rel="noopener">Get directions</a></div><div class="map rv"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=Nicolle%27s%20Beauty%20%26%20Aesthetics%2C%2020%20High%20Street%2C%20Shoeburyness%20SS3%209AH&z=15&output=embed"></iframe></div></div></div></section>
+<section class="end"><div class="wrap"><h2 class="rv">Ready when <em>you are.</em></h2><p class="rv">Give us a call or drop us a WhatsApp and we'll get you sorted.</p><div class="cta rv"><a class="btn" href="tel:+447791063215"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 07791 063215</a><a class="btn o" href="https://wa.me/447791063215"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>WhatsApp</a></div></div></section>
+<footer><div class="wrap"><div><a class="logo" href="#top">Nicolle&#x27;s<i style="color:var(--ac)">.</i></a><p>20 High Street, Shoeburyness SS3 9AH</p></div><div><p>07791 063215</p><p>Site by LOLCorp PVT LTD</p></div></div></footer>
+<div class="demo"><span>Demo website for Nicolle&#x27;s by LOLCorp · <b>yours for £99/month</b></span><a href="https://showcase.lolcorp.co.uk/" rel="noopener">More work →</a></div>
+<script>
+const nv=document.querySelector('nav');addEventListener('scroll',()=>nv.classList.toggle('s',scrollY>40),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(el=>el.classList.add('in')),80);
+const gi=[...document.querySelectorAll('.gal img')];
+function par(){gi.forEach(im=>{const r=im.parentNode.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(-7.5+p*-8).toFixed(2)}%)`});requestAnimationFrame(par)}par();
+const coll=document.querySelector('.coll');if(coll)addEventListener('mousemove',e=>{const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;coll.querySelector('.a').style.transform=`translate(${dx*-18}px,${dy*-18}px)`;coll.querySelector('.b').style.transform=`translate(${dx*26}px,${dy*26}px)`});
+const fan=document.querySelectorAll('.fan img');if(fan.length){let o=0;const pos=[[-6,-8,-.5],[ 0,0,0],[6,8,.5]];function lay(){fan.forEach((im,i)=>{const k=(i+o)%fan.length,p=[[-28,-6,-12],[0,0,0],[28,6,12]][k];im.style.transform=`translate(calc(-50% + ${p[0]}%),calc(-50% + ${p[1]}%)) rotate(${p[2]}deg) scale(${k===1?1:.86})`;im.style.zIndex=k===1?3:1})}lay();setInterval(()=>{o=(o+1)%fan.length;lay()},2600)}
+
+(function(){const c=document.querySelector('canvas.fx');if(!c)return;const k=c.dataset.k,x=c.getContext('2d');let W,H,D=Math.min(devicePixelRatio,2),P=[];
+const col=getComputedStyle(document.body).getPropertyValue('--ac').trim(),g=getComputedStyle(document.body).getPropertyValue('--g').trim();
+function rs(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const R=Math.random,n={sparkle:60,bubbles:40,petals:26,leaves:22,steam:18,glow:22,dirt:70,ripple:6,pages:24,trowel:1}[k]||30;
+function mk(i){const p={x:R()*W,y:R()*H,s:R(),t:R()*6.28,v:.3+R()*.7,r:R()*6.28};if(i===undefined)p.y=k==='bubbles'||k==='steam'||k==='pages'?H+20:-20;return p}
+for(let i=0;i<n;i++)P.push(mk(i));let t0=performance.now();
+function f(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;x.clearRect(0,0,W,H);
+for(let i=0;i<P.length;i++){const p=P[i];p.t+=dt;
+ if(k==='sparkle'){const a=Math.max(0,Math.sin(p.t*(1+p.v)*1.5));x.save();x.translate(p.x,p.y);x.rotate(p.t*.3);x.fillStyle=i%3?'#fff':g;x.globalAlpha=a*.9;const s=2+p.s*7*a;x.beginPath();for(let j=0;j<4;j++){x.rotate(Math.PI/2);x.lineTo(0,s);x.lineTo(s*.18,s*.18)}x.fill();x.restore();if(a<.01&&R()<.02){p.x=R()*W;p.y=R()*H}}
+ else if(k==='bubbles'){p.y-=dt*(30+p.v*50);p.x+=Math.sin(p.t*2+p.r)*.4;const r=4+p.s*16;x.strokeStyle=i%2?col:g;x.globalAlpha=.5;x.lineWidth=1.5;x.beginPath();x.arc(p.x,p.y,r,0,7);x.stroke();x.globalAlpha=.35;x.fillStyle='#fff';x.beginPath();x.arc(p.x-r*.35,p.y-r*.35,r*.2,0,7);x.fill();if(p.y<-30)P[i]=mk()}
+ else if(k==='petals'||k==='leaves'){p.y+=dt*(30+p.v*40);p.x+=Math.sin(p.t*1.3+p.r)*1.1+dt*15;p.r+=dt*(p.v-.5)*2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.abs(Math.sin(p.t*2))*.7+.3);x.globalAlpha=.8;x.fillStyle=k==='petals'?(i%2?col:'#f6c9d4'):(i%3?'#6f9a3a':g);x.beginPath();x.ellipse(0,0,6+p.s*7,3+p.s*4,0,0,7);x.fill();x.restore();if(p.y>H+30)P[i]=mk()}
+ else if(k==='steam'){p.y-=dt*(20+p.v*25);const a=Math.min(1,(H-p.y)/200)*Math.max(0,p.y/H);x.globalAlpha=a*.18;const r=40+p.s*80+(H-p.y)*.08;const gr=x.createRadialGradient(p.x+Math.sin(p.t+p.r)*30,p.y,0,p.x,p.y,r);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#fff0');x.fillStyle=gr;x.fillRect(p.x-r-30,p.y-r,r*2+60,r*2);if(p.y<-100)P[i]=mk()}
+ else if(k==='glow'){p.x+=Math.cos(p.t*.3+p.r)*.3;p.y+=Math.sin(p.t*.25+p.r)*.3;const r=30+p.s*90;x.globalAlpha=.16+.1*Math.sin(p.t);const gr=x.createRadialGradient(p.x,p.y,0,p.x,p.y,r);gr.addColorStop(0,i%2?g:col);gr.addColorStop(1,'#0000');x.fillStyle=gr;x.fillRect(p.x-r,p.y-r,r*2,r*2)}
+ else if(k==='dirt'){p.y+=dt*(80+p.v*160);p.x+=dt*20*(p.r-3);x.globalAlpha=.7;x.fillStyle=i%3?g:'#8a6a3c';x.fillRect(p.x,p.y,1.5+p.s*3,1.5+p.s*3);if(p.y>H+10)P[i]=mk()}
+ else if(k==='ripple'){const life=(p.t*.35)%1;const r=life*(80+p.s*120);x.globalAlpha=(1-life)*.5;x.strokeStyle=i%2?g:'#fff';x.lineWidth=1.5;x.beginPath();x.ellipse(p.x,p.y,r,r*.35,0,0,7);x.stroke();if(life<.01&&R()<.5){p.x=R()*W;p.y=H*.4+R()*H*.6}}
+ else if(k==='pages'){p.y-=dt*(14+p.v*20);p.x+=Math.sin(p.t+p.r)*.5;x.globalAlpha=Math.min(.35,p.y/H*.5);x.fillStyle=i%2?col:g;x.font=`${14+p.s*26|0}px ${getComputedStyle(document.body).getPropertyValue('--fd')}`;x.fillText('abcdefghijklmnopqrstuvwxyz&'[i%27],p.x,p.y);if(p.y<-30)P[i]=mk()}
+}
+x.globalAlpha=1;if(!document.hidden)requestAnimationFrame(f)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f);document.addEventListener('visibilitychange',()=>{if(!document.hidden){t0=performance.now();requestAnimationFrame(f)}})})();
+</script>
+</body></html>
