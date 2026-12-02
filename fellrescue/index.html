@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Langstrath Fell Rescue · volunteer mountain rescue in the Lake District</title>
+<meta name="description" content="Langstrath Fell Rescue is a team of 41 unpaid volunteers who answer every mountain rescue call in our patch of the Lake District, day or night, for free. Donate to keep us on the fell.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Osw;src:url(assets/fonts/oswald-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Osw;src:url(assets/fonts/oswald-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Atk;src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Atk;src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:B6;src:url(assets/fonts/b612-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:B6;src:url(assets/fonts/b612-mono-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--night:#0f1a24;--night2:#16242f;--night3:#22323e;--red:#d6312b;--red2:#b0241f;--hv:#f3d33a;--fell:#5f7a4a;--mist:#e9edec;--mist2:#dbe2e0;--slate:#3c4650;--mute:#7b8790;--pad:clamp(16px,4.5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--night)}
+body{font-family:Atk,system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--night);background:var(--mist);overflow-x:hidden}
+img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit}
+.h{font:700 clamp(42px,5.8vw,92px)/.98 Osw,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin-bottom:26px}
+.h em{font-style:normal;color:var(--red)}
+.dark .h em{color:var(--hv)}
+.kick{display:inline-flex;align-items:center;gap:12px;font:700 13px/1 B6;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;color:var(--red)}
+.kick::before{content:"";width:28px;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 7px,var(--hv) 7px 14px)}
+.dark .kick{color:var(--hv)}
+.lede{font-size:clamp(19px,1.6vw,23px);max-width:700px;color:#3d4a52}
+.dark .lede{color:#b9c4ca}
+.sec{padding:clamp(100px,13vw,190px) var(--pad);position:relative}
+.dark{background:var(--night);color:var(--mist)}
+.btn{display:inline-flex;align-items:center;gap:12px;font:700 16px/1 Osw;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:17px 26px;background:var(--red);color:#fff;border:0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);transition:background .2s}
+.btn:hover{background:var(--red2)}
+.btn.hv{background:var(--hv);color:var(--night)}
+[data-r]{opacity:0}
+/* header */
+#top{position:fixed;left:0;right:0;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:26px;padding:0 var(--pad);background:#0f1a24f0;color:var(--mist);backdrop-filter:blur(8px)}
+#top .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+#top .brand img{width:34px;height:34px}
+#top .brand b{font:700 20px/1 Osw;letter-spacing:.04em;text-transform:uppercase}
+#top nav{display:flex;gap:24px;margin-left:auto;font:500 14px/1 Osw;letter-spacing:.06em;text-transform:uppercase}
+#top nav a{text-decoration:none;opacity:.8}
+#top .btn{padding:12px 18px;font-size:14px}
+@media(max-width:900px){#top nav{display:none}#top .btn{margin-left:auto}}
+
+/* HERO: the lower */
+#lower{height:620vh;position:relative;background:var(--night)}
+#lower .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#crag{position:absolute;inset:0;width:100%;height:100%}
+.hc{position:absolute;left:var(--pad);top:110px;width:min(470px,36vw);z-index:3;color:var(--mist)}
+.hc h1{font:700 clamp(44px,5.8vw,92px)/.95 Osw;text-transform:uppercase}
+.hc h1 em{font-style:normal;color:var(--hv)}
+.hc p{margin-top:20px;font-size:19px;color:#c4ced3;max-width:420px}
+.log{list-style:none;margin-top:30px;font:400 14px/1.45 B6;color:#8a98a2;border-left:2px solid #ffffff1f}
+.log li{padding:6px 0 6px 16px;position:relative;opacity:.35;transition:opacity .4s,color .4s}
+.log li b{color:var(--hv);font-weight:700;margin-right:8px}
+.log li.on{opacity:1;color:#e3e9ec}
+.log li.on::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #d6312b44}
+.n999{position:absolute;left:var(--pad);bottom:26px;z-index:3;font:400 13px/1.4 B6;color:#8a98a2}
+.n999 b{color:var(--hv)}
+@media(max-width:900px){.hc{top:80px;left:16px;right:16px;width:auto}.hc h1{font-size:38px}.hc p{display:none}.log{margin-top:12px;font-size:12px}.log li{display:none}.log li.on:not(:has(+ li.on)){display:block}.n999{font-size:11px;right:16px}}
+
+/* NUMBERS */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:4px solid var(--night)}
+.nums div{padding:28px 24px 28px 0}
+.nums div+div{padding-left:24px;border-left:1px solid #0f1a2422}
+.nums b{display:block;font:700 clamp(56px,6.4vw,104px)/1 Osw;color:var(--night)}
+.nums div:nth-child(4) b{color:var(--red)}
+.nums span{font-size:17px;color:#3d4a52}
+.twin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;margin-top:70px}
+.twin img{width:100%;height:100%;object-fit:cover}
+.twin .a{height:520px}.twin .b{height:520px}
+@media(max-width:900px){.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nums div{padding:18px 12px!important;border:0!important;border-top:1px solid #0f1a2422!important}.twin{grid-template-columns:minmax(0,1fr)}.twin .a,.twin .b{height:260px}}
+
+/* CALLOUT timeline */
+.tl{margin-top:70px;position:relative}
+.tl::before{content:"";position:absolute;left:150px;top:0;bottom:0;width:2px;background:#ffffff1f}
+.tl .bar{position:absolute;left:150px;top:0;width:2px;background:var(--hv);height:0}
+.step{display:grid;grid-template-columns:130px 40px minmax(0,1fr) minmax(0,360px);gap:0 20px;align-items:start;padding:34px 0;border-bottom:1px solid #ffffff12}
+.step time{font:700 26px/1 B6;color:var(--hv);text-align:right}
+.step i{width:16px;height:16px;border-radius:50%;background:var(--night);border:2px solid var(--hv);margin:6px 0 0 3px}
+.step h3{font:700 30px/1.1 Osw;text-transform:uppercase;margin-bottom:8px}
+.step p{color:#b9c4ca;font-size:17px}
+.step img{width:100%;height:190px;object-fit:cover}
+@media(max-width:900px){.tl::before,.tl .bar{left:84px}.step{grid-template-columns:70px 30px minmax(0,1fr);}.step time{font-size:16px}.step img{grid-column:3;height:150px;margin-top:12px}}
+
+/* KIT donation picker */
+.kit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;margin-top:60px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.item{background:#fff;border:2px solid transparent;padding:22px 20px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;min-height:200px;transition:border-color .2s,transform .2s}
+.item:hover{transform:translateY(-3px)}
+.item.on{border-color:var(--red);box-shadow:inset 0 -6px 0 var(--hv)}
+.item b{font:700 24px/1.1 Osw;text-transform:uppercase}
+.item span{font-size:15px;color:#3d4a52}
+.item strong{margin-top:auto;font:700 30px/1 Osw;color:var(--red)}
+.basket{position:sticky;top:90px;background:var(--night);color:var(--mist);padding:30px}
+.basket h3{font:700 26px/1.1 Osw;text-transform:uppercase;margin-bottom:14px}
+.basket ul{list-style:none;font:400 14px/1.6 B6;color:#b9c4ca;min-height:90px}
+.basket .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #ffffff22;margin:18px 0;padding-top:14px}
+.basket .tot b{font:700 52px/1 Osw;color:var(--hv)}
+.basket .ga{font-size:15px;color:#b9c4ca;margin-bottom:18px}
+.basket .btn{width:100%;justify-content:center}
+@media(max-width:900px){.kit{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.item{min-height:0}.basket{position:static}}
+
+/* MAP */
+.mapw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:50px;margin-top:60px;align-items:center}
+#map{background:#e2e8e4;border:1px solid #0f1a2422}
+#map .c{fill:none;stroke:#5f7a4a55;stroke-width:1.2}
+#map .w{fill:#9bb4c4}
+#map .pin{fill:var(--red);stroke:#fff;stroke-width:2;cursor:pointer;transition:r .3s}
+#map text{font:700 12px B6;fill:#3c4650}
+.yrs{display:flex;gap:6px;margin:20px 0}
+.yrs button{font:700 14px/1 B6;padding:10px 14px;border:2px solid var(--night);background:transparent;cursor:pointer}
+.yrs button.on{background:var(--night);color:var(--hv)}
+.mapinfo{font:400 15px/1.6 B6;color:#3d4a52;min-height:80px;border-left:4px solid var(--red);padding-left:14px}
+@media(max-width:900px){.mapw{grid-template-columns:minmax(0,1fr)}}
+
+/* BAND */
+#band{height:115vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 14vh}
+#band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1a24dd,#0f1a2400 60%)}
+#band p{position:relative;z-index:1;color:var(--mist);font:700 clamp(44px,7vw,118px)/.95 Osw;text-transform:uppercase;max-width:1200px}
+#band p em{font-style:normal;color:var(--hv)}
+
+/* SAFE */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:60px}
+.three article{background:#fff;padding:34px 30px;border-top:8px solid var(--hv);min-height:360px;display:flex;flex-direction:column;gap:12px}
+.three b{font:700 64px/1 Osw;color:var(--red)}
+.three h3{font:700 28px/1.1 Osw;text-transform:uppercase}
+.three p{font-size:17px;color:#3d4a52}
+.three img{margin-top:auto;height:150px;width:100%;object-fit:cover}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.three article{min-height:0}}
+
+/* VOICES */
+.voices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:60px}
+.voice{position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.voice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.voice::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1a24ee,#0f1a2400 70%)}
+.voice blockquote{position:relative;z-index:1;padding:28px;font:400 21px/1.45 Atk}
+.voice cite{display:block;margin-top:12px;font:700 12px/1.4 B6;font-style:normal;color:var(--hv);letter-spacing:.08em}
+.voice.a{grid-column:1/span 7;height:500px}.voice.b{grid-column:8/span 5;height:500px}.voice.c{grid-column:1/span 5;height:420px}.voice.d{grid-column:6/span 7;height:420px}
+@media(max-width:900px){.voice{grid-column:1/-1!important;height:360px!important}}
+
+/* EVENTS */
+.events{margin-top:60px;border-top:4px solid var(--night)}
+.ev{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;padding:26px 0;border-bottom:1px solid #0f1a2422;align-items:center}
+.ev time{font:700 15px/1.3 B6;color:var(--red)}
+.ev time b{display:block;font:700 44px/1 Osw;color:var(--night)}
+.ev h3{font:700 28px/1.1 Osw;text-transform:uppercase}
+.ev p{color:#3d4a52;font-size:16px}
+@media(max-width:900px){.ev{grid-template-columns:minmax(0,1fr)}}
+
+/* FAQ */
+.faq{margin-top:60px;max-width:1000px}
+.faq details{border-top:1px solid #ffffff22;padding:24px 0}
+.faq details:last-child{border-bottom:1px solid #ffffff22}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:700 26px/1.2 Osw;text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 30px/1 Osw;color:var(--hv);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:#b9c4ca;max-width:800px}
+@media(max-width:900px){.faq summary{font-size:20px;overflow-wrap:anywhere}}
+/* DONATE */
+#donate{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:70px;align-items:center;background:linear-gradient(90deg,#0f1a24f2,#0f1a24c0 55%,#0f1a2466),url(media/startrails.jpg) center/cover;color:var(--mist)}
+form{background:var(--mist);color:var(--night);padding:32px;display:grid;gap:14px;border-top:8px solid var(--red)}
+form h3{font:700 30px/1.05 Osw;text-transform:uppercase}
+.amt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt button{font:700 20px/1 Osw;padding:14px 0;border:2px solid var(--night);background:transparent;cursor:pointer}
+.amt button.on{background:var(--night);color:var(--hv)}
+label{font:700 12px/1 B6;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);display:grid;gap:8px}
+input[type=text],input[type=email]{font:400 17px/1.3 Atk;color:var(--night);background:#fff;border:2px solid #0f1a2433;padding:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font:400 15px/1.4 Atk;text-transform:none;letter-spacing:0;color:var(--night)}
+form .btn{justify-content:center}
+form .ok{display:none;font:700 15px/1.5 B6;color:var(--fell)}
+@media(max-width:900px){#donate{grid-template-columns:minmax(0,1fr)}}
+footer{padding:80px var(--pad) 40px;background:var(--night);color:#b9c4ca;overflow:hidden}
+footer .big{font:700 clamp(48px,11vw,180px)/.9 Osw;text-transform:uppercase;color:var(--mist)}
+footer .big em{font-style:normal;color:var(--red)}
+footer .em{margin-top:40px;background:var(--red);color:#fff;padding:22px 26px;font:700 clamp(20px,2vw,28px)/1.3 Osw;text-transform:uppercase;letter-spacing:.02em}
+footer .em span{color:var(--hv)}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin:60px 0;font-size:16px}
+footer .cols b{display:block;color:var(--mist);margin-bottom:10px;font-family:Osw;text-transform:uppercase;letter-spacing:.06em}
+footer .cols a{display:block;text-decoration:none;padding:3px 0}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:400 12px/1.5 B6;color:#7b8790}
+@media(max-width:900px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head><body>
+
+<header id="top">
+  <a class="brand" href="#"><img src="src/img/logo.svg" alt=""><b>Langstrath Fell Rescue</b></a>
+  <nav><a href="#team">The team</a><a href="#callout">A callout</a><a href="#kit">What it costs</a><a href="#safe">Stay safe</a><a href="#events">Events</a></nav>
+  <a class="btn" href="#donate">Donate</a>
+</header>
+
+<section id="lower">
+  <div class="stage">
+    <canvas id="crag" aria-label="At dusk, a stretcher is lowered on a rope down a crag towards rescuers with head torches"></canvas>
+    <div class="hc">
+      <h1>We come for you. <em>Free, every time.</em></h1>
+      <p>41 unpaid volunteers on call for every fell, crag and ghyll in our patch of the Lake District, 365 days a year.</p>
+      <ol class="log" id="log">
+        <li class="on"><b>21:07</b>Police call: walker fallen below Gable Crag</li>
+        <li><b>21:19</b>Team paged. 14 volunteers respond</li>
+        <li><b>22:34</b>Casualty reached, packaged, warm</li>
+        <li><b>23:02</b>Lower begins, 60 m to the scree</li>
+        <li><b>23:41</b>Down safe. Handed to the ambulance</li>
+      </ol>
+    </div>
+    <p class="n999">In an emergency call <b>999</b>, ask for <b>Police</b>, then <b>Mountain Rescue</b>.</p>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <span class="kick" data-r>The team</span>
+  <h2 class="h" data-r>Nobody here <em>gets paid</em>.</h2>
+  <p class="lede" data-r>Farmers, nurses, a joiner, two teachers and a vet. When the pager goes they leave work, dinner or bed and go up the hill. Everything else, the kit, the vehicles, the base, is paid for by donations.</p>
+  <div class="nums">
+    <div data-r><b data-n="41">0</b><span>volunteers on call</span></div>
+    <div data-r><b data-n="118">0</b><span>callouts last year</span></div>
+    <div data-r><b data-n="3920">0</b><span>volunteer hours on the fell</span></div>
+    <div data-r><b>£0</b><span>charged to anyone we rescue</span></div>
+  </div>
+  <div class="twin"><img class="a" data-r src="media/langdale.jpg" alt="A wide Lake District valley with fells and a tarn" loading="lazy"><img class="b" data-r src="media/kit.jpg" alt="A rucksack and coiled rope on rocks" loading="lazy"></div>
+</section>
+
+<section class="sec dark" id="callout">
+  <span class="kick" data-r>A callout</span>
+  <h2 class="h" data-r>Four hours, <em>minute by minute</em>.</h2>
+  <p class="lede" data-r>A real kind of night, with the names left out. Most of our callouts look like this: a slip, a dark path, a long carry.</p>
+  <div class="tl" id="tl"><div class="bar" id="tlbar"></div>
+    <div class="step" data-r><time>21:07</time><i></i><div><h3>The call</h3><p>A walker has slipped on wet rock below Gable Crag and can't put weight on her ankle. Her friend calls 999 and asks for Police, then Mountain Rescue.</p></div><img src="media/path.jpg" alt="A stony fell path" loading="lazy"></div>
+    <div class="step" data-r><time>21:19</time><i></i><div><h3>The page</h3><p>Every phone in the team buzzes. Fourteen people reply within six minutes and head for base or straight to the valley.</p></div><img src="media/valley.jpg" alt="A valley town below fells" loading="lazy"></div>
+    <div class="step" data-r><time>22:34</time><i></i><div><h3>On scene</h3><p>The first party reaches her with a casualty bag, pain relief from our team doctor's kit and a flask. The ankle is splinted. The cloud is coming down.</p></div><img src="media/ridge.jpg" alt="Walkers on a grassy ridge" loading="lazy"></div>
+    <div class="step" data-r><time>23:02</time><i></i><div><h3>The lower</h3><p>The quickest way off is down the crag. Two anchors, a 100 m rope and a stretcher with a team member alongside, a few metres at a time.</p></div><img src="media/belay.jpg" alt="A rope running over rock at a belay" loading="lazy"></div>
+    <div class="step" data-r><time>23:41</time><i></i><div><h3>Down safe</h3><p>Carried out to the road and handed to the ambulance. The team is home by half one. Some of them are at work at seven.</p></div><img src="media/derwent.jpg" alt="A calm lake at dusk" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec" id="kit">
+  <span class="kick" data-r>What it costs</span>
+  <h2 class="h" data-r>Pick what you're <em>paying for</em>.</h2>
+  <p class="lede" data-r>Every piece of kit on the hill was bought by someone like you. Choose a few and see what your gift does.</p>
+  <div class="kit">
+    <div class="items" id="items" data-r></div>
+    <aside class="basket" data-r><h3>Your gift</h3><ul id="bl"><li>Nothing yet. Tap something on the left.</li></ul><div class="tot"><span>Total</span><b id="bt">£0</b></div><p class="ga" id="ga">With Gift Aid, a UK taxpayer's gift is worth 25% more to us.</p><a class="btn hv" href="#donate">Give this</a></aside>
+  </div>
+</section>
+
+<section class="sec" id="patch" style="padding-top:0">
+  <span class="kick" data-r>Our patch</span>
+  <h2 class="h" data-r>Where we <em>get called</em>.</h2>
+  <div class="mapw">
+    <svg id="map" viewBox="0 0 700 460" data-r></svg>
+    <div data-r><p class="lede">One hundred and forty square miles of fell, crag and valley, from the lake shore to the highest ground in England.</p><div class="yrs" id="yrs"><button data-y="2024">2024</button><button data-y="2025" class="on">2025</button><button data-y="2026">2026 so far</button></div><div class="mapinfo" id="mi">Tap a pin to see the callouts there.</div></div>
+  </div>
+</section>
+
+<section id="band">
+  <video src="media/dusk.mp4" poster="media/dusk.jpg" muted loop playsinline autoplay></video>
+  <p data-r>Most callouts come <em>after dark</em>.</p>
+</section>
+
+<section class="sec" id="safe">
+  <span class="kick" data-r>Stay safe</span>
+  <h2 class="h" data-r>Three questions <em>before</em> you go.</h2>
+  <p class="lede" data-r>Half our callouts start with a good day out that ran late. These three questions stop most of them.</p>
+  <div class="three">
+    <article data-r><b>1</b><h3>Have I got the right gear?</h3><p>A head torch with spare batteries, a waterproof, a warm layer, a map and compass, food and a charged phone. Every time, even in summer.</p><img src="media/kit.jpg" alt="Rucksack and rope" loading="lazy"></article>
+    <article data-r><b>2</b><h3>What will the weather do?</h3><p>Check the mountain forecast, not the town one. Cloud, wind and dark come faster on the tops than in the valley.</p><img src="media/snowfells.jpg" alt="Snow on the high fells" loading="lazy"></article>
+    <article data-r><b>3</b><h3>Do I know the way down?</h3><p>Pick your route off the hill before you go up it, and turn back early. The summit will still be there.</p><img src="media/summit.jpg" alt="A rocky summit plateau" loading="lazy"></article>
+  </div>
+</section>
+
+<section class="sec dark" id="voices">
+  <span class="kick" data-r>From the team</span>
+  <h2 class="h" data-r>Why we <em>go up</em>.</h2>
+  <div class="voices">
+    <figure class="voice a" data-r><img src="media/wastwater.jpg" alt="A lake below steep fells in golden light" loading="lazy"><blockquote>"My dad was on the team for thirty years. The first time I carried the stretcher I understood why he never missed a call."<cite>JOINER · 6 YEARS ON THE TEAM</cite></blockquote></figure>
+    <figure class="voice b" data-r><img src="media/winter.jpg" alt="A climber walking up snow towards a peak" loading="lazy"><blockquote>"I'm a nurse in the day. On the hill the medicine is simpler, the weather is worse and the thank-yous are bigger."<cite>A&amp;E NURSE · TEAM MEDIC</cite></blockquote></figure>
+    <figure class="voice c" data-r><img src="media/buttermere.jpg" alt="A single tree by a still lake" loading="lazy"><blockquote>"Every callout I remember is a night. Wet rock, a head torch and someone very glad to see us."<cite>FARMER · DEPUTY TEAM LEADER</cite></blockquote></figure>
+    <figure class="voice d" data-r><img src="media/startrails.jpg" alt="Star trails over the fells" loading="lazy"><blockquote>"We rescued a family in March. In June they ran the fell race and raised £2,400. That's the bit nobody sees."<cite>TEACHER · FUNDRAISING LEAD</cite></blockquote></figure>
+  </div>
+</section>
+
+<section class="sec" id="events">
+  <span class="kick" data-r>Events</span>
+  <h2 class="h" data-r>Come and <em>help</em>.</h2>
+  <div class="events" data-r>
+    <div class="ev"><time><b>12</b>DEC · SAT</time><div><h3>Christmas bucket collection</h3><p>Find us outside the Moot Hall all day. Bring change, take a mince pie.</p></div><a class="btn" href="#">Volunteer</a></div>
+    <div class="ev"><time><b>31</b>JAN · SAT</time><div><h3>Base open day</h3><p>See the vehicles, try the stretcher and learn to use a map at night.</p></div><a class="btn" href="#">Book a slot</a></div>
+    <div class="ev"><time><b>14</b>MAR · SAT</time><div><h3>Quiz night</h3><p>Teams of six at the village hall. The team captain is not allowed a phone.</p></div><a class="btn" href="#">Enter a team</a></div>
+    <div class="ev"><time><b>20</b>JUN · SAT</time><div><h3>Langstrath Fell Race</h3><p>14 miles, 1,200 m of climb, sponsored entries only. Every finisher gets a cup of tea.</p></div><a class="btn" href="#">Enter</a></div>
+  </div>
+</section>
+
+<section class="sec dark" id="faq">
+  <span class="kick" data-r>Questions</span>
+  <h2 class="h" data-r>The things <em>people ask</em>.</h2>
+  <div class="faq">
+    <details open><summary>Will I be charged if you rescue me?</summary><p>Never. Mountain rescue in England and Wales is free to everyone, whatever happened and wherever you're from.</p></details>
+    <details><summary>Do you get government funding?</summary><p>Hardly any. Almost everything we spend comes from donations, legacies and the events above.</p></details>
+    <details><summary>Should I feel bad for calling?</summary><p>No. Call early. A sprained ankle at 4pm is a much easier job than a cold walker at midnight.</p></details>
+    <details><summary>How do I join the team?</summary><p>You need to live or work close by, know the fells well and be able to give a lot of evenings. We recruit every autumn.</p></details>
+    <details><summary>Can I leave a gift in my will?</summary><p>Yes, and many people do. One legacy paid for our new casualty vehicle in 2024.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="donate">
+  <div><span class="kick" data-r>Donate</span><h2 class="h" data-r>Keep us <em>on the fell</em>.</h2><p class="lede" data-r style="color:#c4ced3">£20 a month keeps one volunteer in head torch batteries, gloves and waterproofs for a year. Every pound goes on rescue.</p></div>
+  <form data-r onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'">
+    <h3>Make a gift</h3>
+    <div class="amt" id="amt"><button type="button">£10</button><button type="button" class="on">£25</button><button type="button">£50</button><button type="button">£100</button></div>
+    <label>Name<input type="text" required placeholder="Your name"></label>
+    <label>Email<input type="email" required placeholder="you@example.com"></label>
+    <label class="chk"><input type="checkbox" checked> I'm a UK taxpayer: add Gift Aid at no cost to me</label>
+    <button class="btn">Donate now</button>
+    <p class="ok">Thank you. You'll get a receipt by email.</p>
+  </form>
+</section>
+
+<footer>
+  <div class="big">Langstrath <em>Fell Rescue</em></div>
+  <div class="em">In an emergency call <span>999</span>, ask for <span>Police</span>, then <span>Mountain Rescue</span>.</div>
+  <div class="cols">
+    <div><b>Team</b><a href="#team">Who we are</a><a href="#callout">A callout</a><a href="#faq">Join us</a></div>
+    <div><b>Give</b><a href="#donate">Donate</a><a href="#kit">Buy kit</a><a href="#faq">Leave a legacy</a></div>
+    <div><b>Out there</b><a href="#safe">Stay safe</a><a href="#patch">Our patch</a><a href="#events">Events</a></div>
+    <div><b>Base</b><a href="#">Langstrath Road, Borrowdale</a><a href="#">Not staffed: for rescue call 999</a></div>
+  </div>
+  <div class="fine"><span>Langstrath Fell Rescue is a fictional team</span><span>Site by LOLCorp PVT LTD</span></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,v)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let time=0,p=0;
+
+/* ---------- HERO: a rope lower down the crag ---------- */
+const cv=$('#crag'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR}
+size();addEventListener('resize',size);
+const R=rng(5);const STARS=Array.from({length:160},()=>({x:R(),y:R()*.6,r:.4+R()*1.2,ph:R()*6}));
+function ridge(seed,n,amp){const r=rng(seed);const pts=[];let y=0,v=0;for(let i=0;i<=n;i++){v+=(r()-.5)*.6;v*=.8;y+=v;pts.push(y)}const mx=Math.max(...pts.map(Math.abs))||1;return pts.map(q=>q/mx*amp)}
+const RG=[ridge(11,60,1),ridge(23,60,1),ridge(37,60,1)];
+// rope: verlet chain; the top is fixed at the crag lip; payout sets the rest length
+const N=34;const P=[];for(let i=0;i<N;i++)P.push({x:0,y:0,px:0,py:0});
+let inited=false,swing=0;
+function geo(){const mob=W<900;const lipX=mob?W*.62:W*.6,lipY=H*(mob?.44:.2),footY=H*.88;return{lipX,lipY,footY,mob}}
+function faceX(y,g){// x of the crag face at height y (face slopes out a little, with ledges)
+  const t=(y-g.lipY)/(g.footY-g.lipY);return g.lipX+18+t*40+Math.sin(t*9)*10+Math.sin(t*23)*4}
+function frame(dt){
+  const g=geo();const ropeLen=lerp(.12,1,Math.max(sm(.02,.82,p),cl(time/9)*.18))*(g.footY-g.lipY-30);const seg=ropeLen/(N-1);
+  if(!inited){for(let i=0;i<N;i++){P[i].x=P[i].px=g.lipX+6;P[i].y=P[i].py=g.lipY+i*seg}inited=true}
+  const gust=Math.sin(time*.7)*.6+Math.sin(time*1.9+1)*.3+Math.sin(time*4.3)*.1;
+  const sub=3,h=dt/sub;
+  for(let s=0;s<sub;s++){
+    for(let i=1;i<N;i++){const q=P[i];const vx=(q.x-q.px)*.992,vy=(q.y-q.py)*.992;q.px=q.x;q.py=q.y;
+      const k=i/(N-1);q.x+=vx+gust*38*h*h*(.4+k)*60;q.y+=vy+1400*h*h;// gravity
+      if(i===N-1){q.y+=900*h*h}// the stretcher's weight
+    }
+    P[0].x=g.lipX+6;P[0].y=g.lipY;
+    for(let it=0;it<14;it++){for(let i=0;i<N-1;i++){const a=P[i],b=P[i+1];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,df=(d-seg)/d;
+        if(i===0){b.x-=dx*df;b.y-=dy*df}else{const w=i===N-2?.25:.5;a.x+=dx*df*(1-w);a.y+=dy*df*(1-w);b.x-=dx*df*w;b.y-=dy*df*w}}
+      // rope rubs on the rock face: keep it outside the face
+      for(let i=1;i<N;i++){const q=P[i];const fx=faceX(q.y,g)+(i===N-1?26:2);if(q.x<fx){q.x=fx;q.px=lerp(q.px,q.x,.6)}}}
+  }
+  const end=P[N-1],prev=P[N-3];const ang=(Math.atan2(end.y-prev.y,end.x-prev.x)-Math.PI/2)*.35;
+  // ---- draw ----
+  const night=sm(.1,.8,p);
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  const sky=cx.createLinearGradient(0,0,0,H);sky.addColorStop(0,`rgb(${lerp(46,10,night)|0},${lerp(64,18,night)|0},${lerp(94,30,night)|0})`);sky.addColorStop(.55,`rgb(${lerp(196,26,night)|0},${lerp(120,38,night)|0},${lerp(90,56,night)|0})`);sky.addColorStop(1,'#0f1a24');cx.fillStyle=sky;cx.fillRect(0,0,W,H);
+  for(const s of STARS){const a=(.2+.8*night)*(0.6+0.4*Math.sin(time*2+s.ph));cx.fillStyle=`rgba(255,255,255,${(a*night).toFixed(3)})`;cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()}
+  // far fells, layered with mist
+  const cols=[[56,72,90],[38,52,66],[24,34,44]];
+  RG.forEach((r,l)=>{const base=H*(.52+l*.1),amp=H*(.08+l*.04);cx.fillStyle=`rgb(${cols[l].map(c=>(c*(1-night*.45))|0)})`;cx.beginPath();cx.moveTo(0,H);for(let i=0;i<=60;i++)cx.lineTo(i/60*W,base-Math.abs(r[i])*amp-Math.sin(i*.2+l)*amp*.3);cx.lineTo(W,H);cx.fill();
+    const mg=cx.createLinearGradient(0,base-amp*.2,0,base+amp*.6);mg.addColorStop(0,'rgba(200,214,222,0)');mg.addColorStop(.5,`rgba(200,214,222,${(.12*(1-night*.5)).toFixed(3)})`);mg.addColorStop(1,'rgba(200,214,222,0)');cx.fillStyle=mg;cx.fillRect(0,base-amp*.2+Math.sin(time*.2+l)*6,W,amp*.8)});
+  // the crag: a broken buttress with facets, ledges and cracks, lit from the dusk side
+  const top=g.lipY-6,bot=g.footY+10;
+  const outline=[];outline.push([g.lipX-W*.34,H]);outline.push([g.lipX-W*.3,top+H*.18]);outline.push([g.lipX-W*.22,top+H*.05]);outline.push([g.lipX-W*.12,top+8]);outline.push([g.lipX-60,top-4]);outline.push([g.lipX-20,top]);outline.push([g.lipX+10,top+2]);
+  for(let y=g.lipY;y<=g.footY;y+=10)outline.push([faceX(y,g),y]);outline.push([faceX(g.footY,g)+120,bot+40]);outline.push([faceX(g.footY,g)+200,H]);
+  cx.save();cx.beginPath();outline.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.closePath();
+  const cg=cx.createLinearGradient(g.lipX-W*.3,0,g.lipX+60,0);cg.addColorStop(0,'#0c1319');cg.addColorStop(.7,`rgb(${lerp(58,26,night)|0},${lerp(64,33,night)|0},${lerp(70,40,night)|0})`);cg.addColorStop(1,`rgb(${lerp(92,40,night)|0},${lerp(96,46,night)|0},${lerp(98,54,night)|0})`);cx.fillStyle=cg;cx.fill();cx.clip();
+  // facets: angular planes of lighter and darker rock
+  const FR=rng(77);for(let i=0;i<46;i++){const fx=g.lipX-W*.3+FR()*(W*.3+80),fy=top+FR()*(g.footY-top),s=30+FR()*90,sh=FR();cx.fillStyle=sh>.5?`rgba(255,255,255,${(.03+FR()*.05).toFixed(3)})`:`rgba(0,0,0,${(.1+FR()*.15).toFixed(3)})`;cx.beginPath();cx.moveTo(fx,fy);cx.lineTo(fx+s*(.4+FR()),fy+s*(.2+FR()*.6));cx.lineTo(fx+s*(FR()-.3),fy+s*(.9+FR()));cx.closePath();cx.fill()}
+  // cracks and ledges
+  cx.lineWidth=1.2;for(let i=0;i<9;i++){let x=g.lipX-W*.26+FR()*(W*.26+30),y=top+FR()*40;cx.strokeStyle=`rgba(0,0,0,${(.35+FR()*.3).toFixed(2)})`;cx.beginPath();cx.moveTo(x,y);for(let k=0;k<10;k++){x+=(FR()-.55)*14;y+=18+FR()*22;cx.lineTo(x,y)}cx.stroke()}
+  for(let i=0;i<5;i++){const y=top+60+FR()*(g.footY-top-120),x=faceX(y,g),w=40+FR()*120;cx.strokeStyle='rgba(255,255,255,.08)';cx.beginPath();cx.moveTo(x-w,y+14+FR()*10);cx.lineTo(x-w*.4,y+4);cx.lineTo(x,y);cx.stroke()}
+  // the rim of light along the face edge
+  cx.restore();cx.strokeStyle=`rgba(255,190,140,${(.35*(1-night)+.06).toFixed(3)})`;cx.lineWidth=1.5;cx.beginPath();for(let y=g.lipY;y<=g.footY;y+=10){const x=faceX(y,g);y===g.lipY?cx.moveTo(x,y):cx.lineTo(x,y)}cx.stroke();
+  // scree and ground
+  cx.fillStyle='#10171e';cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,g.footY+20);cx.quadraticCurveTo(W*.4,g.footY-10,W*.75,g.footY+8);cx.lineTo(W,g.footY+30);cx.lineTo(W,H);cx.fill();
+  // head torches: top party at the anchor, ground party waiting below
+  const torch=(x,y,a,len,on)=>{if(on<=0)return;const gr=cx.createRadialGradient(x,y,0,x,y,len);gr.addColorStop(0,`rgba(255,244,200,${(.3*on).toFixed(3)})`);gr.addColorStop(.35,`rgba(255,244,200,${(.12*on).toFixed(3)})`);gr.addColorStop(1,'rgba(255,244,200,0)');cx.fillStyle=gr;cx.beginPath();cx.moveTo(x,y);cx.arc(x,y,len,a-.13,a+.13);cx.closePath();cx.fill();cx.fillStyle=`rgba(255,250,220,${on})`;cx.beginPath();cx.arc(x,y,2.6,0,7);cx.fill()};
+  const tOn=sm(.04,.2,p)+.3*(1-sm(.04,.2,p))*night+.4;
+  torch(g.lipX-20,g.lipY-14,Math.atan2(end.y-g.lipY,end.x-g.lipX)+Math.sin(time*.9)*.08,Math.min(H*.7,ropeLen+120),tOn);
+  torch(g.lipX-44,g.lipY-12,Math.atan2(end.y-g.lipY,end.x-g.lipX)+.15+Math.sin(time*1.3)*.12,Math.min(H*.6,ropeLen+60),tOn*.8);
+  const gOn=sm(.45,.6,p);const tgt=Math.atan2(end.y-g.footY,end.x-(g.lipX+160));
+  torch(g.lipX+150,g.footY-6,lerp(-1.6,tgt,sm(.6,.8,p))+Math.sin(time*1.1)*.1,H*.5,gOn);torch(g.lipX+210,g.footY-4,lerp(-1.8,Math.atan2(end.y-g.footY,end.x-(g.lipX+210)),sm(.62,.82,p))+Math.sin(time*.8)*.1,H*.45,gOn*.9);
+  // rope
+  cx.strokeStyle='#e8402f';cx.lineWidth=2.2;cx.lineJoin='round';cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y));cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.25)';cx.lineWidth=.8;cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(q.x-.6,q.y):cx.moveTo(q.x-.6,q.y));cx.stroke();
+  // anchor
+  cx.fillStyle='#f3d33a';cx.fillRect(g.lipX-2,g.lipY-6,14,6);
+  // the stretcher: a rigid litter hanging from the rope end, swinging, with a casualty bag in it
+  const sc=g.mob?.8:1;cx.save();cx.translate(end.x,end.y);cx.rotate(ang);cx.scale(sc,sc);
+  cx.strokeStyle='#e8402f';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(0,0);cx.lineTo(-30,26);cx.moveTo(0,0);cx.lineTo(30,26);cx.stroke();
+  cx.fillStyle='#c8ccd0';cx.fillRect(-40,24,80,8);cx.fillStyle='#e06d1d';cx.beginPath();cx.roundRect(-34,10,68,16,7);cx.fill();cx.fillStyle='#f3d33a';cx.fillRect(-20,12,4,12);cx.fillRect(4,12,4,12);
+  cx.fillStyle='#2b3a46';cx.fillRect(-38,30,6,6);cx.fillRect(32,30,6,6);
+  // a team member barrowing alongside, head torch on
+  cx.fillStyle='#d6312b';cx.fillRect(40,6,10,22);cx.fillStyle='#1b252e';cx.fillRect(41,28,8,14);cx.beginPath();cx.arc(45,2,5,0,7);cx.fill();cx.restore();
+  torch(end.x+45*sc,end.y+2*sc,Math.PI*.5+ang+.5,130,.9);
+  // ground party figures
+  cx.fillStyle='#0c1218';[[150,-6],[210,-4],[260,-8]].forEach(([dx,dy])=>{const x=g.lipX+dx,y=g.footY+dy;cx.fillRect(x-4,y,8,18);cx.beginPath();cx.arc(x,y-3,5,0,7);cx.fill()});
+  const li=p<.18?0:p<.32?1:p<.48?2:p<.82?3:4;$$('#log li').forEach((l,i)=>l.classList.toggle('on',i<=li))
+}
+function target(){const r=$('#lower').getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+
+/* ---------- KIT picker ---------- */
+const KIT=[['Head torch','Two of them per volunteer, because one always fails at midnight.',60],['50 m rope','Ropes are retired after one bad fall or five years.',180],['Casualty bag','Keeps a cold, injured walker warm for a long carry.',420],['Pain relief kit','Our team doctor\'s pack for one season.',150],['Radio','Works where phones don\'t, in every ghyll and corrie.',640],['Callout fuel','Diesel for one night\'s callout in the 4x4s.',45]];
+const sel=new Set();$('#items').innerHTML=KIT.map((k,i)=>`<button class="item" data-i="${i}"><b>${k[0]}</b><span>${k[1]}</span><strong>£${k[2]}</strong></button>`).join('');
+$('#items').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on');const t=[...sel].reduce((s,i)=>s+KIT[i][2],0);
+  $('#bl').innerHTML=sel.size?[...sel].map(i=>`<li>${KIT[i][0]} · £${KIT[i][2]}</li>`).join(''):'<li>Nothing yet. Tap something on the left.</li>';$('#bt').textContent='£'+t.toLocaleString('en-GB');$('#ga').textContent=t?`With Gift Aid that's worth £${(t*1.25).toLocaleString('en-GB',{maximumFractionDigits:2})} to us.`:'With Gift Aid, a UK taxpayer\'s gift is worth 25% more to us.'});
+
+/* ---------- MAP of the patch ---------- */
+const map=$('#map');const PINS=[['Gable Crag',470,130,[9,12,7]],['Sty Head',430,210,[14,17,11]],['Scafell Pike',380,300,[21,26,18]],['Langstrath',300,230,[6,8,5]],['Borrowdale',230,160,[11,9,6]],['Glaramara',340,170,[4,6,3]],['Esk Hause',400,260,[7,9,8]],['Dale Head',150,240,[3,5,4]],['Derwent shore',140,100,[8,10,6]]];
+let yr=1;
+function drawMap(){let s='<rect width="700" height="460" fill="#e2e8e4"/>';for(let i=0;i<14;i++){const r=rng(40+i);let d='';for(let k=0;k<=40;k++){const x=k/40*700,y=30+i*32+Math.sin(k*.4+i)*14+(r()-.5)*8;d+=(k?'L':'M')+x.toFixed(0)+' '+y.toFixed(0)}s+=`<path class="c" d="${d}"/>`}
+  s+='<path class="w" d="M60 40 C120 20 170 60 160 110 C150 150 90 160 70 120 C55 90 40 60 60 40Z"/><path class="w" d="M520 360 C580 340 660 380 640 420 C620 450 540 440 520 410Z"/>';
+  PINS.forEach((q,i)=>{const n=q[3][yr];s+=`<circle class="pin" data-i="${i}" cx="${q[1]}" cy="${q[2]}" r="${(5+n*.9).toFixed(1)}"/><text x="${q[1]+12+n*.9}" y="${q[2]+4}">${q[0].toUpperCase()}</text>`});map.innerHTML=s}
+drawMap();
+$('#yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#yrs button').forEach(x=>x.classList.toggle('on',x===b));yr=['2024','2025','2026'].indexOf(b.dataset.y);drawMap()});
+map.addEventListener('click',e=>{const c=e.target.closest('.pin');if(!c)return;const q=PINS[+c.dataset.i];$('#mi').innerHTML=`<b>${q[0]}</b><br>${q[3][yr]} callouts in ${['2024','2025','2026 so far'][yr]}.<br>Most common: slips on wet rock and walkers benighted.`});
+
+/* ---------- donate amount ---------- */
+$('#amt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#amt button').forEach(x=>x.classList.toggle('on',x===b))});
+
+/* ---------- clock-driven reveals: a head-torch beam finds each block ---------- */
+const watch=[...document.querySelectorAll('[data-r],[data-n]'),$('#tl')];
+function reveal(){
+  for(const el of watch){if(el._t0!=null)continue;const r=el.getBoundingClientRect();if(r.top<innerHeight*.88&&r.bottom>0)el._t0=time}
+  for(const el of $$('[data-r]')){if(el._t0==null||el._done)continue;const k=cl((time-el._t0)/1.0),e=1-Math.pow(1-k,3);const rad=(e*160).toFixed(1);
+    el.style.opacity=1;el.style.webkitMaskImage=el.style.maskImage=`radial-gradient(circle at 0% 30%,#000 ${rad}%,transparent ${(+rad+25)}%)`;if(k>=1){el._done=1;el.style.webkitMaskImage=el.style.maskImage='none'}}
+  for(const b of $$('[data-n]')){if(b._t0==null||b._dn)continue;const n=+b.dataset.n,k=cl((time-b._t0-.3)/1.4),v=n*(1-Math.pow(1-k,3));b.textContent=Math.round(v).toLocaleString('en-GB');if(k>=1)b._dn=1}
+  const tl=$('#tl');if(tl._t0!=null){const r=tl.getBoundingClientRect();$('#tlbar').style.height=cl((innerHeight*.6-r.top)/r.height)*r.height+'px'}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;time+=dt;
+  p+=(target()-p)*Math.min(1,dt*4);const r=$('#lower').getBoundingClientRect();if(r.bottom>0)frame(dt);
+  reveal();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+</body></html>

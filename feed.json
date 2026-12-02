@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-01T10:09:35Z",
+ "updated": "2026-12-02T10:20:06Z",
  "items": [
+  {
+   "slug": "fellrescue",
+   "title": "Langstrath Fell Rescue",
+   "kind": "Charity · Website",
+   "blurb": "A mountain rescue charity website where scrolling lowers a stretcher down a crag at dusk on a real simulated rope, swaying in the wind.",
+   "url": "https://showcase.lolcorp.co.uk/fellrescue/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/fellrescue.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/fellrescue.jpg"
+  },
   {
    "slug": "ashlar",
    "title": "Ashlar &amp; Lime",
