@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corner Club · Boxing & conditioning under the arches, Salford</title>
+<meta name="description" content="Corner Club is an independent boxing and conditioning gym under the railway arches in Salford. Beginners welcome, juniors from 8, first session free.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Teko;src:url(assets/fonts/teko-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Teko;src:url(assets/fonts/teko-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Teko;src:url(assets/fonts/teko-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Albert;src:url(assets/fonts/albert-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Albert;src:url(assets/fonts/albert-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Albert;src:url(assets/fonts/albert-sans-latin-800-normal.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Spline;src:url(assets/fonts/spline-sans-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Spline;src:url(assets/fonts/spline-sans-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+:root{--ink:#121314;--ink2:#1c1e21;--bone:#efe9df;--bone2:#e2dacb;--co:#2340c8;--co2:#182b86;--br:#c99a3e;--tape:#fbfaf7;--mu:#8a8f96}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bone);color:var(--ink);font:400 18px/1.6 Albert,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.d{font-family:Teko,sans-serif;font-weight:600;text-transform:uppercase;line-height:.86;letter-spacing:.005em}
+.m{font-family:Spline,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+h2.d{font-size:clamp(64px,8.4vw,128px)}
+h2 .co{color:var(--co)}
+.tape{display:inline-block;background:var(--tape);color:var(--ink);padding:6px 14px 5px;transform:rotate(-2deg);box-shadow:0 3px 0 #0002;font-family:Spline;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.tape.co{background:var(--co);color:var(--tape)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--co);color:var(--tape);font:600 16px Albert;text-decoration:none;padding:16px 26px;border:3px solid var(--co);transition:transform .2s,background .2s;cursor:pointer}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--co);display:grid;place-items:center;color:var(--tape);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+#pre.go{transform:translateY(-100%)}
+#pre b{font:700 140px/1 Teko;letter-spacing:.02em}#pre span{display:block;text-align:center;font:600 14px Spline;letter-spacing:.3em;margin-top:6px}
+/* nav + round rail */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;color:var(--bone);transition:background .3s,color .3s}
+nav.s{background:var(--bone);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 30px/1 Teko;letter-spacing:.03em;text-transform:uppercase}
+.brand img{width:38px}
+nav ul{display:flex;gap:28px;list-style:none;font:600 13px Spline;letter-spacing:.12em;text-transform:uppercase}nav ul a{text-decoration:none}
+nav .btn{padding:11px 18px;font-size:14px}
+#rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px;mix-blend-mode:difference}
+#rail i{display:block;width:4px;height:18px;background:#fff;opacity:.3;transition:height .3s,opacity .3s}
+#rail i.on{opacity:1;height:38px}
+#rail b{font:600 11px Spline;color:#fff;writing-mode:vertical-rl;letter-spacing:.2em;margin-top:6px}
+/* hero */
+#hero{height:520vh;position:relative;background:var(--ink)}
+#stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hcopy{position:absolute;left:max(60px,calc(50vw - 580px));top:50%;transform:translateY(-46%);color:var(--bone);z-index:2;max-width:560px}
+.hcopy h1{font:700 clamp(84px,10vw,168px)/.8 Teko;text-transform:uppercase;letter-spacing:.005em;margin:20px 0 26px}
+.hcopy h1 span{display:block;will-change:transform}
+.hcopy h1 .co{color:#5f7cff}
+.hcopy p{font-size:19px;max-width:440px;opacity:.82}
+.hcopy .cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.hcopy .btn.o{color:var(--bone)}
+#combo{position:absolute;right:max(40px,calc(50vw - 600px));top:120px;z-index:2;text-align:right;color:var(--bone)}
+#combo .m{opacity:.6}#combo b{display:block;font:700 92px/.9 Teko;color:var(--br)}#combo em{font:600 30px/1 Teko;font-style:normal;letter-spacing:.06em;display:block;min-height:30px}
+.hbar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:20px;padding:0 max(60px,calc(50vw - 580px));color:var(--bone);border-top:1px solid #ffffff22;z-index:2;background:#12131499}
+.hbar .tr{flex:1;height:6px;background:#ffffff1a;position:relative}.hbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--co);width:0}
+/* sections */
+section{position:relative;padding:150px 0}
+.rv{opacity:0;transform:translateY(60px)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:70px;flex-wrap:wrap}
+.sh p{max-width:400px;color:#3d4046}
+.kick{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.kick .m{color:var(--co);font-weight:600}
+/* club */
+#club .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+#club .big{font:600 clamp(34px,3.4vw,50px)/1.1 Albert;letter-spacing:-.02em}
+#club .big em{font-style:normal;background:linear-gradient(transparent 62%,#c99a3e88 62%)}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:118%;object-fit:cover;will-change:transform}
+#club .ph{height:620px;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--co)}
+#club .ph .tape{position:absolute;left:-10px;top:24px;z-index:2}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:110px}
+.nums div{padding:30px 24px 10px 0;border-right:1px solid #12131422}
+.nums div:last-child{border:0}
+.nums b{display:block;font:700 112px/.8 Teko;color:var(--co)}
+.nums span{font:600 13px Spline;letter-spacing:.1em;text-transform:uppercase;color:#4a4e55}
+/* timetable */
+#timetable{background:var(--ink);color:var(--bone)}
+#timetable .sh p{color:#b9bcc2}
+.days{display:flex;gap:6px;margin-bottom:30px;flex-wrap:wrap}
+.days button{font:600 30px/1 Teko;text-transform:uppercase;background:transparent;color:var(--bone);border:2px solid #ffffff33;padding:12px 22px 8px;cursor:pointer;transition:background .2s,border-color .2s}
+.days button.on{background:var(--co);border-color:var(--co)}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.slot{background:var(--ink2);border:2px solid #ffffff14;padding:26px 26px 24px;position:relative;overflow:hidden}
+.slot .t{font:700 54px/.9 Teko;color:var(--br)}
+.slot h3{font:600 34px/1 Teko;text-transform:uppercase;margin:10px 0 6px;letter-spacing:.02em}
+.slot p{font-size:15px;color:#b9bcc2;min-height:48px}
+.slot .bar{height:8px;background:#ffffff14;margin:20px 0 10px}.slot .bar i{display:block;height:100%;background:var(--co);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.slot .row{display:flex;justify-content:space-between;align-items:center}
+.slot .row button{font:600 13px Spline;letter-spacing:.1em;text-transform:uppercase;background:var(--bone);color:var(--ink);border:0;padding:10px 14px;cursor:pointer}
+.slot .row button.done{background:var(--br)}
+.slot .lvl{position:absolute;right:20px;top:22px}
+/* round timer */
+#round{background:var(--co);color:var(--tape);overflow:hidden;padding:120px 0}
+#round .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+#round h2 .co{color:var(--br)}
+#round p{font-size:20px;max-width:460px;opacity:.9;margin-top:24px}
+#dial{width:100%;max-width:560px;aspect-ratio:1;margin-left:auto}
+#round .ph{height:340px;margin-top:40px;border:3px solid var(--tape)}
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.coach{border:3px solid var(--ink);background:var(--tape)}
+.coach .ph{height:300px;border-bottom:3px solid var(--ink)}
+.coach .in{padding:22px 22px 26px}
+.coach h3{font:700 44px/.9 Teko;text-transform:uppercase}
+.coach .m{color:var(--co);margin:8px 0 14px;display:block}
+.coach p{font-size:15px;color:#3d4046}
+.coach:nth-child(odd){transform:translateY(40px)}
+/* gallery strip */
+#strip{padding:60px 0 150px;overflow:hidden}
+.track{display:flex;gap:24px;will-change:transform}
+.track figure{flex:none;width:520px;height:380px;position:relative;border:3px solid var(--ink)}
+.track figure img{width:100%;height:100%;object-fit:cover}
+.track figcaption{position:absolute;left:14px;bottom:14px}
+.track .word{flex:none;font:700 380px/.86 Teko;text-transform:uppercase;color:transparent;-webkit-text-stroke:3px var(--ink);padding:0 20px}
+/* memberships */
+#join{background:var(--bone2)}
+.toggle{display:inline-flex;border:3px solid var(--ink);margin-bottom:40px}
+.toggle button{font:600 14px Spline;letter-spacing:.1em;text-transform:uppercase;border:0;background:transparent;padding:14px 20px;cursor:pointer}
+.toggle button.on{background:var(--ink);color:var(--bone)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.plan{background:var(--tape);border:3px solid var(--ink);padding:36px 32px 34px;position:relative;display:flex;flex-direction:column}
+.plan.hot{background:var(--ink);color:var(--bone);transform:translateY(-18px)}
+.plan.hot .tape{position:absolute;top:-16px;right:20px}
+.plan h3{font:700 48px/.9 Teko;text-transform:uppercase}
+.plan .pr{font:700 120px/.8 Teko;margin:26px 0 6px;color:var(--co)}
+.plan.hot .pr{color:var(--br)}
+.plan .pr small{font:600 16px Spline;letter-spacing:.08em;color:var(--mu)}
+.plan ul{list-style:none;margin:20px 0 30px;flex:1}
+.plan li{padding:10px 0;border-top:1px solid #8a8f9655;font-size:16px;display:flex;gap:12px}
+.plan li:before{content:"■";color:var(--co);font-size:12px;margin-top:4px}
+.plan .btn{justify-content:center}
+.plan.hot .btn{background:var(--br);border-color:var(--br);color:var(--ink)}
+/* first session */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.steps .ln{position:absolute;left:0;right:0;top:24px;height:6px;background:#12131418}.steps .ln i{display:block;height:100%;width:0;background:var(--co)}
+.step b{position:absolute;top:0;width:54px;height:54px;background:var(--bone);border:3px solid var(--ink);display:grid;place-items:center;font:700 32px/1 Teko;transition:background .3s,color .3s}
+.step.on b{background:var(--co);color:var(--tape);border-color:var(--co)}
+.step{position:relative;padding-top:80px}
+.step h3{font:700 44px/.9 Teko;text-transform:uppercase;margin-bottom:12px}
+.step p{font-size:16px;color:#3d4046}
+/* juniors */
+#juniors{background:var(--ink);color:var(--bone)}
+#juniors .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+#juniors .ph{height:640px;border:3px solid var(--bone)}
+#juniors p{color:#c9ccd1;font-size:19px;margin:26px 0}
+#juniors ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:34px}
+#juniors li{border:2px solid #ffffff22;padding:16px 18px;font:600 28px/1 Teko;text-transform:uppercase}
+#juniors li small{display:block;font:400 14px Albert;text-transform:none;color:#9da1a8;margin-top:6px}
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.vq{background:var(--tape);padding:36px 32px;border:3px solid var(--ink);position:relative}
+.vq:nth-child(2){transform:rotate(1.4deg) translateY(30px)}.vq:nth-child(1){transform:rotate(-1.2deg)}.vq:nth-child(3){transform:rotate(.8deg)}
+.vq q{font:600 24px/1.3 Albert;letter-spacing:-.01em;display:block;quotes:none}
+.vq .m{display:block;margin-top:24px;color:var(--co)}
+.vq .tape{position:absolute;top:-14px;left:28px}
+/* faq */
+#faq{background:var(--bone2)}
+.faq{max-width:900px}
+.qa{border-top:3px solid var(--ink)}
+.qa:last-child{border-bottom:3px solid var(--ink)}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:26px 0;display:flex;justify-content:space-between;gap:20px;font:600 40px/1 Teko;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.qa button i{font-style:normal;color:var(--co);transition:transform .3s}
+.qa.open button i{transform:rotate(45deg)}
+.qa div{max-height:0;overflow:hidden;transition:max-height .5s}
+.qa div p{padding:0 0 26px;max-width:720px;color:#3d4046}
+.qa.open div{max-height:260px}
+/* visit */
+#visit .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.card{border:3px solid var(--ink);padding:40px;background:var(--tape)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin:24px 0 30px}
+.card dt{font:600 13px Spline;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);padding-top:4px}
+#map{border:3px solid var(--ink);background:#e7dfd0;min-height:520px;width:100%}
+/* footer */
+footer{background:var(--co);color:var(--tape);padding:100px 0 50px;overflow:hidden}
+footer .huge{font:700 clamp(120px,22vw,330px)/.78 Teko;text-transform:uppercase;white-space:nowrap}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:70px;border-top:2px solid #ffffff44;padding-top:30px;font-size:15px}
+footer .cols b{display:block;font:600 13px Spline;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.7}
+footer .cols a{display:block;text-decoration:none;opacity:.9}
+footer .sig{margin-top:50px;font:600 12px Spline;letter-spacing:.12em;text-transform:uppercase;opacity:.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){
+ #pre b{font-size:96px}body{font-size:16px}.wrap{padding:0 20px}nav{padding:14px 20px}.brand{font-size:24px}.brand img{width:30px}nav .btn{font-size:12px;padding:9px 12px;white-space:nowrap}nav ul{display:none}#rail{display:none}
+ .hcopy{left:20px;right:20px;top:auto;bottom:84px;transform:none}
+ .hcopy h1{font-size:62px;margin:14px 0 14px}.hcopy p{font-size:15px}.hcopy .cta{margin-top:18px}.hcopy .btn{padding:12px 16px;font-size:14px}
+ #combo{right:20px;top:84px;bottom:auto}#combo b{font-size:56px}#combo em{font-size:22px}
+ .hbar{padding:0 20px}
+ section{padding:90px 0}h2.d{font-size:64px}
+ #club .grid,#round .grid,#juniors .grid,#visit .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ #club .ph{height:380px}.nums{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:60px}.nums b{font-size:80px}
+ .slots,.plans,.voices,.coaches{grid-template-columns:minmax(0,1fr)}.coach:nth-child(odd){transform:none}.plan.hot{transform:none}
+ .steps{grid-template-columns:minmax(0,1fr);padding-top:0;gap:40px}.steps .ln{display:none}.step{padding:0 0 0 76px}.step b{left:0}
+ .track figure{width:300px;height:230px}.track .word{font-size:200px}
+ #juniors .ph{height:360px}#juniors ul{grid-template-columns:minmax(0,1fr)}
+ .qa button{font-size:30px}.vq:nth-child(n){transform:none}
+ #map{min-height:340px}footer .cols{grid-template-columns:1fr 1fr}
+ #round .ph{height:240px}
+}
+</style></head>
+<body>
+<div id="pre"><div><b>ROUND 1</b><span>CORNER CLUB · SALFORD</span></div></div>
+<nav id="nav"><a class="brand" href="#hero"><img src="src/img/logo.svg" alt="">Corner Club</a><ul><li><a href="#timetable">Timetable</a></li><li><a href="#coaches">Coaches</a></li><li><a href="#join">Join</a></li><li><a href="#visit">Find us</a></li></ul><a class="btn" href="#first">First session free</a></nav>
+<div id="rail"></div>
+
+<section id="hero" style="padding:0"><div id="stage"><canvas id="cv"></canvas>
+<div class="hcopy"><span class="tape co">Boxing &amp; conditioning · Arch 14, Salford</span>
+<h1><span>Step in.</span><span class="co">Hit hard.</span><span>Leave lighter.</span></h1>
+<p>An independent boxing gym under the railway arches. No egos, no mirrors full of posing. Just good coaching, heavy bags and people who'll hold the pads for you.</p>
+<div class="cta"><a class="btn" href="#first">Book your free first session</a><a class="btn o" href="#timetable">See the timetable</a></div></div>
+<div id="combo"><span class="m">Combo</span><b id="cn">0</b><em id="cw"></em></div>
+<div class="hbar"><span class="m">Round 1</span><div class="tr"><i id="hb"></i></div><span class="m" id="ht">3:00</span></div>
+</div></section>
+
+<section id="club" data-r="The club"><div class="wrap"><div class="grid">
+<div class="rv"><div class="kick"><span class="tape">Since 2014</span><span class="m">Round 2 · The club</span></div>
+<h2 class="d">Built under <span class="co">the arches.</span></h2>
+<p class="big" style="margin-top:34px">Two coaches, three bags and a borrowed ring in 2014. Now <em>four hundred members</em>, from first-timers to amateur champions, training side by side five minutes from Salford Central.</p></div>
+<div class="ph rv"><span class="tape co">Arch 14 · Trinity Way</span><img src="media/brick.jpg" alt="Inside the gym under the arches"></div>
+</div>
+<div class="nums rv"><div><b data-c="412">0</b><span>Members</span></div><div><b data-c="38">0</b><span>Classes a week</span></div><div><b data-c="11">0</b><span>Heavy bags</span></div><div><b data-c="0">0</b><span>Egos allowed</span></div></div></div></section>
+
+<section id="timetable" data-r="Timetable"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape co">Book in two taps</span><span class="m" style="color:#7f95ff">Round 3 · Timetable</span></div><h2 class="d">Pick your <span style="color:var(--br)">round.</span></h2></div><p>Every class is capped so coaches can watch your feet, not just count heads. Spots left update live.</p></div>
+<div class="days rv" id="days"></div><div class="slots" id="slots"></div></div></section>
+
+<section id="round" data-r="The round"><div class="wrap"><div class="grid">
+<div class="rv"><div class="kick"><span class="tape">How a class runs</span><span class="m" style="color:#cfd8ff">Round 4 · The round</span></div>
+<h2 class="d">Three minutes <span class="co">on.</span><br>One minute off.</h2>
+<p>Every session runs on the bell, like a real fight. Warm-up, technique, bag rounds, pads, conditioning. Watch the clock: by the end of this round you'll know what you're in for.</p>
+<div class="ph"><img src="media/ring.jpg" alt="Boxing ring ropes"></div></div>
+<svg id="dial" viewBox="0 0 560 560" class="rv"></svg>
+</div></div></section>
+
+<section id="coaches" data-r="Coaches"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape co">In your corner</span><span class="m">Round 5 · Coaches</span></div><h2 class="d">The people <span class="co">holding the pads.</span></h2></div><p>All England Boxing qualified, all first-aid trained, all patient with beginners. Ask them anything.</p></div>
+<div class="coaches">
+<div class="coach rv"><div class="ph"><img src="media/gloves.jpg" alt="Gloves hanging on the wall"></div><div class="in"><h3>Dev Okafor</h3><span class="m">Head coach · Footwork</span><p>Ex-ABA finalist. Will fix your stance in one session and remind you about it for a year.</p></div></div>
+<div class="coach rv"><div class="ph"><img src="media/rope.jpg" alt="Skipping rope"></div><div class="in"><h3>Kerry Walsh</h3><span class="m">Conditioning</span><p>Runs the 6am Iron Hour. Brings the music, the skipping ropes and absolutely no mercy.</p></div></div>
+<div class="coach rv"><div class="ph"><img src="media/kettle.jpg" alt="Kettlebells on the gym floor"></div><div class="in"><h3>Sam Haddad</h3><span class="m">Women's boxing</span><p>Started the Thursday women-only session in 2019. It's been full every week since.</p></div></div>
+<div class="coach rv"><div class="ph"><img src="media/chalk.jpg" alt="Chalked hand gripping a kettlebell"></div><div class="in"><h3>Jonno Price</h3><span class="m">Juniors</span><p>Coaches the 8–15s. Patient, loud, and the only one who can get them to tidy the gloves away.</p></div></div>
+</div></div></section>
+
+<section id="strip" data-r="Inside"><div class="track" id="track">
+<span class="word">Graft</span>
+<figure><img src="media/ring.jpg" alt=""><figcaption class="tape">The ring · Fri sparring</figcaption></figure>
+<figure><img src="media/bench.jpg" alt=""><figcaption class="tape co">Strength corner</figcaption></figure>
+<span class="word">Respect</span>
+<figure><img src="media/kettle.jpg" alt=""><figcaption class="tape">Iron Hour, 6am</figcaption></figure>
+<figure><img src="media/gloves.jpg" alt=""><figcaption class="tape co">Spare gloves, free</figcaption></figure>
+<span class="word">Repeat</span>
+</div></section>
+
+<section id="join" data-r="Join"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape co">No contracts</span><span class="m">Round 6 · Memberships</span></div><h2 class="d">Join the <span class="co">club.</span></h2></div><p>Cancel any time with a month's notice. Students and NHS staff get 20% off everything.</p></div>
+<div class="toggle rv" id="tog"><button class="on" data-k="m">Monthly</button><button data-k="p">10-class pass</button></div>
+<div class="plans">
+<div class="plan rv"><h3>Off-peak</h3><div class="pr" data-m="£29" data-p="£70">£29<small> /month</small></div><ul><li>Classes before 4pm</li><li>Open gym weekdays</li><li>Free glove hire</li></ul><a class="btn o" href="#visit">Start off-peak</a></div>
+<div class="plan hot rv"><span class="tape">Most popular</span><h3>Full club</h3><div class="pr" data-m="£45" data-p="£85">£45<small> /month</small></div><ul><li>Unlimited classes</li><li>Open gym 6am–10pm</li><li>Friday sparring (when ready)</li><li>Guest pass each month</li></ul><a class="btn" href="#visit">Join the club</a></div>
+<div class="plan rv"><h3>Juniors</h3><div class="pr" data-m="£22" data-p="£50">£22<small> /month</small></div><ul><li>Ages 8–15</li><li>Two sessions a week</li><li>Kit and gloves included</li></ul><a class="btn o" href="#juniors">Juniors info</a></div>
+</div></div></section>
+
+<section id="first" data-r="First session"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape">Free, no catch</span><span class="m">Round 7 · Your first session</span></div><h2 class="d">Never boxed? <span class="co">Perfect.</span></h2></div><p>Most of our members walked in having never thrown a punch. Here's exactly what happens.</p></div>
+<div class="steps"><div class="ln"><i id="ln"></i></div>
+<div class="step rv"><b>1</b><h3>Book</h3><p>Pick any beginner class on the timetable. Tell us if you've got an injury.</p></div>
+<div class="step rv"><b>2</b><h3>Wrap up</h3><p>Arrive 10 minutes early. A coach wraps your hands and lends you gloves.</p></div>
+<div class="step rv"><b>3</b><h3>Learn the 1-2</h3><p>Stance, guard, jab, cross. Then bag rounds at your own pace, no sparring.</p></div>
+<div class="step rv"><b>4</b><h3>Come back</h3><p>Brew and a chat after. Most people sign up on the way out. No pressure.</p></div>
+</div></div></section>
+
+<section id="juniors" data-r="Juniors"><div class="wrap"><div class="grid">
+<div class="ph rv"><img src="media/chalk.jpg" alt="Chalk and kettlebell"></div>
+<div class="rv"><div class="kick"><span class="tape co">Ages 8–15</span><span class="m" style="color:#7f95ff">Round 8 · Juniors</span></div>
+<h2 class="d">Confidence, <span style="color:var(--br)">not</span> fighting.</h2>
+<p>Our junior sessions are about discipline, fitness and friends. Non-contact until they're ready, always with two DBS-checked coaches, and a homework table by the door.</p>
+<ul><li>Tue &amp; Thu<small>17:00–18:00, 8–11s</small></li><li>Mon &amp; Wed<small>17:30–18:30, 12–15s</small></li><li>Holiday camps<small>Every school half term</small></li><li>Kit included<small>Gloves, wraps, a club tee</small></li></ul>
+<a class="btn" href="#visit" style="background:var(--br);border-color:var(--br);color:var(--ink)">Book a junior taster</a></div></div></div></section>
+
+<section id="voices" data-r="Members"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape">From the members</span><span class="m">Round 9 · Voices</span></div><h2 class="d">Why they <span class="co">keep coming back.</span></h2></div></div>
+<div class="voices"><div class="vq rv"><span class="tape co">Member since 2021</span><q>I came for fitness and stayed for the people. Best hour of my week, and I'm 52.</q><span class="m">Angela · Full club</span></div>
+<div class="vq rv"><span class="tape">Member since 2023</span><q>Never been in a gym where the coaches remember your name and your bad shoulder.</q><span class="m">Tom · Off-peak</span></div>
+<div class="vq rv"><span class="tape co">Parent</span><q>My lad was shy as anything. Six months of juniors and he's a different kid.</q><span class="m">Priya · Juniors parent</span></div></div></div></section>
+
+<section id="faq" data-r="FAQ"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape co">Questions</span><span class="m">Round 10 · FAQ</span></div><h2 class="d">Before you <span class="co">walk in.</span></h2></div></div>
+<div class="faq rv" id="faqs"></div></div></section>
+
+<section id="visit" data-r="Find us"><div class="wrap">
+<div class="sh rv"><div><div class="kick"><span class="tape">Five minutes from Salford Central</span><span class="m">Round 11 · Find us</span></div><h2 class="d">Under arch <span class="co">fourteen.</span></h2></div></div>
+<div class="grid"><div class="card rv"><h3 class="d" style="font-size:56px">Corner Club</h3><p style="margin-top:12px">Arch 14, Trinity Way, Salford M3 7BB</p><dl><dt>Mon–Fri</dt><dd>06:00–22:00</dd><dt>Saturday</dt><dd>08:00–16:00</dd><dt>Sunday</dt><dd>09:00–13:00 (open gym)</dd><dt>Parking</dt><dd>Free on the arch forecourt after 6pm</dd><dt>Phone</dt><dd>0161 496 0732</dd></dl><a class="btn" href="#first">Book your free session</a></div>
+<svg id="map" viewBox="0 0 640 520" class="rv"></svg></div></div></section>
+
+<footer><div class="wrap"><div class="huge" id="huge">Corner Club</div>
+<div class="cols"><div><b>Visit</b>Arch 14, Trinity Way<br>Salford M3 7BB</div><div><b>Train</b><a href="#timetable">Timetable</a><a href="#join">Memberships</a><a href="#juniors">Juniors</a></div><div><b>Talk</b><a href="#visit">0161 496 0732</a><a href="#visit">hello@cornerclub.example</a></div><div><b>Emergency first aid</b>Every coach is first-aid trained. Defibrillator by the door.</div></div>
+<div class="sig"><span>© 2026 Corner Club Salford</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),lerp=(a,b,k)=>a+(b-a)*k;
+// preloader
+const pre=$('#pre');let seen=false;try{seen=sessionStorage.getItem('cornerclub-seen')==='1'}catch(e){}
+if(seen)pre.remove();else{try{sessionStorage.setItem('cornerclub-seen','1')}catch(e){}}
+let preT=null;
+// rail
+const secs=$$('section[data-r]');$('#rail').innerHTML=secs.map(()=>'<i></i>').join('')+'<b id="rl">ROUND 1</b>';const ri=$$('#rail i');
+// timetable data
+const TT={Mon:[['06:00','Iron Hour','Skipping, circuits, bag sprints.',14,9,'All levels'],['12:30','Lunch Bag Blast','45 minutes of bag rounds.',12,4,'All levels'],['18:30','Beginners Boxing','Stance, guard, the 1-2.',16,11,'Beginner']],
+Tue:[['07:00','Technique','Defence, slips and counters.',12,7,'Intermediate'],['17:00','Juniors 8–11','Games, footwork, confidence.',18,13,'Juniors'],['19:00','Pads & Partners','Pad work in pairs.',14,12,'Intermediate']],
+Wed:[['06:00','Iron Hour','Skipping, circuits, bag sprints.',14,10,'All levels'],['18:00','Beginners Boxing','Stance, guard, the 1-2.',16,8,'Beginner'],['19:30','Conditioning','Strength corner + core.',12,6,'All levels']],
+Thu:[['12:30','Lunch Bag Blast','45 minutes of bag rounds.',12,7,'All levels'],['18:00','Women Only','Technique and pads, Sam leads.',16,15,'All levels'],['19:30','Technique','Defence, slips and counters.',12,5,'Intermediate']],
+Fri:[['06:00','Iron Hour','Skipping, circuits, bag sprints.',14,12,'All levels'],['17:30','Open Bags','Bring a playlist, hit the bags.',20,9,'All levels'],['19:00','Sparring','Controlled, coach-matched.',10,8,'Invite']],
+Sat:[['09:00','Saturday Grind','90 minutes, the lot.',20,17,'All levels'],['11:00','Beginners Boxing','Stance, guard, the 1-2.',16,10,'Beginner'],['12:30','Family Pads','Parents and kids, gloves on.',16,6,'Family']]};
+const days=Object.keys(TT);$('#days').innerHTML=days.map((d,i)=>`<button class="${i?'':'on'}">${d}</button>`).join('');
+function showDay(d){$('#slots').innerHTML=TT[d].map(s=>`<div class="slot"><span class="m lvl" style="color:#7f95ff">${s[5]}</span><div class="t">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><div class="bar"><i data-w="${Math.round(s[4]/s[3]*100)}"></i></div><div class="row"><span class="m" style="color:#b9bcc2">${s[3]-s[4]} spots left</span><button>Book</button></div></div>`).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#slots .bar i').forEach(b=>b.style.width=b.dataset.w+'%')));
+ $$('#slots .row button').forEach(b=>b.onclick=()=>{b.textContent='Booked ✓';b.classList.add('done')});watch($$('#slots .slot'))}
+$$('#days button').forEach((b,i)=>b.onclick=()=>{$$('#days button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showDay(days[i])});
+// faq
+const FQ=[['Do I need any experience?','None at all. Most members started in a beginners class. Coaches split the room by level so you are never thrown in at the deep end.'],['Will I have to spar?','Never, unless you want to. Sparring is a separate Friday session, invite only, once a coach says you are ready.'],['What should I bring?','Trainers, something you can move in and a water bottle. We lend gloves and wraps for your first month.'],['Is it OK for women and older beginners?','Yes. About 40% of members are women, the Thursday session is women only, and our oldest regular is 71.'],['Can I freeze my membership?','Yes, up to two months a year for injury, holidays or exams. Just tell the front desk.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');
+$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+// membership toggle
+$$('#tog button').forEach(b=>b.onclick=()=>{$$('#tog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=b.dataset.k;$$('.plan .pr').forEach(p=>{p.innerHTML=p.dataset[k]+`<small> ${k==='m'?'/month':'/10 classes'}</small>`;p.animate([{transform:'scale(.8)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:400,easing:'cubic-bezier(.2,1.4,.4,1)'})})});
+// map
+$('#map').innerHTML=`<rect width="640" height="520" fill="#e7dfd0"/><g fill="none" stroke="#fbfaf7" stroke-width="22" stroke-linecap="round"><path d="M-20 140 C160 160 380 90 660 120"/><path d="M120 -20 C140 160 200 330 170 540"/><path d="M-20 400 C200 380 420 430 660 380"/><path d="M420 -20 C400 180 470 330 450 540"/></g>
+<path d="M-20 300 C150 280 300 320 660 250" fill="none" stroke="#9aa3ad" stroke-width="12" stroke-dasharray="2 14"/><path d="M-20 300 C150 280 300 320 660 250" fill="none" stroke="#5c6670" stroke-width="4"/>
+<path d="M480 -20 C520 120 560 260 660 330" fill="none" stroke="#9cc0d8" stroke-width="40"/><text x="560" y="150" font-family="Spline" font-size="13" fill="#5b7f99" transform="rotate(62 560 150)">RIVER IRWELL</text>
+<g font-family="Spline" font-size="12" fill="#6b6f75" letter-spacing="1.5"><text x="30" y="128">CHAPEL ST</text><text x="190" y="470" transform="rotate(-84 190 470)">TRINITY WAY</text><text x="40" y="290">RAILWAY ARCHES</text></g>
+<g transform="translate(250 330)"><rect x="-60" y="70" width="130" height="30" fill="#121314"/><text x="5" y="90" text-anchor="middle" font-family="Spline" font-size="12" fill="#fbfaf7">SALFORD CENTRAL</text></g>
+<g id="pin" transform="translate(330 296)"><circle id="pr" r="20" fill="none" stroke="#2340c8" stroke-width="4"/><rect x="-22" y="-74" width="44" height="44" fill="#2340c8"/><path d="M-10 -30 L0 -12 L10 -30Z" fill="#2340c8"/><text y="-44" text-anchor="middle" font-family="Teko" font-weight="700" font-size="26" fill="#fbfaf7">14</text></g>`;
+// dial
+const dial=$('#dial');dial.innerHTML=`<circle cx="280" cy="280" r="250" fill="#182b86"/><circle cx="280" cy="280" r="250" fill="none" stroke="#fbfaf7" stroke-width="6"/>
+${Array.from({length:60},(_,i)=>{const a=i/60*Math.PI*2,r1=i%5?226:212;return `<line x1="${280+Math.sin(a)*r1}" y1="${280-Math.cos(a)*r1}" x2="${280+Math.sin(a)*238}" y2="${280-Math.cos(a)*238}" stroke="#fbfaf7" stroke-width="${i%5?2:5}"/>`}).join('')}
+<path id="arc" fill="none" stroke="#c99a3e" stroke-width="22"/><text id="dt" x="280" y="320" text-anchor="middle" font-family="Teko" font-weight="700" font-size="170" fill="#fbfaf7">3:00</text>
+<text id="dl" x="280" y="372" text-anchor="middle" font-family="Spline" font-size="18" letter-spacing="4" fill="#cfd8ff">ROUND · WORK</text><line id="hand" x1="280" y1="280" x2="280" y2="70" stroke="#fbfaf7" stroke-width="6" stroke-linecap="round"/><circle cx="280" cy="280" r="12" fill="#c99a3e"/>
+<g id="bell" transform="translate(280 30)"><path d="M-30 18 Q-30 -26 0 -28 Q30 -26 30 18Z" fill="#c99a3e"/><rect x="-36" y="16" width="72" height="8" fill="#c99a3e"/></g>`;
+// reveal watch list
+const W=[];function watch(els){els.forEach(e=>{if(!e._w){e._w=1;e._t0=null;W.push(e)}})}
+watch($$('.rv'));
+// counters
+const CN=$$('[data-c]');
+// hero physics: chain + heavy bag
+const cv=$('#cv'),x=cv.getContext('2d');let Wd,Ht,D=Math.min(devicePixelRatio||1,2);
+function rs(){Wd=cv.offsetWidth;Ht=cv.offsetHeight;cv.width=Wd*D;cv.height=Ht*D;x.setTransform(D,0,0,D,0,0);setup()}
+let P=[],L=[],ax,ay,bagH,bagW,linkLen,gs=1;const NC=7;
+function setup(){const mob=Wd<900;gs=mob?.5:1;ax=mob?Wd*.56:Wd*.68;ay=-10;bagH=mob?Ht*.22:Math.min(Ht*.46,440);bagW=bagH*.36;linkLen=(mob?Ht*.07:Ht*.22)/NC;
+ P=[];for(let i=0;i<=NC;i++)P.push({x:ax,y:ay+i*linkLen,px:ax,py:ay+i*linkLen});P.push({x:ax,y:ay+NC*linkLen+bagH,px:ax,py:ay+NC*linkLen+bagH});}
+rs();addEventListener('resize',rs);
+function step(dt){const g=1400;for(let i=1;i<P.length;i++){const p=P[i],vx=(p.x-p.px)*.992,vy=(p.y-p.py)*.992;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g*dt*dt*(i===P.length-1?1.6:1)}
+ for(let k=0;k<12;k++){P[0].x=ax;P[0].y=ay;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],L=i===P.length-2?bagH:linkLen,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,df=(d-L)/d;const wa=i===0?0:(i===P.length-2?.15:.5),wb=1-wa;a.x+=dx*df*wa;a.y+=dy*df*wa;b.x-=dx*df*wb;b.y-=dy*df*wb}}}
+function hit(dir,power,hy){const top=P[NC],bot=P[NC+1];const f=power*dir*(gs<1?.45:1);const w=cl(hy);top.px-=f*(1-w)*.6;bot.px-=f*(.4+w*.9);puff(lerp(top.x,bot.x,hy)-dir*bagW*.5,lerp(top.y,bot.y,hy),dir)}
+const dust=[];function puff(px,py,dir){for(let i=0;i<26;i++){const a=(Math.random()-.5)*2.4+(dir>0?Math.PI:0),s=60+Math.random()*220;dust.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-30,l:1,r:2+Math.random()*5})}rings.push({x:px,y:py,t:0})}
+const rings=[];
+// punches
+const MOVES=[['JAB',1,.42,0],['CROSS',-1,.5,0],['HOOK',1,.36,1],['UPPERCUT',-1,.62,2],['JAB',-1,.4,0],['CROSS',1,.48,0],['HOOK',-1,.34,1],['BODY SHOT',1,.74,0]];
+const gloves=[{side:-1,t:-9,m:null},{side:1,t:-9,m:null}];let combo=0,lastWord='',wordT=-9,shake=0;
+function throwP(now,mv){const gl=gloves[mv[1]<0?0:1];gl.t=now;gl.m=mv;combo++;lastWord=mv[0];wordT=now}
+const thresholds=Array.from({length:22},(_,i)=>.04+i*.042);let lastP=0,idleT=0;
+function drawGlove(gx,gy,ang,side,blue){x.save();x.translate(gx,gy);x.rotate(ang);x.scale(side*gs,gs);
+ const cuff=x.createLinearGradient(0,-40,0,40);cuff.addColorStop(0,'#f4f1ea');cuff.addColorStop(1,'#bdb7aa');
+ x.fillStyle=cuff;x.beginPath();x.roundRect(-150,-36,96,72,14);x.fill();
+ x.strokeStyle='#2340c8';x.lineWidth=4;x.beginPath();x.moveTo(-140,-10);x.lineTo(-64,-10);x.moveTo(-140,10);x.lineTo(-64,10);x.stroke();
+ const g=x.createRadialGradient(-10,-26,6,0,0,92);g.addColorStop(0,blue?'#5f7cff':'#ff6b5e');g.addColorStop(.55,blue?'#2340c8':'#c8322a');g.addColorStop(1,blue?'#0d1a5c':'#5e1410');
+ x.fillStyle=g;x.beginPath();x.moveTo(-70,-46);x.bezierCurveTo(-30,-78,60,-72,72,-14);x.bezierCurveTo(80,30,40,62,-10,58);x.bezierCurveTo(-50,56,-74,40,-74,10);x.closePath();x.fill();
+ x.fillStyle=blue?'#1b2f9e':'#9f241e';x.beginPath();x.ellipse(-20,40,34,16,-.3,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.28)';x.beginPath();x.ellipse(10,-42,36,10,-.2,0,7);x.fill();
+ x.fillStyle='#f4f1ea';x.font='700 20px Teko';x.fillText('CC',22,10);x.restore()}
+function drawBag(now){const top=P[NC],bot=P[NC+1],ang=Math.atan2(bot.x-top.x,bot.y-top.y);
+ // chain
+ x.lineWidth=5;for(let i=0;i<NC;i++){const a=P[i],b=P[i+1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,an=Math.atan2(b.y-a.y,b.x-a.x);x.save();x.translate(mx,my);x.rotate(an);x.strokeStyle=i%2?'#8d939b':'#c4c9cf';x.beginPath();x.ellipse(0,0,linkLen*.62,i%2?3:linkLen*.22,0,0,7);x.stroke();x.restore()}
+ x.save();x.translate(top.x,top.y);x.rotate(-ang);
+ // straps
+ x.strokeStyle='#2a2b2e';x.lineWidth=6;x.beginPath();x.moveTo(0,0);x.lineTo(-bagW*.44,bagH*.08);x.moveTo(0,0);x.lineTo(bagW*.44,bagH*.08);x.moveTo(0,0);x.lineTo(0,bagH*.08);x.stroke();
+ const lg=x.createLinearGradient(-bagW/2,0,bagW/2,0);lg.addColorStop(0,'#0e0f11');lg.addColorStop(.32,'#2c2f35');lg.addColorStop(.5,'#3a3e45');lg.addColorStop(.72,'#202226');lg.addColorStop(1,'#08090a');
+ x.fillStyle=lg;x.beginPath();x.roundRect(-bagW/2,bagH*.07,bagW,bagH*.93,[bagW*.18,bagW*.18,bagW*.42,bagW*.42]);x.fill();
+ // seams + stitches
+ x.strokeStyle='#4a4e56';x.lineWidth=2;x.setLineDash([5,6]);for(const sx of [-.28,.28]){x.beginPath();x.moveTo(sx*bagW,bagH*.1);x.lineTo(sx*bagW,bagH*.96);x.stroke()}x.setLineDash([]);
+ // tape bands + label
+ x.fillStyle='#2340c8';x.fillRect(-bagW/2,bagH*.2,bagW,bagH*.09);x.fillStyle='#c99a3e';x.fillRect(-bagW/2,bagH*.8,bagW,bagH*.035);
+ x.save();x.translate(0,bagH*.55);x.rotate(-Math.PI/2);x.fillStyle='#efe9df';x.font=`700 ${bagW*.42}px Teko`;x.textAlign='center';x.fillText('CORNER CLUB',0,bagW*.14);x.restore();
+ // specular
+ const sp=x.createLinearGradient(-bagW/2,0,bagW/2,0);sp.addColorStop(0,'rgba(255,255,255,0)');sp.addColorStop(.38,'rgba(255,255,255,.10)');sp.addColorStop(.46,'rgba(255,255,255,0)');x.fillStyle=sp;x.fillRect(-bagW/2,bagH*.08,bagW,bagH*.9);
+ x.restore();return {top,bot,ang}}
+let prevT=0;
+function hero(now,p){const dt=Math.min(.033,(now-prevT)/1000||.016);prevT=now;
+ // scroll-driven punches
+ for(let i=0;i<thresholds.length;i++){const th=thresholds[i];if((lastP<th&&p>=th)||(lastP>th&&p<=th))throwP(now,MOVES[i%MOVES.length])}lastP=p;
+ if(p<.02&&now-idleT>1500){idleT=now;throwP(now,MOVES[(Math.floor(now/1500))%2])}
+ for(let s=0;s<3;s++)step(dt/3);
+ // background
+ const night=cl(p*1.2);x.fillStyle='#0d0e10';x.fillRect(0,0,Wd,Ht);
+ // brick arch wall
+ x.save();x.globalAlpha=.55;for(let r=0;r<Ht/34+1;r++)for(let c=-1;c<Wd/90+1;c++){const bx=c*90+(r%2)*45,by=r*34;const sh=18+((r*7+c*13)%9);x.fillStyle=`rgb(${sh+12},${sh+6},${sh+4})`;x.fillRect(bx+2,by+2,86,30)}x.restore();
+ x.fillStyle='#0d0e10';x.beginPath();x.moveTo(0,0);x.lineTo(Wd,0);x.lineTo(Wd,Ht*.12);x.quadraticCurveTo(Wd/2,-Ht*.12,0,Ht*.12);x.fill();
+ // lamp cone
+ const lx=ax+Math.sin(now/1300)*8;const lg=x.createRadialGradient(lx,0,10,lx,Ht*.5,Ht*.9);lg.addColorStop(0,'rgba(255,228,170,.42)');lg.addColorStop(.5,'rgba(255,214,140,.10)');lg.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=lg;x.beginPath();x.moveTo(lx-20,0);x.lineTo(lx+20,0);x.lineTo(lx+Wd*.34,Ht);x.lineTo(lx-Wd*.34,Ht);x.fill();
+ // floor
+ const fy=Ht*.86;const fg=x.createLinearGradient(0,fy,0,Ht);fg.addColorStop(0,'#1d1f22');fg.addColorStop(1,'#0b0c0d');x.fillStyle=fg;x.fillRect(0,fy,Wd,Ht-fy);
+ x.strokeStyle='#2340c8';x.lineWidth=3;x.globalAlpha=.6;x.beginPath();x.ellipse(ax,fy+30,Wd*.22,22,0,0,7);x.stroke();x.globalAlpha=1;
+ // bag shadow
+ const bot=P[NC+1];x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(bot.x,fy+26,bagW*.9,14,0,0,7);x.fill();
+ const bag=drawBag(now);
+ // gloves
+ gloves.forEach(gl=>{const k=(now-gl.t)/1000;const out=k<.12?eo(k/.12):(k<.42?1-eo((k-.12)/.3):0);const mv=gl.m;
+  const restX=ax+gl.side*bagW*(gs<1?2.4:1.9),restY=(gs<1?Ht*.3:Ht*.82)+Math.sin(now/400+gl.side)*6;
+  let tx=restX,ty=restY,ang=gl.side<0?-.15:.15;
+  if(mv&&out>0){const hy=mv[2],tgt={x:lerp(bag.top.x,bag.bot.x,hy),y:lerp(bag.top.y,bag.bot.y,hy)};const ex=tgt.x-gl.side*bagW*.5-gl.side*58*gs,ey=tgt.y;
+   const arc=mv[3]===1?-90:(mv[3]===2?80:0);tx=lerp(restX,ex,out)+Math.sin(out*Math.PI)*arc*(mv[3]===1?-gl.side:0);ty=lerp(restY,ey,out)+Math.sin(out*Math.PI)*(mv[3]===2?60:-20);
+   ang=lerp(ang,mv[3]===2?-gl.side*1.2:0,out);
+   if(k>=.12&&!gl.hit){gl.hit=1;hit(gl.side<0?-1:1,mv[3]?26:18,hy);shake=1}}
+  if(k<.12)gl.hit=0;
+  x.save();x.globalAlpha=.95;drawGlove(tx,ty,ang+(gl.side<0?0:Math.PI)*0,gl.side<0?1:-1,gl.side<0);x.restore()});
+ // dust + rings
+ for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.vx*=.94;d.vy=d.vy*.94+20*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.l-=dt*1.4;if(d.l<=0){dust.splice(i,1);continue}x.fillStyle=`rgba(230,215,190,${(d.l*.5).toFixed(3)})`;x.beginPath();x.arc(d.x,d.y,d.r*(1.5-d.l*.5),0,7);x.fill()}
+ for(let i=rings.length-1;i>=0;i--){const r=rings[i];r.t+=dt;if(r.t>.5){rings.splice(i,1);continue}x.strokeStyle=`rgba(201,154,62,${(1-r.t*2).toFixed(2)})`;x.lineWidth=4;x.beginPath();x.arc(r.x,r.y,20+r.t*240,0,7);x.stroke()}
+ // motes in the light
+ for(let i=0;i<40;i++){const mx=lx+Math.sin(i*12.9+now/3000*(1+i%3))*Wd*.22*(i%5/5+.2),my=(i*97+now/40*(.4+i%4*.2))%Ht;x.fillStyle=`rgba(255,230,180,${.12+.1*Math.sin(now/500+i)})`;x.fillRect(mx,my,2,2)}
+ // vignette
+ const vg=x.createRadialGradient(Wd*.55,Ht*.5,Ht*.3,Wd*.55,Ht*.5,Wd*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.65)');x.fillStyle=vg;x.fillRect(0,0,Wd,Ht);
+ // HUD
+ shake*=.86;$$('.hcopy h1 span').forEach((s,i)=>s.style.transform=`translate(${(Math.random()-.5)*shake*8*(i===1?1.6:1)}px,${(Math.random()-.5)*shake*5}px)`);
+ $('#cn').textContent=combo;const wk=(now-wordT)/1000;$('#cw').textContent=wk<.9?lastWord:'';$('#cw').style.transform=`scale(${1+cl(1-wk*4)*.4})`;
+ const secsLeft=Math.round(180*(1-p));$('#ht').textContent=`${Math.floor(secsLeft/60)}:${String(secsLeft%60).padStart(2,'0')}`;$('#hb').style.width=(p*100)+'%';
+}
+// main loop
+const nav=$('#nav'),track=$('#track'),huge=$('#huge'),arc=document.getElementById('arc'),dt=document.getElementById('dt'),dl=document.getElementById('dl'),hand=document.getElementById('hand'),bell=document.getElementById('bell'),ln=$('#ln'),steps=$$('.step'),pr=document.getElementById('pr');
+let t0=null;
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000;
+ if(pre.isConnected&&!preT){preT=now}if(pre.isConnected&&now-preT>900){pre.classList.add('go');if(now-preT>1700)pre.remove()}
+ const sy=scrollY,vh=innerHeight,heroEl=$('#hero'),hp=cl(sy/(heroEl.offsetHeight-vh));
+ hero(now,hp);
+ nav.classList.toggle('s',sy>heroEl.offsetHeight-vh-40);
+ // rail
+ let cur=0;secs.forEach((s,i)=>{if(s.offsetTop-vh*.5<sy)cur=i});ri.forEach((e,i)=>e.classList.toggle('on',i===cur));const rl=document.getElementById('rl');if(rl)rl.textContent='ROUND '+(sy<heroEl.offsetHeight-vh*.5?1:cur+1);
+ // reveals
+ W.forEach(e=>{const r=e.getBoundingClientRect();if(e._t0===null&&r.top<vh*.9&&r.bottom>0)e._t0=now;const k=e._t0===null?0:eo((now-e._t0)/900);e.style.opacity=k;const base=e.classList.contains('coach')&&innerWidth>900&&[...e.parentNode.children].indexOf(e)%2===0?40:0;
+  if(e.classList.contains('rv')||e.classList.contains('slot'))e.style.transform=e.closest('.voices')?'':`translateY(${(1-k)*60+base}px)`});
+ // counters
+ CN.forEach(c=>{const r=c.getBoundingClientRect();if(!c._t&&r.top<vh*.85)c._t=now;if(c._t){const k=eo((now-c._t)/1600);c.textContent=Math.round(+c.dataset.c*k)}});
+ // parallax photos
+ $$('.ph img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const q=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translateY(${(-8+q*-10).toFixed(2)}%)`});
+ // gallery strip
+ const st=$('#strip').getBoundingClientRect();const sp=cl((vh-st.top)/(vh+st.height));track.style.transform=`translateX(${-sp*(track.scrollWidth-innerWidth)}px)`;
+ // round dial (scroll through #round)
+ const rd=$('#round').getBoundingClientRect(),rp=cl((vh*.9-rd.top)/(rd.height+vh*.5));const work=rp<.78,secsD=work?Math.ceil(180*(1-rp/.78)):Math.ceil(60*(1-(rp-.78)/.22));
+ dt.textContent=`${Math.floor(secsD/60)}:${String(secsD%60).padStart(2,'0')}`;dl.textContent=work?'ROUND · WORK':'REST · BREATHE';
+ const fr=work?rp/.78:(rp-.78)/.22,a=fr*Math.PI*2-.0001;arc.setAttribute('d',`M280 45 A235 235 0 ${a>Math.PI?1:0} 1 ${280+Math.sin(a)*235} ${280-Math.cos(a)*235}`);arc.setAttribute('stroke',work?'#c99a3e':'#cfd8ff');
+ hand.setAttribute('transform',`rotate(${fr*360} 280 280)`);const ring=Math.abs(rp-.78)<.03||rp>.995;bell.setAttribute('transform',`translate(280 30) rotate(${ring?Math.sin(now/30)*18:Math.sin(now/600)*2})`);
+ // first-session line
+ const fs=$('#first .steps').getBoundingClientRect(),fp=cl((vh*.75-fs.top)/(fs.height+vh*.2));ln.style.width=(fp*100)+'%';steps.forEach((s,i)=>s.classList.toggle('on',fp>i/4+.05));
+ // map pin pulse
+ const pk=(t%1.6)/1.6;pr.setAttribute('r',20+pk*50);pr.setAttribute('opacity',1-pk);document.getElementById('pin').setAttribute('transform',`translate(330 ${296-Math.abs(Math.sin(t*3))*8})`);
+ // footer wordmark
+ const fo=huge.getBoundingClientRect();huge.style.transform=`translateX(${(fo.top-vh)*.25}px)`;
+ requestAnimationFrame(loop)}
+showDay('Mon');requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

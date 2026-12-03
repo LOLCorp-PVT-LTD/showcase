@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-02T10:20:06Z",
+ "updated": "2026-12-03T10:27:22Z",
  "items": [
+  {
+   "slug": "cornerclub",
+   "title": "Corner Club",
+   "kind": "Fitness · Website",
+   "blurb": "A boxing gym website where every scroll throws a punch combo at a real swinging heavy bag, with a live timetable and a round timer.",
+   "url": "https://showcase.lolcorp.co.uk/cornerclub/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/cornerclub.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/cornerclub.jpg"
+  },
   {
    "slug": "fellrescue",
    "title": "Langstrath Fell Rescue",
