@@ -52,7 +52,7 @@ h1 .ln:nth-child(2) span{animation-delay:.12s}h1 .ln:nth-child(3) span{animation
 .chapter .bar{width:180px;height:1px;background:#1d1a1626;position:relative}.chapter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ox);width:0}
 /* the book */
 .bookwrap{position:relative;z-index:2;perspective:2400px;display:grid;place-items:center;height:100%}
-.book{position:relative;width:1000px;height:640px;transform-style:preserve-3d;transform:rotateX(18deg)}
+.book{position:absolute;left:50%;top:50%;margin:-320px 0 0 -500px;width:1000px;height:640px;transform-style:preserve-3d;transform:rotateX(18deg)}
 .book .shadow{position:absolute;left:4%;right:4%;bottom:-40px;height:60px;background:radial-gradient(closest-side,#00000040,#0000);filter:blur(6px);transform:translateZ(-2px)}
 .cover{position:absolute;top:-14px;bottom:-14px;width:calc(50% + 14px);background:linear-gradient(90deg,#1b2a24,#26392f 40%,#1f3029);border-radius:10px;box-shadow:0 30px 60px #1d1a1640}
 .cover.l{left:-14px;border-radius:10px 4px 4px 10px}.cover.r{right:-14px;border-radius:4px 10px 10px 4px}
@@ -155,7 +155,7 @@ footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
  #hero{height:300vh}
  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;padding:84px 22px 30px;gap:0}
  .copy{order:2}.bookwrap{order:1;height:300px}
- .book{margin:-170px 0}
+
  h1.serif{font-size:56px;margin:12px 0 14px}.copy p{font-size:15px}.rating{margin-top:18px}.copy .cta{margin-top:18px}
  .chapter{display:none}.badge{width:88px;height:88px;top:4%;right:2%}.badge span{font-size:36px}.badge svg text{font-size:12px}
  section{padding:90px 0}h2.serif{font-size:54px}
