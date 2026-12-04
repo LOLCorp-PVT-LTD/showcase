@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-03T10:27:22Z",
+ "updated": "2026-12-04T10:31:33Z",
  "items": [
+  {
+   "slug": "grimshaw",
+   "title": "Grimshaw's Ghost Walks",
+   "kind": "Tours · Website",
+   "blurb": "A ghost walk website where scrolling walks the tour: a lantern climbs from the harbour to the abbey, lighting Whitby as it goes.",
+   "url": "https://showcase.lolcorp.co.uk/grimshaw/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/grimshaw.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/grimshaw.jpg"
+  },
   {
    "slug": "cornerclub",
    "title": "Corner Club",
