@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curd Lane Cheese Co. · Cut to order in the Dales, posted by Thursday</title>
+<meta name="description" content="Farmhouse cheese cut to order in Skipton and posted in cool boxes. Christmas boards, cheese of the week and a builder for your own board.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Rozha;src:url(assets/fonts/rozha-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Rethink;font-weight:400;src:url(assets/fonts/rethink-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Rethink;font-weight:500;src:url(assets/fonts/rethink-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Rethink;font-weight:700;src:url(assets/fonts/rethink-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cousine;font-weight:400;src:url(assets/fonts/cousine-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Cousine;font-weight:700;src:url(assets/fonts/cousine-latin-700-normal.woff2) format("woff2")}
+:root{--rind:#f6eedc;--rind2:#ede1c6;--butter:#f2c14e;--wax:#b3261e;--wax2:#8e1c16;--ink:#22201b;--sage:#7d8b6a;--oak:#8a5a35;--mute:#857b6a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--rind);color:var(--ink);font:400 18px/1.6 Rethink,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}
+.r{font-family:Rozha,serif;font-weight:400;letter-spacing:-.01em;line-height:.95}
+.c{font-family:Cousine,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1260px;margin:0 auto;padding:0 44px}
+h2.r{font-size:clamp(62px,7vw,112px)}
+h2 i{font-style:normal;color:var(--wax)}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--wax)}.tag:before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--wax);color:var(--rind);border:0;border-radius:999px;padding:16px 26px;font:700 15px Rethink;text-decoration:none;cursor:pointer;transition:transform .3s cubic-bezier(.2,1.6,.4,1),background .3s}
+.btn:hover{transform:scale(1.05) rotate(-1deg);background:var(--wax2)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:18px 0;transition:background .35s,box-shadow .35s}
+nav.s{background:#f6eedcee;backdrop-filter:blur(10px);box-shadow:0 2px 0 #22201b12}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:24px Rozha;color:var(--rind);transition:color .35s}
+nav.s .brand,nav.s ul{color:var(--ink)}
+.brand img{width:40px}
+nav ul{display:flex;gap:28px;list-style:none;font:500 15px Rethink;color:var(--rind)}nav ul a{text-decoration:none}
+#bag{position:relative;width:48px;height:48px;border-radius:50%;background:var(--butter);display:grid;place-items:center;border:0;cursor:pointer}
+#bag svg{width:22px}#bagn{position:absolute;top:-4px;right:-4px;background:var(--wax);color:#fff;font:700 12px Cousine;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center}
+/* hero */
+#hero{height:470vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--wax2)}
+.wedge{position:absolute;inset:-6%;background:url(media/crackers.jpg) center/cover;will-change:transform}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(90deg,#1a1712f0 0%,#1a1712c8 34%,#1a171200 60%),linear-gradient(0deg,#1a1712aa,#1a171200 40%),linear-gradient(180deg,#22201b99,#22201b00 25%);z-index:3;pointer-events:none}
+#wire{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hcopy{position:absolute;left:max(44px,calc(50vw - 600px));bottom:9vh;z-index:6;color:var(--rind);max-width:620px}
+.hcopy h1{font:400 clamp(70px,8vw,128px)/.92 Rozha;margin:16px 0 20px}
+.hcopy h1 i{font-style:normal;color:var(--butter)}
+.hcopy p{font-size:19px;max-width:470px;opacity:.9}
+.hcopy .cta{display:flex;gap:12px;margin-top:28px}
+.hcopy .btn.o{color:var(--rind)}
+.reveal{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;color:var(--rind);pointer-events:none}
+.reveal h2{font:400 clamp(54px,6.4vw,104px)/.95 Rozha}
+.reveal h2 i{color:var(--butter);font-style:normal}
+.reveal p{margin-top:16px;font:600 14px Cousine;letter-spacing:.2em}
+.cutn{position:absolute;right:max(44px,calc(50vw - 600px));bottom:9vh;z-index:6;color:var(--rind);text-align:right}
+.cutn b{display:block;font:400 110px/.8 Rozha;color:var(--butter)}
+/* ticker */
+.tick{background:var(--butter);overflow:hidden;padding:20px 0;border-block:2px solid var(--ink)}
+.tick div{display:flex;width:max-content;animation:tk 28s linear infinite}
+.tick span{font:400 40px/1 Rozha;padding:0 26px;display:flex;align-items:center;gap:52px;white-space:nowrap}.tick span:after{content:"✿";font-size:22px;color:var(--wax)}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{position:relative;padding:160px 0}
+.rv{opacity:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.sh p{max-width:420px;color:#4e4738}
+/* cheese of the week */
+#week .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.label{background:#fffaf0;border:2px solid var(--ink);border-radius:22px;padding:40px;position:relative;box-shadow:10px 10px 0 var(--butter)}
+.label .ph{height:300px;border-radius:14px;overflow:hidden;margin:-12px -12px 28px}
+.label .ph img{width:100%;height:120%;object-fit:cover}
+.label h3{font:400 54px/1 Rozha}.label .price{font:700 28px Cousine;color:var(--wax)}
+#radar{width:100%;max-width:520px}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.notes span{border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14px}
+/* shop */
+#shop{background:var(--rind2)}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:34px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;font:600 15px Rethink;cursor:pointer;transition:background .25s,color .25s}
+.chip.on{background:var(--ink);color:var(--rind)}
+.strength{margin-left:auto;display:flex;align-items:center;gap:14px}
+.strength input{accent-color:var(--wax);width:180px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
+.prod{background:#fffaf0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;transition:transform .6s cubic-bezier(.2,1,.3,1),opacity .4s;position:relative}
+.prod .ph{height:230px;overflow:hidden}.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.prod:hover .ph img{transform:scale(1.08) rotate(1deg)}
+.prod .in{padding:22px 22px 24px}
+.prod h3{font:400 32px/1 Rozha}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.prod .meta b{font:700 22px Cousine}
+.prod .meta button{border:0;background:var(--butter);border-radius:99px;padding:10px 16px;font:700 14px Rethink;cursor:pointer}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}.dots i.f{background:var(--wax);border-color:var(--wax)}
+.prod.out{opacity:.18;transform:scale(.94)}
+.fly{position:fixed;z-index:80;width:60px;height:60px;border-radius:50%;background-size:cover;background-position:center;border:3px solid #fff;pointer-events:none;box-shadow:0 10px 30px #0004}
+/* board builder */
+#board .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.boardw{position:relative;aspect-ratio:1;max-width:560px;margin:0 auto;width:100%}
+.plank{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c08a5a,#8a5a35 60%,#6c4326);box-shadow:inset 0 0 0 10px #7a4d2c,0 30px 60px #22201b40}
+.plank:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#0000 0 14px,#00000012 14px 16px)}
+.slot{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fffaf0;box-shadow:0 12px 24px #0005;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.6,.4,1)}
+.slot img{width:100%;height:100%;object-fit:cover}.slot.on{transform:scale(1)}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0}
+.pick{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;background:#fffaf0;transition:background .25s}
+.pick img{width:44px;height:44px;border-radius:50%;object-fit:cover}.pick span{font-weight:600;flex:1}.pick em{font:700 14px Cousine;font-style:normal}
+.pick.on{background:var(--butter)}
+.total{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--ink);padding-top:20px}
+.total b{font:400 64px/1 Rozha;color:var(--wax)}
+.cut{display:inline-block;margin-top:16px;background:var(--ink);color:var(--butter);padding:8px 14px;border-radius:99px;font:700 13px Cousine;letter-spacing:.06em}
+/* cellar */
+#cellar{background:var(--ink);color:var(--rind)}
+#cellar .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+#cellar .ph{height:620px;border-radius:24px;overflow:hidden}#cellar .ph img{width:100%;height:120%;object-fit:cover}
+#cellar p{color:#d8ceb8;margin-top:22px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.nums div{border-top:2px solid var(--butter);padding-top:14px}
+.nums b{display:block;font:400 72px/.9 Rozha;color:var(--butter)}.nums span{font-size:14px;color:#bdb39c}
+/* ship */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps .ln{position:absolute;left:0;right:0;top:44px;height:4px;background:#22201b1a}.steps .ln i{display:block;height:100%;width:0;background:var(--wax)}
+.step{position:relative;padding-top:110px}
+.step .ic{position:absolute;top:0;left:0;width:90px;height:90px;border-radius:50%;background:var(--rind);border:2px solid var(--ink);display:grid;place-items:center;transition:background .3s}
+.step.on .ic{background:var(--butter)}
+.step .ic svg{width:44px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font:400 34px/1 Rozha;margin-bottom:10px}.step p{font-size:16px;color:#4e4738}
+/* farms */
+#farms{background:var(--sage);color:var(--rind)}
+#farms .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+#farms .ph{height:520px;border-radius:24px;overflow:hidden}#farms .ph img{width:100%;height:120%;object-fit:cover}
+.farm{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid #f6eedc44}
+.farm b{font:400 30px/1 Rozha}.farm span{font-size:15px;opacity:.85;text-align:right}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rev{background:#fffaf0;border:2px solid var(--ink);border-radius:20px;padding:32px}
+.rev .st{color:var(--wax);letter-spacing:3px}.rev q{display:block;font:400 26px/1.25 Rozha;margin:14px 0 16px;quotes:none}
+.rev:nth-child(2){transform:rotate(1.5deg)}.rev:nth-child(1){transform:rotate(-1deg)}
+/* faq */
+#faq{background:var(--rind2)}
+.qa{border-top:2px solid var(--ink)}.qa:last-child{border-bottom:2px solid var(--ink)}
+.qa button{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:400 32px/1.1 Rozha;cursor:pointer;color:var(--ink)}
+.qa button i{font-style:normal;color:var(--wax);transition:transform .3s}.qa.open button i{transform:rotate(45deg)}
+.qa div{max-height:0;overflow:hidden;transition:max-height .45s}.qa.open div{max-height:200px}.qa p{padding-bottom:24px;color:#4e4738;max-width:760px}
+/* visit / footer */
+#visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.shopcard{background:var(--wax);color:var(--rind);border-radius:26px;padding:48px;box-shadow:12px 12px 0 var(--ink)}
+.shopcard dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:26px 0}.shopcard dt{font:700 12px Cousine;letter-spacing:.1em;opacity:.75;padding-top:4px}
+#visit .ph{height:480px;border-radius:24px;overflow:hidden}#visit .ph img{width:100%;height:120%;object-fit:cover}
+footer{background:var(--ink);color:var(--rind);padding:110px 0 50px;overflow:hidden}
+footer .huge{font:400 clamp(90px,12.5vw,200px)/.85 Rozha;white-space:nowrap}footer .huge i{font-style:normal;color:var(--butter)}
+footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:60px;padding-top:24px;border-top:1px solid #f6eedc33;font-size:15px;color:#cfc5ae}
+@media (max-width:900px){
+ body{font-size:16px}.wrap{padding:0 20px}nav ul{display:none}.brand{font-size:19px}
+ .stage .shade{background:linear-gradient(0deg,#1a1712f2 0%,#1a1712cc 45%,#1a171200 70%)!important}.hcopy{left:20px;right:20px;bottom:6vh}.hcopy h1{font-size:58px}.hcopy p{font-size:15px}.cutn{display:none}
+ section{padding:90px 0}h2.r{font-size:56px}
+ #week .grid,#board .grid,#cellar .grid,#farms .grid,#visit .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .prods,.revs{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps .ln{display:none}
+ .strength{margin-left:0}.picks{grid-template-columns:minmax(0,1fr)}
+ #cellar .ph{height:360px}#farms .ph{height:320px}#visit .ph{height:300px}.label{padding:26px}.rev:nth-child(n){transform:none}
+ .qa button{font-size:25px}.reveal h2{font-size:48px;padding:0 20px}
+}
+</style></head>
+<body>
+<nav id="nav"><div class="wrap"><a class="brand" href="#hero"><img src="src/img/logo.svg" alt="">Curd Lane Cheese Co.</a><ul><li><a href="#shop">Shop</a></li><li><a href="#board">Christmas boards</a></li><li><a href="#cellar">Our cellar</a></li><li><a href="#visit">Visit</a></li></ul><button id="bag" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="#22201b" stroke-width="2"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span id="bagn">0</span></button></div></nav>
+
+<section id="hero" style="padding:0"><div class="stage" id="stage">
+<div class="reveal"><div><h2>Cut to order.<br><i>Posted by Thursday.</i></h2><p>FARMHOUSE CHEESE FROM THE DALES</p></div></div>
+<div id="wedges"></div><div class="shade" id="shade"></div><svg id="wire"></svg>
+<div class="hcopy" id="hc"><span class="c" style="color:var(--butter)">Cheesemongers · Skipton · since 2009</span><h1>Proper cheese,<br><i>cut for you.</i></h1><p>Twenty-odd farmhouse cheeses from within thirty miles of the shop, cut the morning you order and posted in a cool box.</p><div class="cta"><a class="btn" href="#shop">Shop the counter</a><a class="btn o" href="#board">Build a Christmas board</a></div></div>
+<div class="cutn"><b id="cutb">0</b><span class="c">cuts of the wire</span></div>
+</div></section>
+
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="week"><div class="wrap"><div class="grid">
+<div class="rv"><span class="tag c">Cheese of the week</span><h2 class="r" style="margin:18px 0 26px">Dalesend <i>ewe's brie.</i></h2><p style="color:#4e4738;max-width:480px">Made by the Hartley family twelve miles up the valley. Six weeks in the cellar gives it a mushroomy rind and a middle that runs if you let it sit out an hour. Which you should.</p><div class="notes"><span>Creamy</span><span>Mushroom</span><span>Hay</span><span>Gentle tang</span></div><svg id="radar" viewBox="0 0 520 440" style="margin-top:20px"></svg></div>
+<div class="label rv"><div class="ph"><img src="media/brie.jpg" alt="Soft cheese with grapes"></div><span class="c" style="color:var(--mute)">Soft · ewe's milk · 6 weeks</span><h3 style="margin:8px 0 14px">Dalesend Brie</h3><div style="display:flex;justify-content:space-between;align-items:center"><span class="price">£6.80 / 200g</span><button class="btn add" data-img="media/brie.jpg">Add to basket</button></div></div>
+</div></div></section>
+
+<section id="shop"><div class="wrap">
+<div class="sh rv"><div><span class="tag c">The counter</span><h2 class="r" style="margin-top:18px">Pick your <i>cheese.</i></h2></div><p>Every piece is cut to order, wrapped in waxed paper and posted Monday to Wednesday so it arrives by Thursday.</p></div>
+<div class="filters rv"><button class="chip on" data-f="all">All</button><button class="chip" data-f="hard">Hard</button><button class="chip" data-f="soft">Soft</button><button class="chip" data-f="goat">Goat &amp; ewe</button><button class="chip" data-f="fresh">Fresh</button><label class="strength c">Strength <input type="range" min="1" max="5" value="5" id="str"></label></div>
+<div class="prods" id="prods"></div></div></section>
+
+<section id="board"><div class="wrap"><div class="grid">
+<div class="boardw rv"><div class="plank"></div><div id="slots"></div></div>
+<div class="rv"><span class="tag c">Christmas boards</span><h2 class="r" style="margin:18px 0 18px">Build your <i>own board.</i></h2><p style="color:#4e4738">Pick three to five cheeses and we'll add oatcakes, chutney and a wedge of honeycomb. Gift-wrapped with a hand-written card.</p>
+<div class="picks" id="picks"></div><div class="total"><div><span class="c">Your board</span><div id="bsum" style="font-size:14px;color:var(--mute)">3 cheeses + oatcakes, chutney, honey</div></div><b id="btot">£38</b></div><span class="cut" id="cutoff">ORDER BY 18 DEC FOR CHRISTMAS</span></div>
+</div></div></section>
+
+<section id="cellar"><div class="wrap"><div class="grid">
+<div class="ph rv"><img src="media/cellar.jpg" alt="Cheeses ageing on racks"></div>
+<div class="rv"><span class="tag c" style="color:var(--butter)">Under the shop</span><h2 class="r" style="margin-top:18px">The cellar <i style="color:var(--butter)">does the work.</i></h2><p>Beneath the shop on Sheep Street is a stone cellar that sits at eleven degrees all year. We turn every wheel by hand, every week, until it is ready. Not before.</p>
+<div class="nums"><div><b data-n="11">0</b><span>degrees, all year round</span></div><div><b data-n="23">0</b><span>cheeses on the counter</span></div><div><b data-n="30">0</b><span>miles to our furthest farm</span></div><div><b data-n="52">0</b><span>weeks for the oldest cheddar</span></div></div></div>
+</div></div></section>
+
+<section id="ship"><div class="wrap">
+<div class="sh rv"><div><span class="tag c">How it gets to you</span><h2 class="r" style="margin-top:18px">Cut Monday, <i>on your table Thursday.</i></h2></div></div>
+<div class="steps" id="steps"><div class="ln"><i id="ln"></i></div>
+<div class="step rv"><div class="ic"><svg viewBox="0 0 48 48"><path d="M8 34h32"/><path d="M12 34 36 14"/><circle cx="10" cy="34" r="3"/><circle cx="38" cy="12" r="3"/></svg></div><h3>Cut</h3><p>Your piece is cut from the wheel the morning your order lands.</p></div>
+<div class="step rv"><div class="ic"><svg viewBox="0 0 48 48"><path d="M8 16 24 8l16 8v16l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v16"/></svg></div><h3>Wrap</h3><p>Waxed paper so it breathes, then a label telling you how to keep it.</p></div>
+<div class="step rv"><div class="ic"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="24" rx="3"/><path d="M8 22h32M20 30h8"/><path d="M24 6v6M20 9l4 3 4-3"/></svg></div><h3>Chill</h3><p>A wool-lined cool box with ice packs. Good for 48 hours.</p></div>
+<div class="step rv"><div class="ic"><svg viewBox="0 0 48 48"><path d="M4 30h26V14H4zM30 20h8l6 6v4h-14z"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/></svg></div><h3>Deliver</h3><p>Tracked delivery, anywhere on the UK mainland, by Thursday.</p></div>
+</div></div></section>
+
+<section id="farms"><div class="wrap"><div class="grid">
+<div class="rv"><span class="tag c" style="color:var(--butter)">Our farms</span><h2 class="r" style="margin:18px 0 24px">Thirty miles, <i style="color:var(--butter)">six farms.</i></h2>
+<div class="farm"><b>Hartley's, Dalesend</b><span>Ewe's milk · brie &amp; tommes</span></div><div class="farm"><b>Low Moor Dairy</b><span>Raw cow's milk · cheddar</span></div><div class="farm"><b>Kettlewell Goats</b><span>Goat's logs · fresh curd</span></div><div class="farm"><b>Malham Edge</b><span>Wensleydale-style crumbly</span></div><div class="farm"><b>Cray Bottom</b><span>Washed rinds</span></div><div class="farm" style="border:0"><b>Wharfe Farm</b><span>Butter &amp; fresh cheese</span></div></div>
+<div class="ph rv"><img src="media/dairy.jpg" alt="A highland cow in a field"></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sh rv"><div><span class="tag c">Kind words</span><h2 class="r" style="margin-top:18px">From the <i>cheese board.</i></h2></div></div>
+<div class="revs"><div class="rev rv"><span class="st">★★★★★</span><q>Arrived cold, perfectly wrapped, and the brie was exactly as runny as promised.</q><span class="c">Hannah · Bristol</span></div><div class="rev rv"><span class="st">★★★★★</span><q>Our Christmas board was the best thing on the table. My dad asked for the list.</q><span class="c">Ollie · Leeds</span></div><div class="rev rv"><span class="st">★★★★★</span><q>The 52-week cheddar crunches. I didn't know cheese could crunch.</q><span class="c">Sam · London</span></div></div></div></section>
+
+<section id="faq"><div class="wrap"><div class="sh rv"><div><span class="tag c">Questions</span><h2 class="r" style="margin-top:18px">Before you <i>order.</i></h2></div></div><div class="rv" id="faqs" style="max-width:900px"></div></div></section>
+
+<section id="visit"><div class="wrap"><div class="grid">
+<div class="shopcard rv"><span class="c" style="color:var(--butter)">The shop</span><h2 class="r" style="font-size:64px;margin-top:12px">Come and taste.</h2><dl><dt>WHERE</dt><dd>14 Sheep Street, Skipton</dd><dt>OPEN</dt><dd>Tue–Sat 9:00–17:00</dd><dt>TASTING</dt><dd>Always free. Ask for anything.</dd><dt>PHONE</dt><dd>01756 790 214</dd></dl><a class="btn" href="#shop" style="background:var(--butter);color:var(--ink)">Shop online</a></div>
+<div class="ph rv"><img src="media/wheel.jpg" alt="Cheese wheels on a wooden shelf"></div></div></div></section>
+
+<footer><div class="wrap"><div class="huge" id="huge">Curd Lane <i>cheese</i></div><div class="cols"><span>14 Sheep Street, Skipton BD23</span><span>01756 790 214</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+try{sessionStorage.setItem('curdlane-seen','1')}catch(e){}
+// wedges: 8 slices of the same photo, cut by 4 passes of the wire
+const WN=8,wedges=$('#wedges');for(let i=0;i<WN;i++){const d=document.createElement('div');d.className='wedge';wedges.appendChild(d)}const WD=$$('.wedge');
+const CUTS=[0,90,45,135];// wire angles in degrees, each cut passes through the centre
+const stage=$('#stage'),wire=$('#wire');
+function clip(i,W,H){const R=Math.hypot(W,H),a0=(i/WN)*Math.PI*2-Math.PI/2,a1=((i+1)/WN)*Math.PI*2-Math.PI/2,cx=W/2,cy=H/2;
+ const p=[[cx,cy],[cx+Math.cos(a0)*R,cy+Math.sin(a0)*R],[cx+Math.cos((a0+a1)/2)*R*1.2,cy+Math.sin((a0+a1)/2)*R*1.2],[cx+Math.cos(a1)*R,cy+Math.sin(a1)*R]];
+ return 'polygon('+p.map(([x,y])=>`${(x/W*100+6)/1.12}% ${(y/H*100+6)/1.12}%`).join(',')+')'}
+// ticker, products, board picks, faq
+const T=['Dalesend Brie','Low Moor Cheddar','Kettlewell Goat','Malham Crumbly','Cray Bottom','Fresh Curd','Christmas Boards'];$('#tk').innerHTML=(T.map(t=>`<span>${t}</span>`).join('')).repeat(4);
+const P=[['Low Moor Cheddar','hard',5,'£7.40','media/cheddar.jpg','52 weeks · raw cow'],['Dalesend Brie','soft',2,'£6.80','media/brie.jpg','6 weeks · ewe'],['Kettlewell Goat Log','goat',3,'£5.90','media/goat.jpg','3 weeks · goat'],['Malham Crumbly','hard',3,'£6.20','media/wheel.jpg','12 weeks · cow'],['Wharfe Fresh Curd','fresh',1,'£4.50','media/fresh.jpg','2 days · cow'],['Cray Bottom Washed Rind','soft',4,'£8.10','media/cellar.jpg','8 weeks · cow']];
+$('#prods').innerHTML=P.map((p,i)=>`<div class="prod" data-t="${p[1]}" data-s="${p[2]}"><div class="ph"><img src="${p[4]}" alt=""></div><div class="in"><span class="c" style="color:var(--mute)">${p[5]}</span><h3 style="margin-top:6px">${p[0]}</h3><div class="dots">${[1,2,3,4,5].map(k=>`<i class="${k<=p[2]?'f':''}"></i>`).join('')}</div><div class="meta"><b>${p[3]} <small style="font-size:13px;color:var(--mute)">/200g</small></b><button class="add" data-img="${p[4]}">Add +</button></div></div></div>`).join('');
+let f='all';function filt(){const s=+$('#str').value;$$('.prod').forEach(p=>p.classList.toggle('out',!((f==='all'||p.dataset.t===f)&&+p.dataset.s<=s)))}
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');f=c.dataset.f;filt()});$('#str').oninput=filt;
+let bag=0;$$('.add').forEach(b=>b.onclick=e=>{const r=b.getBoundingClientRect(),t=$('#bag').getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.style.backgroundImage=`url(${b.dataset.img})`;d.style.left=r.left+'px';d.style.top=r.top+'px';document.body.appendChild(d);
+ d.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${(t.left-r.left)/2}px,${(t.top-r.top)/2-120}px) scale(.8)`},{transform:`translate(${t.left-r.left}px,${t.top-r.top}px) scale(.2)`}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{d.remove();bag++;$('#bagn').textContent=bag;$('#bag').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:400,easing:'cubic-bezier(.2,1.8,.4,1)'})}});
+const PK=P.slice(0,5).map(p=>[p[0],p[4],{'£7.40':9,'£6.80':8,'£5.90':7,'£6.20':8,'£4.50':6}[p[3]]]);let picked=new Set([0,1,2]);
+$('#picks').innerHTML=PK.map((p,i)=>`<div class="pick ${picked.has(i)?'on':''}" data-i="${i}"><img src="${p[1]}" alt=""><span>${p[0]}</span><em>+£${p[2]}</em></div>`).join('');
+const ang=[-90,-18,54,126,198];$('#slots').innerHTML=PK.map((p,i)=>{const a=ang[i]*Math.PI/180;return `<div class="slot" style="left:${38+Math.cos(a)*27}%;top:${38+Math.sin(a)*27}%"><img src="${p[1]}" alt=""></div>`}).join('')+`<div class="slot on" style="left:38%;top:38%;width:24%"><img src="media/crackers.jpg" alt=""></div>`;
+let btShown=38;function board(){$$('.pick').forEach(p=>p.classList.toggle('on',picked.has(+p.dataset.i)));$$('#slots .slot').forEach((s,i)=>{if(i<5)s.classList.toggle('on',picked.has(i))});$('#bsum').textContent=`${picked.size} cheese${picked.size>1?'s':''} + oatcakes, chutney, honey`}
+$$('.pick').forEach(p=>p.onclick=()=>{const i=+p.dataset.i;if(picked.has(i)){if(picked.size>3)picked.delete(i)}else if(picked.size<5)picked.add(i);board()});board();
+const FQ=[['Will it arrive cold?','Yes. Every order goes in a wool-lined cool box with ice packs that keep it below 8°C for 48 hours.'],['When do you post?','Monday to Wednesday, so nothing sits in a depot over the weekend. Order by Tuesday night for Thursday delivery.'],['How long does cheese keep?','Hard cheeses keep two to three weeks in the fridge in their paper. Soft cheeses are best within a week. Every label says.'],['Can I send it as a gift?','Yes. Add a card at checkout and we hand-write it. We never put prices in the box.'],['When is the Christmas cut-off?','Order by 18 December for delivery before Christmas. Boards sell out, so earlier is better.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+// radar
+const AX=['Creamy','Nutty','Tangy','Earthy','Strength'],VAL=[.92,.45,.4,.75,.35];const rcx=260,rcy=225,RR=170;
+let rad=`${[.25,.5,.75,1].map(k=>`<polygon points="${AX.map((_,i)=>{const a=-Math.PI/2+i/5*Math.PI*2;return `${rcx+Math.cos(a)*RR*k},${rcy+Math.sin(a)*RR*k}`}).join(' ')}" fill="none" stroke="#22201b22" stroke-width="1.5"/>`).join('')}`+AX.map((n,i)=>{const a=-Math.PI/2+i/5*Math.PI*2;return `<line x1="${rcx}" y1="${rcy}" x2="${rcx+Math.cos(a)*RR}" y2="${rcy+Math.sin(a)*RR}" stroke="#22201b22"/><text x="${rcx+Math.cos(a)*(RR+30)}" y="${rcy+Math.sin(a)*(RR+30)+5}" text-anchor="middle" font-family="Cousine" font-size="14" fill="#22201b">${n.toUpperCase()}</text>`}).join('')+`<polygon id="rpoly" fill="#f2c14e99" stroke="#b3261e" stroke-width="3"/>`;$('#radar').innerHTML=rad;
+// loop
+const RV=$$('.rv');RV.forEach(e=>e._t=null);const CN=$$('[data-n]');const nav=$('#nav'),hero=$('#hero');let W=0,H=0,t0=null;
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000,vh=innerHeight,sy=scrollY;
+ if(stage.clientWidth!==W||stage.clientHeight!==H){W=stage.clientWidth;H=stage.clientHeight;WD.forEach((w,i)=>w.style.clipPath=clip(i,W,H))}
+ nav.classList.toggle('s',sy>hero.offsetHeight-vh-40);
+ const hp=cl(sy/(hero.offsetHeight-vh));
+ // wire: four passes through the centre during 0.05–0.65, then wedges open 0.65–1
+ const R=Math.hypot(W,H)/2;let svg='',cuts=0;
+ CUTS.forEach((deg,k)=>{const a=k*.15+.05,b=a+.13,u=(hp-a)/(b-a);if(u>=1)cuts++;if(u>0&&u<1){const th=deg*Math.PI/180,nx=Math.cos(th),ny=Math.sin(th),px=-ny,py=nx;const off=(1-2*ease(u))*R*0.9;const cx=W/2+px*off,cy=H/2+py*off;const L=R*1.3;
+  const x1=cx-nx*L,y1=cy-ny*L,x2=cx+nx*L,y2=cy+ny*L;svg+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="4"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff6d8" stroke-width="16" stroke-opacity=".22"/>`;
+  [[x1+nx*R*.25,y1+ny*R*.25],[x2-nx*R*.25,y2-ny*R*.25]].forEach(([hx,hy])=>{svg+=`<g transform="translate(${hx} ${hy}) rotate(${deg+90})"><rect x="-22" y="-64" width="44" height="128" rx="20" fill="#8a5a35" stroke="#3a2414" stroke-width="4"/><rect x="-9" y="-54" width="18" height="108" rx="9" fill="#b07a4e"/><circle r="6" cy="-48" fill="#3a2414"/></g>`})}
+  if(u>=1&&hp<.9){const th=deg*Math.PI/180;svg+=`<line x1="${W/2-Math.cos(th)*R*1.3}" y1="${H/2-Math.sin(th)*R*1.3}" x2="${W/2+Math.cos(th)*R*1.3}" y2="${H/2+Math.sin(th)*R*1.3}" stroke="#fff6d8" stroke-width="1.5" stroke-opacity="${(.5*(1-cl((hp-.65)/.2))).toFixed(2)}"/>`}});
+ wire.setAttribute('viewBox',`0 0 ${W} ${H}`);wire.innerHTML=svg;$('#cutb').textContent=cuts;
+ const open=ease(cl((hp-.66)/.3));WD.forEach((w,i)=>{const a=((i+.5)/WN)*Math.PI*2-Math.PI/2,d=open*Math.min(W,H)*.62;let gx=0,gy=0;CUTS.forEach((deg,k)=>{const u=cl((hp-(k*.15+.05))/.13);if(u>=1){const th=deg*Math.PI/180,nx=-Math.sin(th),ny=Math.cos(th),sd=Math.sign(Math.cos(a)*nx+Math.sin(a)*ny)||1,g=Math.min(1,(hp-(k*.15+.18))/.05)*7;gx+=sd*nx*g;gy+=sd*ny*g}});w.style.transform=`translate(${Math.cos(a)*d+gx}px,${Math.sin(a)*d+gy}px) rotate(${(i%2?1:-1)*open*14}deg) scale(${1-open*.08})`});
+ $('#shade').style.opacity=1-open;$('#hc').style.opacity=1-cl((hp-.6)/.12);$('#hc').style.transform=`translateY(${cl((hp-.6)/.12)*30}px)`;
+ const rv=$('.reveal');rv.style.opacity=cl((hp-.72)/.15);rv.firstElementChild.style.transform=`scale(${.85+.15*eo((hp-.72)/.25)})`;
+ // reveals
+ RV.forEach(e=>{const r=e.getBoundingClientRect();if(e._t===null&&r.top<vh*.88&&r.bottom>0)e._t=now;const k=e._t===null?0:eo((now-e._t)/1000);e.style.opacity=k;if(!e.classList.contains('rev')&&!e.classList.contains('label'))e.style.transform=`translateY(${(1-k)*56}px)`;else e.style.translate=`0 ${(1-k)*56}px`});
+ CN.forEach(c=>{const r=c.getBoundingClientRect();if(!c._t&&r.top<vh*.85)c._t=now;if(c._t)c.textContent=Math.round(+c.dataset.n*eo((now-c._t)/1500))});
+ // radar grows in
+ const rr=$('#radar').getBoundingClientRect(),rk=eo(cl((vh*.85-rr.top)/(vh*.5)));$('#rpoly').setAttribute('points',VAL.map((v,i)=>{const a=-Math.PI/2+i/5*Math.PI*2,m=v*rk*(1+.02*Math.sin(t*3+i));return `${rcx+Math.cos(a)*RR*m},${rcy+Math.sin(a)*RR*m}`}).join(' '));
+ // board total roll
+ const tgt=24+[...picked].reduce((s,i)=>s+PK[i][2],0)-0;btShown+=(tgt-btShown)*.15;$('#btot').textContent='£'+Math.round(btShown);
+ // shipping line
+ const st=$('#steps').getBoundingClientRect(),sp=cl((vh*.75-st.top)/(st.height+vh*.15));$('#ln').style.width=(sp*100)+'%';$$('.step').forEach((s,i)=>s.classList.toggle('on',sp>i/4+.05));
+ // parallax
+ $$('.ph img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh||im.closest('.prod'))return;im.style.transform=`translateY(${((r.top+r.height/2-vh/2)/vh*-9-8).toFixed(2)}%)`});
+ const fr=$('#huge').getBoundingClientRect();$('#huge').style.transform=`translateX(${Math.max(0,fr.top-vh*.5)*.2}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

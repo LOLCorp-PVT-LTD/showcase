@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-04T10:31:33Z",
+ "updated": "2026-12-05T10:19:42Z",
  "items": [
+  {
+   "slug": "curdlane",
+   "title": "Curd Lane Cheese Co.",
+   "kind": "E-commerce · Website",
+   "blurb": "An online cheese shop where a cheese wire slices the homepage into wedges as you scroll, with a Christmas board builder.",
+   "url": "https://showcase.lolcorp.co.uk/curdlane/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/curdlane.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/curdlane.jpg"
+  },
   {
    "slug": "grimshaw",
    "title": "Grimshaw's Ghost Walks",
