@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-05T10:19:42Z",
+ "updated": "2026-12-06T10:20:00Z",
  "items": [
+  {
+   "slug": "holloway",
+   "title": "Holloway &amp; Daughter",
+   "kind": "Joinery · Website",
+   "blurb": "A joinery website where a hand plane carves the homepage as you scroll, the shaving curling off and dropping to the floor.",
+   "url": "https://showcase.lolcorp.co.uk/holloway/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/holloway.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/holloway.jpg"
+  },
   {
    "slug": "curdlane",
    "title": "Curd Lane Cheese Co.",

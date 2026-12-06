@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holloway &amp; Daughter · Bespoke joinery, Hebden Bridge</title>
+<meta name="description" content="Bespoke kitchens, staircases and furniture made by hand in Hebden Bridge. Free surveys across West Yorkshire and Lancashire.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Gel;font-weight:500;src:url(assets/fonts/gelasio-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Gel;font-weight:500;font-style:italic;src:url(assets/fonts/gelasio-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:Gel;font-weight:600;src:url(assets/fonts/gelasio-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Gel;font-weight:600;font-style:italic;src:url(assets/fonts/gelasio-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:Mona;font-weight:400;src:url(assets/fonts/mona-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Mona;font-weight:500;src:url(assets/fonts/mona-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Mona;font-weight:700;src:url(assets/fonts/mona-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Mona;font-weight:800;src:url(assets/fonts/mona-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:UMono;font-weight:400;src:url(assets/fonts/ubuntu-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:UMono;font-weight:700;src:url(assets/fonts/ubuntu-mono-latin-700-normal.woff2) format("woff2")}
+:root{--paper:#f4efe7;--dust:#e7dccb;--char:#1e1d1b;--char2:#2b2926;--green:#2f4a3a;--green2:#3d5e4a;--brass:#b88a3b;--oak:#c89b6a;--mute:#8a8174}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--char);font:400 18px/1.6 Mona,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}
+.g{font-family:Gel,serif;font-weight:600;letter-spacing:-.015em;line-height:.98}
+.m{font-family:UMono,monospace;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1260px;margin:0 auto;padding:0 44px}
+h2.g{font-size:clamp(60px,6.8vw,108px)}
+h2 em{font-style:italic;font-weight:500;color:var(--green)}
+.rule{display:flex;align-items:center;gap:12px;color:var(--brass);margin-bottom:22px}
+.rule:before{content:"";width:54px;height:10px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px),linear-gradient(currentColor,currentColor) bottom/100% 1px no-repeat}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--paper);font:700 15px Mona;padding:16px 26px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:background .3s}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover:after{transform:translateX(120%)}.btn:hover{background:var(--green2)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 0;transition:background .35s,padding .35s}
+nav.s{background:#f4efe7f0;backdrop-filter:blur(10px);padding:12px 0;box-shadow:0 1px 0 #1e1d1b14}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 22px Gel}.brand img{width:40px}
+nav ul{display:flex;gap:30px;list-style:none;font:500 15px Mona}nav ul a{text-decoration:none}
+nav .btn{padding:11px 18px;font-size:14px}
+/* hero */
+#hero{height:470vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#3a2a1c}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hfoot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 max(44px,calc(50vw - 600px)) 5vh;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:var(--paper)}
+.hfoot p{max-width:430px;font-size:18px;text-shadow:0 2px 20px #0008}
+.hfoot .cta{display:flex;gap:12px}.hfoot .btn.o{color:var(--paper)}
+.htop{position:absolute;left:max(44px,calc(50vw - 600px));top:110px;z-index:3;color:#fff7ea}
+.tape{position:absolute;right:max(44px,calc(50vw - 600px));top:110px;z-index:3;color:#fff7ea;text-align:right}
+.tape b{display:block;font:600 72px/.9 Gel}
+/* sections */
+section{position:relative;padding:150px 0}
+.rv{opacity:0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+.sh p{max-width:420px;color:#57514a}
+/* workshop */
+#shop .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.ph{position:relative;overflow:hidden;border-radius:6px}.ph img{width:100%;height:120%;object-fit:cover;will-change:transform}
+#shop .ph{height:600px}
+.big{font:500 clamp(30px,3vw,44px)/1.2 Gel;letter-spacing:-.01em}
+.big em{font-style:italic;color:var(--green)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.nums div{border-top:1.5px solid var(--char);padding-top:14px}
+.nums b{display:block;font:600 56px/.95 Gel;color:var(--green)}.nums span{font-size:14px;color:#57514a}
+/* make tabs */
+#make{background:var(--char);color:var(--paper)}
+#make .sh p{color:#c9c1b4}
+.tabs{display:flex;gap:6px;margin-bottom:30px}
+.tabs button{font:600 34px Gel;background:none;border:0;color:#8f877b;padding:6px 18px 6px 0;cursor:pointer;position:relative}
+.tabs button.on{color:var(--paper)}.tabs button.on:after{content:"";position:absolute;left:0;right:18px;bottom:-4px;height:3px;background:var(--brass)}
+.show{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.frame{position:relative;height:560px;border-radius:6px;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 2s cubic-bezier(.2,.8,.2,1)}
+.frame img.on{opacity:1;transform:scale(1)}
+.spec{border-top:1px solid #f4efe744;padding-top:20px}
+.spec h3{font:600 40px/1 Gel;margin-bottom:12px}.spec p{color:#c9c1b4}
+.spec dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin-top:22px;font-size:15px}.spec dt{color:var(--brass)}
+/* timber */
+#timber .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.sw{display:flex;gap:14px;margin:30px 0}
+.sw button{width:92px;height:92px;border-radius:50%;border:3px solid transparent;background-size:cover;cursor:pointer;transition:transform .3s,border-color .3s;box-shadow:0 8px 20px #0002}
+.sw button.on{border-color:var(--green);transform:scale(1.08)}
+.door{position:relative;width:min(420px,100%);aspect-ratio:3/4.2;margin:0 auto;border-radius:6px;background-size:cover;background-position:center;box-shadow:0 40px 80px #1e1d1b40,inset 0 0 0 2px #0002;transition:background-image .2s}
+.door .panel{position:absolute;inset:16% 18%;border-radius:4px;background:inherit;background-size:cover;box-shadow:inset 0 0 0 10px #00000014,inset 6px 6px 18px #0003,inset -6px -6px 18px #fff2}
+.door .knob{position:absolute;right:9%;top:50%;width:18px;height:70px;border-radius:9px;background:linear-gradient(90deg,#8a6526,#e0b766,#8a6526)}
+.door .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-120%)}
+.tname{font:600 48px Gel}.tname em{font-style:italic;color:var(--green)}
+/* process */
+#process{background:var(--dust)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps .ln{position:absolute;left:0;right:0;top:120px;height:2px;background:#1e1d1b22}.steps .ln i{display:block;height:100%;width:0;background:var(--green)}
+.step svg{width:100%;height:110px;stroke:var(--char);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step svg *{stroke-dasharray:600;stroke-dashoffset:600}
+.step b{display:block;font:700 15px UMono;color:var(--brass);margin:36px 0 8px}
+.step h3{font:600 36px/1 Gel;margin-bottom:10px}.step p{font-size:16px;color:#57514a}
+/* video band */
+.band{position:relative;height:90vh;min-height:600px;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--paper)}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.9)}
+.band p{position:relative;font:500 italic clamp(44px,5.6vw,92px)/1.05 Gel;max-width:1000px;padding:0 30px}
+.band .m{position:relative;display:block;margin-top:22px;color:#e8c98e}
+/* quote */
+#quote .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.qbox{background:var(--char);color:var(--paper);border-radius:8px;padding:44px;position:relative;overflow:hidden}
+.qbox label{display:block;margin:22px 0 10px;font:700 14px UMono;letter-spacing:.08em;color:var(--brass)}
+.qbox select{width:100%;padding:14px;border-radius:4px;border:1px solid #f4efe744;background:var(--char2);color:var(--paper);font:500 16px Mona}
+.qbox input[type=range]{width:100%;accent-color:var(--brass)}
+.ruler{height:28px;margin-top:6px;background:repeating-linear-gradient(90deg,#f4efe799 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#f4efe7cc 0 1px,transparent 1px 50px);background-size:100% 10px,100% 20px;background-repeat:no-repeat;opacity:.6}
+.qbox .out{margin-top:30px;border-top:1px dashed #f4efe755;padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.qbox .out b{font:600 56px/1 Gel;color:#e8c98e}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.rev{border-top:2px solid var(--char);padding-top:24px}
+.rev q{display:block;font:500 italic 28px/1.25 Gel;quotes:none}.rev .m{display:block;margin-top:18px;color:var(--mute)}
+/* faq */
+#faq{background:var(--dust)}
+.qa{border-top:1.5px solid var(--char)}.qa:last-child{border-bottom:1.5px solid var(--char)}
+.qa button{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 30px/1.1 Gel;cursor:pointer;color:var(--char)}
+.qa button i{font-style:normal;color:var(--green);transition:transform .3s}.qa.open button i{transform:rotate(45deg)}
+.qa div{max-height:0;overflow:hidden;transition:max-height .45s}.qa.open div{max-height:200px}.qa p{padding-bottom:24px;color:#57514a;max-width:760px}
+/* visit */
+#visit .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.vcard{background:var(--green);color:var(--paper);border-radius:8px;padding:46px}
+.vcard dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;margin:26px 0}.vcard dt{font:700 13px UMono;color:#e8c98e;padding-top:4px}
+#map{width:100%;min-height:500px;border-radius:8px;background:#e9e1d2}
+footer{background:var(--char);color:var(--paper);padding:110px 0 50px;overflow:hidden}
+footer .huge{font:600 clamp(90px,13vw,210px)/.85 Gel;white-space:nowrap;letter-spacing:-.03em}footer .huge em{font-style:italic;font-weight:500;color:var(--brass)}
+footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:60px;padding-top:24px;border-top:1px solid #f4efe733;font-size:15px;color:#c9c1b4}
+@media (max-width:900px){
+ body{font-size:16px}.wrap{padding:0 20px}nav ul{display:none}.brand{font-size:18px}
+ .hfoot{flex-direction:column;align-items:flex-start;padding:0 20px 4vh}.hfoot p{font-size:15px}.tape{display:none}.htop{left:20px;top:84px}
+ section{padding:90px 0}h2.g{font-size:52px}
+ #shop .grid,.show,#timber .grid,#quote .grid,#visit .grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ #shop .ph{height:360px}.frame{height:320px}.nums{grid-template-columns:minmax(0,1fr)}
+ .steps,.revs{grid-template-columns:minmax(0,1fr)}.steps .ln{display:none}.tabs button{font-size:24px}
+ .qbox,.vcard{padding:28px}.qbox .out b{font-size:34px}.tabs{flex-wrap:wrap}.qa button{font-size:24px}#map{min-height:340px}
+}
+</style></head>
+<body>
+<nav id="nav"><div class="wrap"><a class="brand" href="#hero"><img src="src/img/logo.svg" alt="">Holloway &amp; Daughter</a><ul><li><a href="#make">What we make</a></li><li><a href="#timber">Timber</a></li><li><a href="#process">How it works</a></li><li><a href="#visit">Workshop</a></li></ul><a class="btn" href="#quote">Free survey</a></div></nav>
+
+<section id="hero" style="padding:0"><div class="stage"><canvas id="cv"></canvas>
+<span class="htop m">Bespoke joinery · Hebden Bridge · since 1984</span>
+<div class="tape"><b id="tpb">0</b><span class="m">mm planed</span></div>
+<div class="hfoot"><p>Kitchens, staircases and furniture, drawn, made and fitted by one family workshop beside the canal. No flat-packs. No middlemen.</p><div class="cta"><a class="btn" href="#quote">Book a free survey</a><a class="btn o" href="#make">See our work</a></div></div>
+</div></section>
+
+<section id="shop"><div class="wrap"><div class="grid">
+<div class="rv"><span class="rule m">The workshop</span><h2 class="g">Two generations, <em>one bench.</em></h2><p class="big" style="margin-top:30px">Tom Holloway opened the workshop in 1984. His daughter Ellie runs it now. Between them they have built <em>more than thirteen hundred</em> kitchens, stairs and tables, and fitted every one themselves.</p>
+<div class="nums"><div><b data-n="42">0</b><span>years at the canal workshop</span></div><div><b data-n="1340">0</b><span>pieces made and fitted</span></div><div><b data-n="60">0</b><span>miles to the furthest timber yard</span></div></div></div>
+<div class="ph rv"><img src="media/bench.jpg" alt="The workshop with benches and machines"></div>
+</div></div></section>
+
+<section id="make"><div class="wrap">
+<div class="sh rv"><div><span class="rule m">What we make</span><h2 class="g" style="color:var(--paper)">Made to <em style="color:#e8c98e">fit.</em></h2></div><p>Every piece is drawn for the room it goes in. We measure twice, cut once and scribe everything to your walls, because old houses are never square.</p></div>
+<div class="tabs rv" id="tabs"><button class="on">Kitchens</button><button>Staircases</button><button>Furniture</button></div>
+<div class="show rv"><div class="frame" id="frame"><img class="on" src="media/kitchen.jpg" alt="A fitted kitchen"><img src="media/stairs.jpg" alt="Wooden stairs and galleries"><img src="media/table.jpg" alt="A dining table"></div>
+<div class="spec" id="spec"></div></div></div></section>
+
+<section id="timber"><div class="wrap"><div class="grid">
+<div class="rv"><span class="rule m">Choose your timber</span><h2 class="g">Every grain <em>is different.</em></h2><p style="color:#57514a;margin-top:20px">We buy boards whole from three Yorkshire timber yards and choose them with you. Tap a timber to see it on a shaker door.</p>
+<div class="sw" id="sw"><button class="on" style="background-image:url(media/grain.jpg)" data-n="Light oak" data-d="Pale, calm and bright. Our most asked-for timber for kitchens."></button><button style="background-image:url(media/dark.jpg)" data-n="Smoked walnut" data-d="Deep, warm and dramatic. Lovely on islands and stair rails."></button><button style="background-image:url(media/lumber.jpg)" data-n="English ash" data-d="Light with a strong grain. Tough enough for treads and tables."></button></div>
+<div class="tname" id="tname">Light <em>oak</em></div><p id="tdesc" style="color:#57514a">Pale, calm and bright. Our most asked-for timber for kitchens.</p></div>
+<div class="rv"><div class="door" id="door" style="background-image:url(media/grain.jpg)"><div class="panel"></div><div class="knob"></div><div class="sheen" id="sheen"></div></div></div>
+</div></div></section>
+
+<section id="process"><div class="wrap">
+<div class="sh rv"><div><span class="rule m">How it works</span><h2 class="g">From sketch <em>to fitted.</em></h2></div><p>Most kitchens take eight to ten weeks from first visit to the last door going on.</p></div>
+<div class="steps" id="steps"><div class="ln"><i id="ln"></i></div>
+<div class="step rv"><svg viewBox="0 0 220 110"><path d="M30 90 L30 30 L110 10 L190 30 L190 90 Z"/><path d="M80 90 V55 H140 V90"/><path d="M14 98 H206"/></svg><b>WEEK 1</b><h3>We visit</h3><p>Ellie comes to you, measures everything and listens to how you use the room.</p></div>
+<div class="step rv"><svg viewBox="0 0 220 110"><rect x="20" y="10" width="180" height="90" rx="4"/><path d="M40 80 L90 30 L130 70 L150 50 L180 80"/><path d="M40 90 H180"/><circle cx="170" cy="28" r="8"/></svg><b>WEEK 2</b><h3>We draw</h3><p>Hand drawings and a 3D model, with a fixed price. Change it as often as you like.</p></div>
+<div class="step rv"><svg viewBox="0 0 220 110"><path d="M20 70 H200 V90 H20 Z"/><path d="M60 70 L80 30 H150 L170 70"/><path d="M95 30 V15 H125 V30"/><path d="M40 90 V104 M180 90 V104"/></svg><b>WEEKS 3–8</b><h3>We make</h3><p>Every door, drawer and tread made at our bench in Hebden Bridge.</p></div>
+<div class="step rv"><svg viewBox="0 0 220 110"><path d="M20 100 H200"/><path d="M40 100 V40 H90 V100"/><path d="M110 100 V20 H180 V100"/><path d="M120 60 H170"/><circle cx="82" cy="70" r="4"/></svg><b>WEEKS 9–10</b><h3>We fit</h3><p>We fit it ourselves, scribe it to your walls and hoover up before we go.</p></div>
+</div></div></section>
+
+<div class="band"><video src="media/work.mp4" muted loop playsinline autoplay preload="auto" poster="media/shavings.jpg"></video><div class="rv"><p>Every surface is finished by hand, so it feels as good as it looks.</p><span class="m">Hand plane, scraper, three coats of hardwax oil</span></div></div>
+
+<section id="quote"><div class="wrap"><div class="grid">
+<div class="rv"><span class="rule m">Rough guide</span><h2 class="g">What will it <em>cost?</em></h2><p style="color:#57514a;margin-top:22px">Every piece is priced from the drawing, but this gives you a fair idea before we visit. The survey and drawings are free.</p><div class="ph" style="height:300px;margin-top:34px"><img src="media/tools.jpg" alt="Chisels on oak boards"></div></div>
+<div class="qbox rv"><span class="m" style="color:#e8c98e">Estimate</span><label for="room">WHAT ARE WE MAKING?</label><select id="room"><option value="k">A kitchen</option><option value="s">A staircase</option><option value="f">Fitted wardrobes</option><option value="t">A dining table</option></select>
+<label for="len">HOW BIG? <span id="lenv">4.0 m</span></label><input type="range" id="len" min="1" max="10" step=".5" value="4"><div class="ruler"></div>
+<div class="out"><div><span class="m" style="color:#c9c1b4">From</span><br><b id="qlo">£0</b></div><div style="text-align:right"><span class="m" style="color:#c9c1b4">Up to</span><br><b id="qhi">£0</b></div></div>
+<a class="btn" href="#visit" style="margin-top:26px;background:#e8c98e;color:var(--char)">Book a free survey</a></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap"><div class="sh rv"><div><span class="rule m">From our customers</span><h2 class="g">Built to <em>last.</em></h2></div></div>
+<div class="revs"><div class="rev rv"><q>Our walls are 200 years old and not one of them is straight. The kitchen fits like it grew there.</q><span class="m">Kate · Heptonstall</span></div><div class="rev rv"><q>Ellie talked us out of the expensive option and into the right one. Who does that?</q><span class="m">Raj · Todmorden</span></div><div class="rev rv"><q>The oak stairs are the first thing everyone touches when they walk in.</q><span class="m">Gill · Halifax</span></div></div></div></section>
+
+<section id="faq"><div class="wrap"><div class="sh rv"><div><span class="rule m">Questions</span><h2 class="g">Before we <em>start.</em></h2></div></div><div class="rv" id="faqs" style="max-width:900px"></div></div></section>
+
+<section id="visit"><div class="wrap"><div class="sh rv"><div><span class="rule m">The workshop</span><h2 class="g">By the <em>canal.</em></h2></div></div>
+<div class="grid"><div class="vcard rv"><h3 class="g" style="font-size:44px">Holloway &amp; Daughter</h3><dl><dt>WORKSHOP</dt><dd>Unit 3, Lock Side, Hebden Bridge HX7</dd><dt>OPEN</dt><dd>Mon–Fri 8:00–17:00, Sat by appointment</dd><dt>WE COVER</dt><dd>West Yorkshire and East Lancashire</dd><dt>PHONE</dt><dd>01422 843 517</dd></dl><a class="btn" href="#quote" style="background:#e8c98e;color:var(--char)">Book a free survey</a></div>
+<svg id="map" viewBox="0 0 680 500" class="rv"></svg></div></div></section>
+
+<footer><div class="wrap"><div class="huge" id="huge">Holloway <em>&amp; Daughter</em></div><div class="cols"><span>Unit 3, Lock Side, Hebden Bridge HX7</span><span>01422 843 517</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+try{sessionStorage.setItem('holloway-seen','1')}catch(e){}
+// ---------- hero: hand plane, shavings, carved words ----------
+const cv=$('#cv'),x=cv.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2);const img=new Image();img.src='media/grain.jpg';
+function rs(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const WORDS=['Made by hand.','Made to fit.','Made to last.'];
+const curls=[{},{},{}],dust=[];let prevT=0;
+function rows(){const mob=W<900;const top=mob?H*.24:H*.3,gap=mob?H*.13:H*.17;return [0,1,2].map(i=>top+i*gap)}
+function drawPlane(px,py,s,t){x.save();x.translate(px,py);x.scale(s,s);
+ x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(0,46,150,14,0,0,7);x.fill();
+ const body=x.createLinearGradient(0,-10,0,40);body.addColorStop(0,'#5a646e');body.addColorStop(.5,'#2f363d');body.addColorStop(1,'#1d2126');x.fillStyle=body;x.beginPath();x.roundRect(-150,-6,300,46,10);x.fill();
+ x.fillStyle='#8c969f';x.fillRect(-150,30,300,6);
+ const tote=x.createLinearGradient(-130,-90,-60,0);tote.addColorStop(0,'#9a5b2e');tote.addColorStop(1,'#5e3418');x.fillStyle=tote;x.beginPath();x.moveTo(-120,-4);x.bezierCurveTo(-150,-60,-120,-96,-84,-92);x.bezierCurveTo(-66,-90,-64,-70,-80,-62);x.bezierCurveTo(-96,-56,-92,-30,-60,-4);x.closePath();x.fill();
+ const knob=x.createRadialGradient(110,-34,4,104,-24,30);knob.addColorStop(0,'#c07a44');knob.addColorStop(1,'#5e3418');x.fillStyle=knob;x.beginPath();x.ellipse(104,-26,24,26,0,0,7);x.fill();
+ const cap=x.createLinearGradient(-30,-70,40,-10);cap.addColorStop(0,'#e3c27a');cap.addColorStop(.5,'#b88a3b');cap.addColorStop(1,'#7c5a22');x.fillStyle=cap;x.beginPath();x.moveTo(-40,-6);x.lineTo(-10,-64);x.lineTo(34,-64);x.lineTo(30,-6);x.closePath();x.fill();
+ x.fillStyle='#2b2f34';x.beginPath();x.arc(12,-44,8,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.18)';x.fillRect(-146,-2,292,5);x.restore()}
+function curlPath(cx,cy,r0,turns,len,rot){const pts=[];const N=60;for(let i=0;i<=N;i++){const u=i/N,a=rot+u*turns*Math.PI*2,r=r0*(1-u*.72);pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}return pts}
+function drawCurl(cx,cy,r,turns,rot,w,alpha){const P=curlPath(cx,cy,r,turns,0,rot);x.save();x.globalAlpha=alpha;x.lineCap='round';
+ x.strokeStyle='#b07c4c';x.lineWidth=w+3;x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
+ const g=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g.addColorStop(0,'#f6dcb3');g.addColorStop(.5,'#e2b680');g.addColorStop(1,'#f3d3a6');x.strokeStyle=g;x.lineWidth=w;x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
+ x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.4;x.beginPath();P.forEach(([a,b],i)=>i?x.lineTo(a-1,b-1):x.moveTo(a-1,b-1));x.stroke();x.restore()}
+function hero(now,hp){const dt=Math.min(.05,(now-prevT)/1000||.016);prevT=now;const t=now/1000;
+ // board
+ if(img.complete&&img.naturalWidth){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight)*1.04,iw=img.naturalWidth*s,ih=img.naturalHeight*s;x.drawImage(img,(W-iw)/2+Math.sin(t*.2)*4,(H-ih)/2,iw,ih)}else{x.fillStyle='#c89b6a';x.fillRect(0,0,W,H)}
+ x.fillStyle='rgba(60,36,18,.32)';x.fillRect(0,0,W,H);
+ const R=rows(),mob=W<900,x0=W*(mob?.06:.08),x1=W*(mob?.94:.92),bh=mob?60:Math.min(120,H*.13),fs=mob?46:Math.min(110,H*.115),s=mob?.42:Math.min(1.1,W/1250);let planed=0;
+ for(let k=0;k<3;k++){const a=.05+k*.25,b=a+.21,p=ease(cl((hp-a)/(b-a))),y=R[k],xe=x0+(x1-x0)*p;planed+=p*1800;
+  if(p>0){// freshly planed strip
+   const sg=x.createLinearGradient(0,y-bh/2,0,y+bh/2);sg.addColorStop(0,'rgba(255,238,206,.12)');sg.addColorStop(.5,'rgba(255,240,214,.42)');sg.addColorStop(1,'rgba(255,238,206,.1)');x.fillStyle=sg;x.fillRect(x0-20,y-bh/2,xe-x0+20,bh);
+   x.strokeStyle='rgba(90,55,25,.35)';x.lineWidth=1;x.beginPath();x.moveTo(x0-20,y-bh/2);x.lineTo(xe,y-bh/2);x.moveTo(x0-20,y+bh/2);x.lineTo(xe,y+bh/2);x.stroke();
+   // carved words
+   x.save();x.beginPath();x.rect(x0-20,y-bh/2,xe-x0+20,bh);x.clip();x.font=`600 ${fs}px Gel`;x.textBaseline='middle';
+   x.fillStyle='rgba(255,246,230,.55)';x.fillText(WORDS[k],x0+2,y+3);x.fillStyle=k===1?'#2f4a3a':'#3b2412';x.fillText(WORDS[k],x0,y);x.restore()}
+  // the plane on its stroke
+  const active=hp>=a-.03&&hp<=b+.03&&p<1;if(active||(k===0&&hp<a)){const py=y-10,px=(k===0&&hp<a)?x0+40+Math.sin(t*2)*6:xe;drawPlane(px,py,s,t);
+   if(p>0&&p<1){// growing curl at the mouth
+    const r=(16+p*46)*(mob?.6:1);drawCurl(px+10*s,py-60*s-r*.6,r,2.2+p*1.5,-t*2-p*8,mob?6:10,1);curls[k]={on:false};
+    if(Math.random()<.6)dust.push({x:px+150*s,y:py+20*s,vx:30+Math.random()*90,vy:-30-Math.random()*60,l:1})}}
+  // finished curl drops off and settles on the floor
+  if(p>=1){const c=curls[k];if(!c.on){c.on=true;c.t0=now;c.x=x1-30;c.y=y-80*s;c.r=(62)*(mob?.6:1);c.rot=Math.random()*6}
+   const tt=(now-c.t0)/1000,floor=H*.9-k*10,fy=Math.min(floor,c.y+.5*900*tt*tt),landed=fy>=floor,bounce=landed?Math.abs(Math.sin((tt-Math.sqrt(2*(floor-c.y)/900))*9))*Math.exp(-(tt-Math.sqrt(2*(floor-c.y)/900))*5)*24:0;
+   const cxp=c.x-(landed?Math.min(1,tt)*120*(k+1):tt*80*(k+1));drawCurl(cxp,fy-bounce,c.r,3.4,c.rot+(landed?0:tt*6),mob?6:10,1)}
+  else curls[k]={on:false}}
+ // sawdust
+ for(let i=dust.length-1;i>=0;i--){const d=dust[i];d.vy+=400*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.l-=dt*.8;if(d.l<=0){dust.splice(i,1);continue}x.fillStyle=`rgba(246,222,186,${(d.l*.8).toFixed(2)})`;x.fillRect(d.x,d.y,2.4,2.4)}
+ // light
+ const lg=x.createRadialGradient(W*.7,-H*.1,40,W*.7,H*.3,W*.9);lg.addColorStop(0,'rgba(255,236,200,.28)');lg.addColorStop(1,'rgba(0,0,0,.25)');x.fillStyle=lg;x.fillRect(0,0,W,H);
+ const bg=x.createLinearGradient(0,H*.6,0,H);bg.addColorStop(0,'rgba(20,14,8,0)');bg.addColorStop(1,'rgba(20,14,8,.75)');x.fillStyle=bg;x.fillRect(0,H*.6,W,H*.4);
+ $('#tpb').textContent=Math.round(planed)}
+// ---------- tabs, timber, quote, faq, map ----------
+const MK=[['Kitchens','Shaker, handleless or something in between, in solid timber with hand-cut dovetail drawers.',[['From','£18,000'],['Lead time','8–10 weeks'],['Timber','Oak, walnut, ash, painted tulipwood']]],['Staircases','Straight, winder or the full floating spiral, made in the workshop and fitted in two days.',[['From','£6,500'],['Lead time','6 weeks'],['Timber','Oak and ash treads, walnut rails']]],['Furniture','Dining tables, desks and window seats, made to the inch for your room.',[['From','£2,200'],['Lead time','4–6 weeks'],['Timber','Your choice, from our yards']]]];
+let tab=0;function showTab(i){tab=i;$$('#tabs button').forEach((b,j)=>b.classList.toggle('on',j===i));$$('#frame img').forEach((m,j)=>m.classList.toggle('on',j===i));const [n,d,s]=MK[i];$('#spec').innerHTML=`<h3>${n}</h3><p>${d}</p><dl>${s.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>{userTab=true;showTab(i)});let userTab=false;showTab(0);
+let sheenT=-9;$$('#sw button').forEach(b=>b.onclick=()=>{$$('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#door').style.backgroundImage=b.style.backgroundImage;const n=b.dataset.n.split(' ');$('#tname').innerHTML=`${n[0]} <em>${n.slice(1).join(' ')}</em>`;$('#tdesc').textContent=b.dataset.d;sheenT=performance.now()});
+const RATE={k:[4200,6800,'m of units'],s:[2600,4400,'m of stair'],f:[1500,2600,'m of wardrobe'],t:[1100,1900,'m of table']};let qlo=0,qhi=0;
+function quote(){const r=RATE[$('#room').value],l=+$('#len').value;$('#lenv').textContent=l.toFixed(1)+' '+r[2];return [Math.round(r[0]*l/100)*100,Math.round(r[1]*l/100)*100]}
+const FQ=[['Do you only work locally?','We survey and fit across West Yorkshire and East Lancashire. Furniture can be delivered anywhere in the UK.'],['Can we visit the workshop?','Please do. Saturdays by appointment, and we will put the kettle on and show you your timber.'],['Do you fit appliances and worktops?','We fit everything we make and work with a local electrician, plumber and stone worktop firm, so it is one job for you.'],['What finish do you use?','Hardwax oil as standard: hard wearing, easy to touch up and you can still feel the grain. Painted finishes are sprayed in our booth.'],['Is there a guarantee?','Ten years on everything we make. In practice we still pop round to adjust doors we fitted in the 1980s.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+$('#map').innerHTML=`<rect width="680" height="500" fill="#e9e1d2"/><path d="M-20 120 C120 80 260 200 420 150 S640 60 700 90 L700 0 L-20 0Z" fill="#cfd8c4"/><path d="M-20 430 C160 380 300 470 460 420 S640 360 700 380 L700 500 L-20 500Z" fill="#cfd8c4"/>
+<path id="canal" d="M-20 300 C120 280 240 320 360 290 S560 250 700 270" fill="none" stroke="#7ea1a6" stroke-width="26"/><path d="M-20 340 C140 330 260 350 380 330 S560 300 700 315" fill="none" stroke="#8fa9b7" stroke-width="10"/>
+<g stroke="#f4efe7" stroke-width="14" fill="none" stroke-linecap="round"><path d="M80 500 C100 400 140 300 170 0"/><path d="M-20 200 C200 210 400 190 700 200"/><path d="M450 500 C440 400 470 300 520 0"/></g>
+<g font-family="UMono" font-size="13" fill="#6b6358" letter-spacing="1"><text x="20" y="190">MARKET STREET</text><text x="40" y="270">ROCHDALE CANAL</text><text x="530" y="470">TO TODMORDEN</text></g>
+<g id="lock" transform="translate(330 296)"><rect x="-22" y="-16" width="44" height="32" fill="none" stroke="#2f4a3a" stroke-width="3"/><path d="M-22 0 H22" stroke="#2f4a3a" stroke-width="3"/></g>
+<g id="pin" transform="translate(372 262)"><circle id="pr" r="16" fill="none" stroke="#2f4a3a" stroke-width="3"/><rect x="-18" y="-58" width="36" height="36" rx="4" fill="#2f4a3a"/><text y="-34" text-anchor="middle" font-family="Gel" font-weight="600" font-size="20" fill="#f4efe7">H</text></g>
+<g id="boat"><rect x="-30" y="-7" width="60" height="14" rx="7" fill="#7a2e22"/><rect x="-14" y="-14" width="26" height="8" fill="#2f4a3a"/></g>`;
+// ---------- loop ----------
+const RV=$$('.rv');RV.forEach(e=>e._t=null);const CN=$$('[data-n]');const nav=$('#nav'),heroEl=$('#hero');let t0=null;
+const canal=document.getElementById('canal');
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000,vh=innerHeight,sy=scrollY;
+ nav.classList.toggle('s',sy>heroEl.offsetHeight-vh-40);
+ hero(now,cl(sy/(heroEl.offsetHeight-vh)));
+ RV.forEach(e=>{const r=e.getBoundingClientRect();if(e._t===null&&r.top<vh*.88&&r.bottom>0)e._t=now;const k=e._t===null?0:eo((now-e._t)/1000);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*54}px)`});
+ CN.forEach(c=>{const r=c.getBoundingClientRect();if(!c._t&&r.top<vh*.85)c._t=now;if(c._t)c.textContent=Math.round(+c.dataset.n*eo((now-c._t)/1600)).toLocaleString('en-GB')});
+ // tabs auto-advance while the section is in view, until someone clicks
+ const mk=$('#make').getBoundingClientRect();if(!userTab&&mk.top<vh*.5&&mk.bottom>vh*.5){const want=Math.min(2,Math.floor(cl((vh*.5-mk.top)/mk.height)*3));if(want!==tab)showTab(want)}
+ // door sheen on change + idle shimmer
+ const sk=(now-sheenT)/900;$('#sheen').style.transform=`translateX(${sk<1?-120+240*eo(sk):-120+((t*30)%400)}%)`;
+ // quote numbers roll
+ const [lo,hi]=quote();qlo+=(lo-qlo)*.15;qhi+=(hi-qhi)*.15;$('#qlo').textContent='£'+(Math.round(qlo/10)*10).toLocaleString('en-GB');$('#qhi').textContent='£'+(Math.round(qhi/10)*10).toLocaleString('en-GB');
+ // process line + drawings
+ const st=$('#steps').getBoundingClientRect(),sp=cl((vh*.78-st.top)/(st.height+vh*.1));$('#ln').style.width=(sp*100)+'%';$$('.step').forEach((s,i)=>{const k=cl((sp-i*.22)/.3);s.querySelectorAll('svg *').forEach(p=>p.style.strokeDashoffset=600*(1-k))});
+ // parallax
+ $$('.ph img').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;im.style.transform=`translateY(${((r.top+r.height/2-vh/2)/vh*-9-8).toFixed(2)}%)`});
+ // map: pulse + boat along the canal
+ const pk=(t%1.8)/1.8,pr=document.getElementById('pr');pr.setAttribute('r',16+pk*40);pr.setAttribute('opacity',1-pk);
+ if(canal){const L=canal.getTotalLength(),q=canal.getPointAtLength(((t*22)%L)),q2=canal.getPointAtLength(Math.min(L,((t*22)%L)+2));document.getElementById('boat').setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q2.y-q.y,q2.x-q.x)*57.3})`)}
+ const fr=$('#huge').getBoundingClientRect();$('#huge').style.transform=`translateX(${Math.max(0,fr.top-vh*.5)*.2}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
