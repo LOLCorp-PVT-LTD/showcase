@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pennyfield Vets · Independent veterinary practice, Ilkley</title>
+<meta name="description" content="Family-run vets on Brook Street, Ilkley. Health plans, online booking, nurse clinics and a 24/7 emergency line for dogs, cats and rabbits.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Cali;src:url(assets/fonts/calistoga-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Quick;font-weight:500;src:url(assets/fonts/quicksand-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Quick;font-weight:600;src:url(assets/fonts/quicksand-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Quick;font-weight:700;src:url(assets/fonts/quicksand-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:RMono;font-weight:400;src:url(assets/fonts/reddit-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:RMono;font-weight:600;src:url(assets/fonts/reddit-mono-latin-600-normal.woff2) format("woff2")}
+:root{--cream:#fbf6ee;--oat:#f1e8da;--mint:#d7ece4;--teal:#14403c;--teal2:#1f6b62;--coral:#ff7a59;--sun:#ffc857;--ink:#18211f;--mute:#66706b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:500 18px/1.6 Quick,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+.c{font-family:Cali,serif;font-weight:400;letter-spacing:-.01em;line-height:1}
+.m{font-family:RMono,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+h2.c{font-size:clamp(46px,5.8vw,86px)}h2 em{font-style:normal;color:var(--coral)}
+.eb{display:inline-flex;align-items:center;gap:10px;color:var(--teal2);margin-bottom:18px}
+.eb:before{content:"";width:22px;height:12px;background:radial-gradient(circle at 30% 40%,currentColor 3px,transparent 3.5px),radial-gradient(circle at 70% 40%,currentColor 3px,transparent 3.5px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;font:700 16px Quick;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 0 #d65a3b;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(3px);box-shadow:0 5px 0 #d65a3b}
+.btn.ghost{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80;backdrop-filter:blur(6px)}
+.btn.teal{background:var(--teal);box-shadow:0 8px 0 #0b2826}
+section{position:relative;overflow-x:clip}
+/* nav */
+#nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:26px;background:#fbf6eee6;backdrop-filter:blur(10px);padding:9px 10px 9px 16px;border-radius:999px;box-shadow:0 10px 30px #14403c22;width:min(1160px,calc(100% - 28px))}
+#nav .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px Cali;color:var(--teal);margin-right:auto}#nav .lg img{width:38px}
+#nav a.l{text-decoration:none;font-weight:600;font-size:15px;color:var(--teal)}#nav .btn{padding:11px 20px;box-shadow:0 5px 0 #d65a3b;font-size:15px}
+#nav .er{font:600 13px RMono;color:var(--coral);display:flex;align-items:center;gap:8px}#nav .er i{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #ff7a59aa}100%{box-shadow:0 0 0 10px #ff7a5900}}
+/* hero */
+#hero{height:440vh;background:var(--teal)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#hb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;transform-origin:30% 50%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0d2b2800 25%,#0d2b28b0 62%,#0d2b28e8),linear-gradient(0deg,#0d2b28cc,#0d2b2800 45%)}
+#flash{position:absolute;inset:0;background:radial-gradient(60% 60% at 30% 50%,#ff7a5966,#ff7a5900 70%);opacity:0;mix-blend-mode:screen}
+#ecg{position:absolute;left:0;width:100%;overflow:visible}
+#ln{fill:none;stroke:#7dffd6;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #7dffd6)}
+#ln0{fill:none;stroke:#7dffd61f;stroke-width:2;stroke-dasharray:4 7}
+#tip{fill:#fff;filter:drop-shadow(0 0 10px #7dffd6) drop-shadow(0 0 20px #7dffd6)}
+#paw *{fill:#ff7a5900;stroke:#ffc857;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 8px #ffc85799)}
+.mon{position:absolute;left:40px;top:110px;color:#bff5e4;display:grid;gap:6px;background:#0d2b2899;border:1px solid #7dffd633;border-radius:16px;padding:16px 20px;backdrop-filter:blur(6px)}
+.mon .r{display:flex;gap:16px;align-items:baseline}.mon b{font:600 34px RMono;color:#7dffd6;min-width:66px}.mon small{opacity:.7}
+.words{position:absolute;right:6vw;top:13vh;width:min(560px,44vw);color:#fff}
+.words .eb{color:#ffc857}
+.words h1{font:400 clamp(50px,5.3vw,84px)/.98 Cali;letter-spacing:-.015em}
+.words h1 span{display:block;opacity:0;transform:translateY(30px)}.words h1 span:nth-child(2){color:#ffc857}.words h1 span:nth-child(3){color:#ff9f85}
+.words .sub{font-size:20px;line-height:1.5;margin-top:22px;max-width:470px;opacity:0;color:#e9f3ef}
+.ctas{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;opacity:0}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);color:#ffffffcc;display:flex;align-items:center;gap:10px}
+.hint i{width:14px;height:14px;background:var(--coral);border-radius:50%;animation:pl 1.2s infinite}
+.cnt{position:absolute;left:40px;bottom:34px;color:#e9f3ef}.cnt b{display:block;font:400 44px Cali;color:#fff}
+#trail{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+#trail span{position:absolute;width:22px;height:22px;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ffc857'%3E%3Cellipse cx='16' cy='22' rx='6' ry='8'/%3E%3Cellipse cx='27' cy='13' rx='6' ry='8'/%3E%3Cellipse cx='39' cy='13' rx='6' ry='8'/%3E%3Cellipse cx='50' cy='22' rx='6' ry='8'/%3E%3Cpath d='M33 30c-9 0-17 9-17 17 0 6 5 9 10 7 3-1 4-2 7-2s4 1 7 2c5 2 10-1 10-7 0-8-8-17-17-17z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+/* ticker */
+.tick{background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:400 28px Cali}
+.tick div{display:inline-block}.tick span{margin:0 26px}.tick i{font-style:normal;color:var(--sun)}
+/* about */
+#about{padding:140px 0 120px}
+.ab{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.ab p.l{font-size:21px;color:#36413d;margin-top:24px;max-width:560px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.nums div{background:var(--oat);border-radius:22px;padding:20px 18px}.nums b{display:block;font:400 46px Cali;color:var(--teal)}.nums small{font-size:14px;color:var(--mute);font-weight:600}
+.blob{position:relative;aspect-ratio:1/1.05}
+.blob .im{position:absolute;inset:0;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;overflow:hidden;animation:mor 12s ease-in-out infinite alternate}
+.blob .im img{width:100%;height:118%;object-fit:cover}
+@keyframes mor{to{border-radius:58% 42% 55% 45%/44% 58% 42% 56%}}
+.badge{position:absolute;right:-10px;top:30px;width:150px;height:150px;border-radius:50%;background:var(--sun);display:grid;place-items:center;text-align:center;font:400 19px/1.1 Cali;color:var(--teal);box-shadow:0 14px 30px #14403c33}
+.badge svg{position:absolute;inset:0}
+/* services bento */
+#services{padding:40px 0 130px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:18px;margin-top:46px}
+.tile{background:#fff;border-radius:28px;padding:26px;position:relative;overflow:hidden;box-shadow:0 2px 0 #14403c12;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.tile:hover{transform:translateY(-8px) rotate(-.6deg)}
+.tile h3{font:400 28px Cali;color:var(--teal);margin-top:auto}.tile p{font-size:15px;color:var(--mute);margin-top:6px}
+.tile{display:flex;flex-direction:column}.tile svg.ic{width:58px;height:58px}
+.tile svg.ic *{fill:none;stroke:var(--teal2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:240;stroke-dashoffset:240}
+.tile.big{grid-column:span 2;grid-row:span 2;padding:0;color:#fff}
+.tile.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.big .tx{position:relative;margin-top:auto;padding:32px;background:linear-gradient(0deg,#14403cee,#14403c00)}
+.tile.big h3{color:#fff;font-size:40px}.tile.big p{color:#e8f2ee}
+.tile.mint{background:var(--mint)}.tile.sun{background:var(--sun)}
+/* plans */
+#plans{padding:120px 0;background:var(--mint);border-radius:60px 60px 0 0}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:40px}
+.ptabs{display:inline-flex;background:#fff;border-radius:999px;padding:6px;gap:4px}
+.ptabs button{border:0;background:none;padding:12px 26px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--teal);transition:background .3s,color .3s}
+.ptabs button.on{background:var(--teal);color:#fff}
+.pframe{position:relative;aspect-ratio:4/3.3;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px #14403c2e}
+.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pframe img.on{opacity:1;transform:scale(1)}
+.pcard{background:#fff;border-radius:32px;padding:36px;margin-top:22px}
+.price{display:flex;align-items:baseline;gap:8px;color:var(--teal)}.price b{font:400 76px Cali}.price span{font-weight:700;color:var(--mute)}
+.pcard ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.pcard li{display:flex;gap:12px;align-items:center;font-weight:600;opacity:0;transform:translateX(-14px);transition:opacity .4s,transform .4s}
+.pcard li.on{opacity:1;transform:none}
+.pcard li svg{flex:none;width:26px;height:26px}.pcard li svg circle{fill:var(--mint)}.pcard li svg path{fill:none;stroke:var(--teal2);stroke-width:3;stroke-linecap:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s .15s}
+.pcard li.on svg path{stroke-dashoffset:0}
+.save{margin-top:24px}.save .bar{height:14px;background:var(--oat);border-radius:99px;overflow:hidden;margin-top:8px}.save .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:99px}
+/* booking */
+#book{padding:130px 0;background:var(--mint)}
+.bk{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;margin-top:44px;align-items:start}
+.panel{background:#fff;border-radius:32px;padding:34px}
+.step{margin-bottom:26px}.step .m{color:var(--mute);margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{border:2px solid #e4ddd0;background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;transition:all .25s cubic-bezier(.2,.9,.3,1.4)}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.06)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days button{border:2px solid #e4ddd0;background:#fff;border-radius:18px;padding:10px 0;cursor:pointer;font-weight:700;line-height:1.2;transition:all .25s}
+.days button small{display:block;font:600 11px RMono;color:var(--mute)}.days button b{font:400 26px Cali}
+.days button.on{background:var(--coral);border-color:var(--coral);color:#fff}.days button.on small{color:#fff}
+.times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.times button{border:2px solid #e4ddd0;background:#fff;border-radius:14px;padding:10px 0;font:600 15px RMono;cursor:pointer;transition:all .25s;opacity:0;transform:scale(.6)}
+.times button.in{opacity:1;transform:none}.times button[disabled]{text-decoration:line-through;color:#bbb;cursor:default}
+.times button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ticket{background:var(--teal);color:#fff;border-radius:28px;padding:30px;position:relative;transform:translateY(40px) rotate(4deg);opacity:.25;transition:transform .7s cubic-bezier(.2,.9,.3,1.3),opacity .5s}
+.ticket.on{transform:none;opacity:1}
+.ticket:before,.ticket:after{content:"";position:absolute;top:58%;width:30px;height:30px;border-radius:50%;background:var(--mint)}.ticket:before{left:-15px}.ticket:after{right:-15px}
+.ticket h4{font:400 34px Cali;margin:8px 0 18px}.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16px}.ticket dt{font:600 12px RMono;opacity:.6;padding-top:3px}
+.ticket .dash{border-top:2px dashed #ffffff40;margin:22px 0 16px}
+.stamp{position:absolute;right:22px;bottom:26px;border:4px solid var(--sun);color:var(--sun);font:600 24px RMono;padding:6px 14px;border-radius:12px;transform:rotate(-14deg) scale(3);opacity:0}
+/* emergency */
+#er{background:var(--teal);color:#fff;padding:130px 0}
+#er h2 em{color:var(--sun)}
+.ec{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:40px}
+.sym{display:grid;gap:12px}
+.sym button{display:flex;align-items:center;gap:16px;text-align:left;background:#ffffff10;border:2px solid #ffffff22;border-radius:20px;padding:16px 20px;cursor:pointer;font-weight:600;font-size:17px;color:#fff;transition:background .3s,border-color .3s}
+.sym button i{flex:none;width:46px;height:26px;border-radius:99px;background:#ffffff30;position:relative;transition:background .3s}
+.sym button i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.sym button.on{background:#ff7a5926;border-color:var(--coral)}.sym button.on i{background:var(--coral)}.sym button.on i:after{transform:translateX(20px)}
+.gauge{background:#0d2b28;border-radius:36px;padding:36px;text-align:center}
+.gauge svg{width:100%;max-width:440px}
+#verdict{font:400 36px Cali;margin-top:6px}#vsub{color:#bfe0d6;margin-top:8px}
+#vcall{margin-top:20px}
+/* journey */
+#journey{padding:140px 0 120px}
+.jt{position:relative;margin-top:80px;height:320px}
+.jline{position:absolute;left:0;right:0;top:60px;height:8px;background:var(--oat);border-radius:99px}.jline i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--teal2),var(--coral));border-radius:99px}
+.jdog{position:absolute;top:22px;left:0;width:56px;height:56px;margin-left:-28px;transition:none}
+.ms{position:absolute;top:44px;width:200px;margin-left:-20px}
+.ms .dot{width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--oat);transition:all .4s cubic-bezier(.2,.9,.3,1.5)}
+.ms.on .dot{border-color:var(--coral);background:var(--sun);transform:scale(1.15)}
+.ms .m{display:block;margin-top:22px;color:var(--coral)}.ms h4{font:400 26px Cali;color:var(--teal);margin-top:4px}.ms p{font-size:15px;color:var(--mute);margin-top:4px}
+.ms>div:not(.dot){opacity:.25;transform:translateY(14px);transition:all .5s}.ms.on>div:not(.dot){opacity:1;transform:none}
+/* team */
+#team{padding:40px 0 140px}
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:46px}
+.card{perspective:1200px;aspect-ratio:3/4}
+.card .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card.flip .in,.card:hover .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden}
+.card .f img{width:100%;height:100%;object-fit:cover}.card .f span{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--teal);font:600 12px RMono;padding:8px 12px;border-radius:99px}
+.card .b{transform:rotateY(180deg);background:var(--oat);padding:28px;display:flex;flex-direction:column}
+.card .b h4{font:400 30px Cali;color:var(--teal);line-height:1.05}.card .b .m{color:var(--coral);margin-top:10px}.card .b p{font-size:15px;color:#3c4743;margin-top:auto}
+/* video */
+#film{height:86vh;min-height:560px;overflow:hidden;color:#fff}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#film:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d2b28d0,#0d2b2800 60%)}
+#film .tx{position:absolute;left:0;right:0;bottom:70px;z-index:2}
+#film h2{font-size:clamp(56px,8vw,128px)}#film h2 span{display:inline-block}
+/* reviews */
+#reviews{padding:130px 0;overflow:hidden}
+.mq{display:flex;gap:18px;width:max-content;margin-top:20px}
+.rv-c{width:380px;background:#fff;border-radius:26px;padding:26px;flex:none}
+.rv-c .st{display:flex;gap:4px}.rv-c .st svg{width:22px;height:22px}
+.rv-c p{margin-top:12px;font-size:17px}.rv-c .m{color:var(--mute);margin-top:14px;display:block}
+/* faq */
+#faq{padding:40px 0 130px}
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:2px solid var(--oat)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:22px 0;font:400 25px Cali;color:var(--teal);text-align:left;cursor:pointer}
+.qa button i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-style:normal;font-family:Quick;font-weight:700;transition:transform .4s,background .3s}
+.qa>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}.qa>div>p{overflow:hidden;color:#3c4743}
+.qa.open>div{grid-template-rows:1fr}.qa.open>div>p{padding-bottom:22px}.qa.open i{transform:rotate(45deg);background:var(--sun)}
+/* visit */
+#visit{padding:0 0 120px}
+.vs{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.front{position:relative;border-radius:36px;overflow:hidden;min-height:560px}
+.front img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover}
+.front .vc{position:absolute;left:24px;bottom:24px;right:24px;background:#fbf6eef0;backdrop-filter:blur(8px);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vc h3{font:400 30px Cali;color:var(--teal)}.vc p{font-size:15px}
+.opn{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--teal);font:600 12px RMono;padding:6px 12px;border-radius:99px;margin-bottom:10px}.opn i{width:8px;height:8px;border-radius:50%;background:#1aa37a;animation:pl2 1.4s infinite}
+@keyframes pl2{0%{box-shadow:0 0 0 0 #1aa37aaa}100%{box-shadow:0 0 0 9px #1aa37a00}}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px}.hrs dt{font-weight:700}
+.mapw{background:#fff;border-radius:36px;overflow:hidden;position:relative}
+#map{width:100%;height:100%;display:block}
+.erb{margin-top:24px;background:var(--coral);color:#fff;border-radius:28px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.erb b{font:400 34px Cali}
+/* footer */
+footer{background:var(--teal);color:#d9ebe4;padding:90px 0 40px;overflow:hidden;border-radius:60px 60px 0 0}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:15px}.fg h5{font:600 12px RMono;color:var(--sun);letter-spacing:.1em;margin-bottom:12px}.fg a{display:block;text-decoration:none;margin:4px 0}
+#huge{font:400 clamp(110px,19vw,300px)/.9 Cali;color:#fbf6ee;white-space:nowrap;margin-top:60px;letter-spacing:-.02em}
+#huge span{color:var(--coral)}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:13px;opacity:.8}
+.rv{opacity:0}
+@media (max-width:900px){
+ .wrap{padding:0 20px}body{font-size:17px}
+ #nav{gap:12px}#nav a.l,#nav .er{display:none}#nav .lg{font-size:19px}#nav .lg img{width:32px}
+ #hb{object-position:48% 40%;transform-origin:48% 40%}.words .sub{display:none}
+ .shade{background:linear-gradient(0deg,#0d2b28f2 10%,#0d2b28a0 38%,#0d2b2800 62%,#0d2b2855)}
+ .words{left:20px;right:20px;width:auto;top:auto;bottom:104px}
+ .words h1{font-size:46px}.words .sub{font-size:16px;margin-top:14px}.ctas{margin-top:18px}.ctas .btn{padding:12px 18px;font-size:14px}
+ .mon{left:16px;top:84px;padding:10px 14px;gap:2px}.mon b{font-size:22px;min-width:44px}.mon .m{font-size:10px}
+ .cnt{left:20px;bottom:30px}.cnt b{font-size:28px}.cnt .m{font-size:10px}.hint{display:none}
+ .ab,.pl,.bk,.ec,.fq,.vs{grid-template-columns:minmax(0,1fr);gap:36px}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums b{font-size:38px}
+ #about{padding:90px 0}.badge{width:116px;height:116px;font-size:15px;right:0}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:12px}.tile{padding:18px;border-radius:22px}.tile h3{font-size:22px}.tile p{font-size:13px}.tile.big h3{font-size:30px}.tile.big .tx{padding:20px}
+ #plans,#book,#er{padding:90px 0}.pcard{padding:24px}.price b{font-size:58px}.ptabs button{padding:10px 18px}
+ .panel{padding:22px}.days{gap:5px}.days button b{font-size:20px}.times{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sym button{font-size:15px;padding:13px 14px}.gauge{padding:24px}#verdict{font-size:28px}
+ .jt{height:auto;margin-top:40px;padding-left:60px}.jline{left:18px;right:auto;top:0;bottom:0;width:8px;height:auto}.jline i{width:100%!important;height:0}
+ .jdog{left:22px!important;top:0}.ms{position:relative;left:auto!important;top:auto;width:auto;margin:0 0 34px}.ms .dot{position:absolute;left:-62px;top:0}.ms .m{margin-top:0}
+ .tm{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .b{padding:16px}.card .b h4{font-size:20px}.card .b p{font-size:12px}
+ .rv-c{width:300px}.qa button{font-size:20px}
+ .front{min-height:640px}.front .vc{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}.mapw{height:380px}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}footer,#plans{border-radius:36px 36px 0 0}
+}
+</style></head><body>
+<nav id="nav"><a class="lg" href="#"><img src="src/img/logo.svg" alt="">Pennyfield Vets</a><a class="l" href="#plans">Health plans</a><a class="l" href="#er">Emergencies</a><a class="l" href="#team">Our team</a><a class="l" href="#visit">Visit</a><span class="er"><i></i>24/7 · 01943 608 214</span><a class="btn" href="#book">Book online</a></nav>
+
+<section id="hero"><div class="stick">
+ <img id="hb" src="media/hero.jpg" alt="A golden retriever resting on a teal blanket on the consulting table">
+ <div class="shade"></div><div id="flash"></div>
+ <svg id="ecg"><path id="ln0"/><path id="ln"/><g id="paw"><ellipse/><ellipse/><ellipse/><ellipse/><path/></g><circle id="tip" r="6"/></svg>
+ <div class="mon"><span class="m">Patient · Biscuit · Golden retriever · 7 yrs</span><div class="r"><b id="bpm">--</b><span class="m">HR bpm</span><b id="spo" style="font-size:22px;min-width:auto">98%</b><span class="m">SpO₂</span></div></div>
+ <div class="words"><span class="eb m">Pennyfield Vets · Ilkley · since 1998</span><h1><span>Every heartbeat.</span><span>Every whisker.</span><span>Every waggy tail.</span></h1>
+ <p class="sub">An independent, family-run practice on Brook Street. We know your pet's name, we answer the phone at 3am, and you can book online any time.</p>
+ <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn ghost" href="#plans">Health plans from £8.90</a></div></div>
+ <div class="cnt"><span class="m">Heartbeats listened to this year</span><b id="beats">0</b></div>
+ <div class="hint m"><i></i>Scroll to listen</div>
+ <div id="trail"></div>
+</div></section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section id="about"><div class="wrap ab">
+ <div class="rv"><span class="eb m">The practice</span><h2 class="c">A vet that knows your pet <em>by name.</em></h2>
+ <p class="l">Pennyfield has been on Brook Street since 1998. Six vets, nine nurses and a reception team who remember that Biscuit hates the scales and Mabel likes a chin scratch. Cats get their own quiet waiting room, and every consult is twenty minutes, never ten.</p>
+ <div class="nums"><div><b data-n="1998" data-raw="1">0</b><small>On Brook Street since</small></div><div><b data-n="4200">0</b><small>Pets on our books</small></div><div><b data-n="20">0</b><small>Minute consults</small></div><div><b data-n="24">0</b><small>Hours a day, our line</small></div></div></div>
+ <div class="blob rv"><div class="im"><img src="media/waiting.jpg" alt="A tabby cat asleep in a basket in the cat waiting room" class="px"></div>
+ <div class="badge" id="badge"><svg viewBox="0 0 150 150"><defs><path id="cir" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text font-family="RMono" font-size="11" letter-spacing="3" fill="#14403c"><textPath href="#cir">CAT-FRIENDLY CLINIC · QUIET ROOM · </textPath></text></svg>Cats wait<br>in peace</div></div>
+</div></section>
+
+<section id="services"><div class="wrap"><div class="rv"><span class="eb m">What we do</span><h2 class="c">Everything under <em>one roof.</em></h2></div>
+ <div class="bento">
+  <div class="tile big rv"><img src="media/kitten.jpg" alt="A tabby kitten looking up" class="px"><div class="tx"><h3>Puppy &amp; kitten packs</h3><p>Two vaccinations, microchip, flea and worm cover and a nurse check for £79.</p></div></div>
+  <div class="tile rv"><svg class="ic" viewBox="0 0 60 60"><path d="M14 46 L40 20 M36 16 l8 8 M12 48 l6-6 M40 20 l6-6 M22 30 l8 8"/></svg><h3>Vaccinations</h3><p>Boosters with a full health check.</p></div>
+  <div class="tile mint rv"><svg class="ic" viewBox="0 0 60 60"><path d="M18 14c-6 0-8 6-8 12 0 10 4 22 9 22 4 0 4-10 11-10s7 10 11 10c5 0 9-12 9-22 0-6-2-12-8-12-5 0-7 3-12 3s-7-3-12-3z"/></svg><h3>Dental care</h3><p>Scale, polish and digital dental X-rays.</p></div>
+  <div class="tile sun rv"><svg class="ic" viewBox="0 0 60 60"><path d="M10 30h10l5-12 8 26 6-18 3 4h8"/></svg><h3>Surgery</h3><p>Two theatres, monitored by a nurse every minute.</p></div>
+  <div class="tile rv"><svg class="ic" viewBox="0 0 60 60"><rect x="10" y="12" width="40" height="36" rx="6"/><path d="M30 18v24 M22 24h16 M20 32h20 M24 40h12"/></svg><h3>X-ray &amp; scans</h3><p>Same-day digital X-ray and ultrasound.</p></div>
+ </div></div></section>
+
+<section id="plans"><div class="wrap"><div class="rv"><span class="eb m">Pennyfield Health Plan</span><h2 class="c">Healthy pets, <em>spread monthly.</em></h2></div>
+ <div class="pl"><div class="pframe rv"><img src="media/puppy.jpg" alt="Golden retriever puppy asleep" class="on"><img src="media/kittens.jpg" alt="Three kittens in the hay"><img src="media/rabbit.jpg" alt="A rabbit grazing"></div>
+ <div class="rv"><div class="ptabs" id="ptabs"><button class="on">Dogs</button><button>Cats</button><button>Rabbits</button></div>
+ <div class="pcard"><div class="price"><b id="pr">£14.50</b><span>a month</span></div><ul id="inc"></ul>
+ <div class="save"><span class="m" id="sv">You save £186 a year</span><div class="bar"><i id="svb"></i></div></div></div></div></div></div></section>
+
+<section id="book"><div class="wrap"><div class="rv"><span class="eb m">Book online</span><h2 class="c">Book in thirty seconds, <em>day or night.</em></h2></div>
+ <div class="bk"><div class="panel rv">
+  <div class="step"><span class="m">1 · Who's coming in?</span><div class="chips" id="pet"><button>Dog</button><button>Cat</button><button>Rabbit</button><button>Something else</button></div></div>
+  <div class="step"><span class="m">2 · What for?</span><div class="chips" id="why"><button>Vaccination</button><button>Check-up</button><button>Not themselves</button><button>Nurse clinic</button></div></div>
+  <div class="step"><span class="m">3 · Pick a day</span><div class="days" id="days"></div></div>
+  <div class="step" style="margin:0"><span class="m">4 · Pick a time</span><div class="times" id="times"></div></div>
+ </div>
+ <div class="ticket rv" id="ticket"><span class="m" style="color:var(--sun)">Appointment</span><h4 id="tn">Biscuit's check-up</h4><dl><dt>WHEN</dt><dd id="tw">Tue 9 Dec · 10:30</dd><dt>WITH</dt><dd>Dr Rosa Ellis</dd><dt>WHERE</dt><dd>14 Brook Street, Ilkley</dd></dl><div class="dash"></div><p style="font-size:15px;opacity:.85">We'll text you a reminder the day before.</p><div class="stamp" id="stamp">BOOKED</div></div></div></div></section>
+
+<section id="er"><div class="wrap"><div class="rv"><span class="eb m" style="color:var(--sun)">Out of hours</span><h2 class="c">Is it an <em>emergency?</em></h2><p style="max-width:620px;margin-top:16px;color:#cfe6de">Tick anything that sounds like your pet tonight. If in doubt, ring us: a vet answers our line 24 hours a day, 365 days a year.</p></div>
+ <div class="ec"><div class="sym rv" id="sym"></div>
+ <div class="gauge rv"><svg viewBox="0 0 440 250"><path d="M40 220 A180 180 0 0 1 130 64" fill="none" stroke="#1aa37a" stroke-width="34"/><path d="M134 62 A180 180 0 0 1 306 62" fill="none" stroke="#ffc857" stroke-width="34"/><path d="M310 64 A180 180 0 0 1 400 220" fill="none" stroke="#ff7a59" stroke-width="34"/><g id="needle" transform="rotate(-90 220 220)"><path d="M214 220 L220 70 L226 220Z" fill="#fff"/></g><circle cx="220" cy="220" r="18" fill="#fff"/><circle cx="220" cy="220" r="7" fill="#14403c"/></svg>
+ <div id="verdict">Probably fine</div><p id="vsub">Keep an eye on them and book a routine check-up.</p><div id="vcall"><a class="btn" href="tel:01943608214">Call 01943 608 214</a></div></div></div></div></section>
+
+<section id="journey"><div class="wrap"><div class="rv"><span class="eb m">New puppy or kitten?</span><h2 class="c">Their first year, <em>sorted.</em></h2></div>
+ <div class="jt" id="jt"><div class="jline"><i id="jfill"></i></div><svg class="jdog" id="jdog" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ff7a59"/><g fill="#fff" transform="translate(12 10) scale(.62)"><ellipse cx="16" cy="22" rx="6" ry="8"/><ellipse cx="27" cy="13" rx="6" ry="8"/><ellipse cx="39" cy="13" rx="6" ry="8"/><ellipse cx="50" cy="22" rx="6" ry="8"/><path d="M33 30c-9 0-17 9-17 17 0 6 5 9 10 7 3-1 4-2 7-2s4 1 7 2c5 2 10-1 10-7 0-8-8-17-17-17z"/></g></svg></div></div></section>
+
+<section id="team"><div class="wrap"><div class="rv"><span class="eb m">The team</span><h2 class="c">Meet us <em>(and our pets).</em></h2></div>
+ <div class="tm" id="tm"></div></div></section>
+
+<section id="film"><video src="media/run.mp4" muted loop autoplay playsinline></video><div class="tx wrap"><span class="eb m" style="color:var(--sun)">Pickle, 9, six weeks after cruciate surgery</span><h2 class="c" id="fh"><span>Back</span> <span>on</span> <span>all</span> <span>four</span> <span style="color:var(--sun)">paws.</span></h2></div></section>
+
+<section id="reviews"><div class="wrap rv"><span class="eb m">4.9 from 812 Google reviews</span><h2 class="c">Kind words from <em>Ilkley.</em></h2></div>
+ <div class="mq" id="mq1" style="margin-top:46px"></div><div class="mq" id="mq2"></div></section>
+
+<section id="faq"><div class="wrap fq"><div class="rv"><span class="eb m">Questions</span><h2 class="c">Good to <em>know.</em></h2><p style="margin-top:18px;color:#3c4743">Anything else, ring reception on 01943 608 214 or message us from your booking.</p></div><div class="rv" id="faqs"></div></div></section>
+
+<section id="visit"><div class="wrap"><div class="vs">
+ <div class="front rv"><img src="media/front.jpg" alt="The green-fronted practice on Brook Street at dusk" class="px"><div class="vc"><div><span class="opn"><i></i>Open now · until 19:00</span><h3>14 Brook Street</h3><p>Ilkley, West Yorkshire LS29 8DE<br>Free parking behind the practice.</p></div><dl class="hrs"><dt>Mon–Fri</dt><dd>08:00–19:00</dd><dt>Saturday</dt><dd>08:30–13:00</dd><dt>Sunday</dt><dd>Emergencies only</dd><dt>24/7</dt><dd>01943 608 214</dd></dl></div></div>
+ <div class="mapw rv"><svg id="map" viewBox="0 0 520 600" preserveAspectRatio="xMidYMid slice"></svg></div></div>
+ <div class="erb rv"><div><span class="m">Out of hours emergency line</span><br><b>01943 608 214</b></div><a class="btn teal" href="tel:01943608214">Call a vet now</a></div></div></section>
+
+<footer><div class="wrap"><div class="fg"><div><a class="lg" style="display:flex;align-items:center;gap:10px;font:400 26px Cali;color:#fff"><img src="src/img/logo.svg" alt="" width="42">Pennyfield Vets</a><p style="margin-top:14px;max-width:320px">Independent, family-run veterinary practice for dogs, cats and rabbits in Ilkley and Wharfedale.</p></div>
+ <div><h5>Care</h5><a href="#plans">Health plans</a><a href="#services">Services</a><a href="#journey">Puppies &amp; kittens</a></div><div><h5>Practice</h5><a href="#team">Our team</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div><div><h5>Visit</h5><a href="#visit">14 Brook Street, LS29 8DE</a><a href="tel:01943608214">01943 608 214</a><a href="#book">Book online</a></div></div>
+ <div id="huge">Pennyfield <span>Vets</span></div>
+ <div class="fb"><span>© 2026 Pennyfield Vets. RCVS registered practice.</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const NS='http://www.w3.org/2000/svg';
+// ---------- hero: ECG line that turns into a paw ----------
+const svg=$('#ecg'),ln=$('#ln'),ln0=$('#ln0'),tip=$('#tip'),paw=$('#paw'),PW=[...paw.children];
+let W,H,SH,BX=[],L=0,PAW={};
+function build(){W=innerWidth;H=innerHeight;const mob=W<900;SH=mob?H*.22:H*.26;svg.style.top=(mob?H*.2:H*.66)+'px';svg.style.height=SH+'px';svg.setAttribute('viewBox',`0 0 ${W} ${SH}`);
+ const y0=SH*.62,A=SH*.5;BX=mob?[.16,.4,.64]:[.2,.4,.6];const px=W*(mob?.84:.86),pr=Math.min(SH*.42,mob?70:120);
+ let d=`M0 ${y0}`;BX.forEach(b=>{const x=b*W,s=mob?.7:1;d+=` L${x-40*s} ${y0} Q${x-30*s} ${y0-A*.14} ${x-20*s} ${y0} L${x-10*s} ${y0} L${x-5*s} ${y0+A*.18} L${x+3*s} ${y0-A} L${x+11*s} ${y0+A*.36} L${x+17*s} ${y0} L${x+30*s} ${y0} Q${x+44*s} ${y0-A*.24} ${x+58*s} ${y0}`});
+ d+=` L${px-pr*1.6} ${y0} C${px-pr*1.1} ${y0} ${px-pr*.9} ${y0+pr*.55} ${px} ${y0+pr*.55}`;ln.setAttribute('d',d);ln0.setAttribute('d',`M0 ${y0} L${W} ${y0}`);L=ln.getTotalLength();ln.style.strokeDasharray=L;
+ // paw around (px, y0)
+ const toes=[[-.62,-.38,-.25],[-.24,-.78,-.08],[.24,-.78,.08],[.62,-.38,.25]];
+ toes.forEach(([dx,dy,r],i)=>{const e=PW[i];e.setAttribute('cx',px+dx*pr);e.setAttribute('cy',y0+dy*pr);e.setAttribute('rx',pr*.2);e.setAttribute('ry',pr*.27);e.setAttribute('transform',`rotate(${r*57} ${px+dx*pr} ${y0+dy*pr})`)});
+ PW[4].setAttribute('d',`M${px} ${y0-pr*.12} C${px-pr*.55} ${y0-pr*.12} ${px-pr*.78} ${y0+pr*.28} ${px-pr*.62} ${y0+pr*.5} C${px-pr*.45} ${y0+pr*.66} ${px-pr*.2} ${y0+pr*.5} ${px} ${y0+pr*.5} C${px+pr*.2} ${y0+pr*.5} ${px+pr*.45} ${y0+pr*.66} ${px+pr*.62} ${y0+pr*.5} C${px+pr*.78} ${y0+pr*.28} ${px+pr*.55} ${y0-pr*.12} ${px} ${y0-pr*.12}Z`);
+ PW.forEach(e=>{const l=e.getTotalLength?e.getTotalLength():pr*2;e._l=l;e.style.strokeDasharray=l});
+ // paw prints trail positions
+ const tr=$('#trail');tr.innerHTML='';const n=mob?6:12;for(let i=0;i<n;i++){const s=document.createElement('span');s.style.left=(4+i*(92/n))+'%';s.style.bottom=(i%2?44:70)+'px';s.style.transform=`rotate(${80+(i%2?12:-12)}deg)`;tr.appendChild(s)}}
+build();addEventListener('resize',build);
+const W3=$$('.words h1 span');const beatsAt=[0,0,0];let lastBpm=0;
+function hero(now,hp){const t=now/1000,mob=W<900;
+ $('#hb').style.transform=`scale(${1.06+hp*.12}) translateX(${-hp*2}%)`;
+ const dp=cl(hp/.74),len=L*dp;ln.style.strokeDashoffset=L-len;const p=ln.getPointAtLength(Math.max(.1,len));
+ tip.setAttribute('cx',p.x);tip.setAttribute('cy',p.y);tip.setAttribute('r',5+Math.sin(t*8)*1.5);tip.style.opacity=hp<.86?1:cl(1-(hp-.86)/.04);
+ let fl=0,bpm=null;BX.forEach((b,k)=>{const x=b*W+12;const past=p.x>x;if(past&&!beatsAt[k])beatsAt[k]=now;if(!past)beatsAt[k]=0;
+  if(beatsAt[k]){const a=(now-beatsAt[k])/1000;fl=Math.max(fl,Math.exp(-a*3));bpm=[92,96,94][k]}
+  const sp=W3[k];const k2=beatsAt[k]?eo((now-beatsAt[k])/600):0;const pulse=beatsAt[k]?1+.08*Math.exp(-(now-beatsAt[k])/180):1;sp.style.opacity=k2;sp.style.transform=`translateY(${(1-k2)*30}px) scale(${pulse})`;sp.style.transformOrigin='left center'});
+ $('#flash').style.opacity=fl*.9;
+ $('#bpm').textContent=bpm?Math.round(bpm+Math.sin(t*1.7)*2):'--';
+ // paw draws itself then fills coral
+ const pk=cl((hp-.74)/.12),fk=cl((hp-.85)/.08);PW.forEach((e,i)=>{const kk=cl(pk*1.25-i*.06);e.style.strokeDashoffset=e._l*(1-kk);e.style.fill=`rgba(255,122,89,${(fk*.95).toFixed(3)})`});
+ paw.style.transformOrigin='center';const pb=fk>0&&fk<1?1+.05*Math.sin(fk*Math.PI):1;paw.style.transform=`scale(${pb})`;paw.style.transformBox='fill-box';
+ const sk=cl((hp-.86)/.08);$('.words .sub').style.opacity=sk;$('.words .sub').style.transform=`translateY(${(1-eo(sk))*20}px)`;$('.ctas').style.opacity=cl((hp-.9)/.06);$('.ctas').style.transform=`translateY(${(1-eo(cl((hp-.9)/.06)))*20}px)`;
+ $('.hint').style.opacity=cl(1-hp*8);
+ $('#beats').textContent=Math.round(18000+hp*23286+ (hp>0?Math.floor(t*1.6)%3:0)).toLocaleString('en-GB');
+ $$('#trail span').forEach((s,i,a)=>{const k=cl((hp*1.15-i/a.length)*a.length/2);s.style.opacity=k*(.85-(hp>.95?(hp-.95)*10:0))})}
+// ---------- ticker ----------
+const TK=['Vaccinations','Dental care','Neutering','Digital X-ray','Microchipping','Nurse clinics','Puppy parties','24/7 emergency line'];$('#tk').innerHTML=Array(4).fill(TK.map(s=>`<span>${s}</span><i>✦</i>`).join('')).join('');
+// ---------- plans ----------
+const PL=[[14.5,['Annual vaccination and health check','Six-monthly nurse check','Flea, tick and worm treatment','10% off food and neutering','Free nail clips, forever'],186],[11.75,['Annual vaccination and health check','Six-monthly nurse check','Flea and worm treatment','10% off dental work','Quiet-room appointments'],142],[8.9,['Myxomatosis and RVHD vaccines','Teeth and weight check every 6 months','Fly-strike prevention in summer','10% off neutering','Diet advice from our nurses'],98]];
+let ptab=-1,ptarget=14.5,pshow=14.5,userP=false,incT=0;
+function showP(i){if(i===ptab)return;ptab=i;$$('#ptabs button').forEach((b,j)=>b.classList.toggle('on',j===i));$$('.pframe img').forEach((m,j)=>m.classList.toggle('on',j===i));ptarget=PL[i][0];
+ $('#inc').innerHTML=PL[i][1].map(s=>`<li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13"/><path d="M7 13.5l4 4 8-9"/></svg>${s}</li>`).join('');incT=performance.now();$('#sv').textContent=`You save £${PL[i][2]} a year`;$('#svb').style.transition='none';$('#svb').style.width='0';requestAnimationFrame(()=>{$('#svb').style.transition='width 1.4s cubic-bezier(.2,.8,.2,1)';$('#svb').style.width=(PL[i][2]/2)+'%'})}
+$$('#ptabs button').forEach((b,i)=>b.onclick=()=>{userP=true;showP(i)});showP(0);
+// ---------- booking ----------
+const DAYS=[['Mon',8],['Tue',9],['Wed',10],['Thu',11],['Fri',12],['Sat',13],['Sun',14]];$('#days').innerHTML=DAYS.map(([d,n])=>`<button><small>${d}</small><b>${n}</b></button>`).join('');
+const TIMES=['08:40','09:10','09:50','10:30','11:20','12:00','14:00','15:40','16:20','17:10'],TAKEN=[1,5,7];$('#times').innerHTML=TIMES.map((s,i)=>`<button ${TAKEN.includes(i)?'disabled':''}>${s}</button>`).join('');
+const sel={pet:0,why:1,day:1,time:3};function pick(g,i){$$(`#${g} button`).forEach((b,j)=>b.classList.toggle('on',j===i))}
+['pet','why','days','times'].forEach(g=>$$(`#${g} button`).forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;userB=true;pick(g,i);if(g==='days'||g==='times'){$('#tw').textContent=`${$('#days .on small')?.textContent||'Tue'} ${$('#days .on b')?.textContent||9} Dec · ${$('#times .on')?.textContent||'10:30'}`}const pn=['Biscuit','Mabel','Clover','Your pet'][$$('#pet button').findIndex(x=>x.classList.contains('on'))]||'Biscuit',wn=['vaccination','check-up','appointment','nurse clinic'][$$('#why button').findIndex(x=>x.classList.contains('on'))]||'check-up';$('#tn').textContent=`${pn}'s ${wn}`;stampT=performance.now();$('#ticket').classList.add('on')}));
+let bkT=null,userB=false,stampT=null;
+// ---------- emergency ----------
+const SY=[['Off their food for more than a day',1],['Sick more than twice today',2],['Breathing fast, noisy or with effort',3],['Ate chocolate, grapes, lilies or a sock',3],['Collapsed or can\'t stand up',5]];
+$('#sym').innerHTML=SY.map(([s])=>`<button><i></i>${s}</button>`).join('');let userE=false,erT=null;$$('#sym button').forEach(b=>b.onclick=()=>{userE=true;b.classList.toggle('on')});let ang=-90;
+// ---------- journey ----------
+const MS=[['8 weeks','First jab & microchip','First vaccination, microchip and a cuddle with a nurse.'],['12 weeks','Second jab','Fully protected a week later: time for walks.'],['16 weeks','Puppy party','Meet other puppies and our nurses on a Thursday night.'],['6 months','Neutering chat','We talk through timing for your breed.'],['12 months','First birthday check','Booster, weigh-in and a birthday biscuit.']];
+$('#jt').insertAdjacentHTML('beforeend',MS.map(([a,b,c],i)=>`<div class="ms" style="left:${i*23}%"><div class="dot"></div><div><span class="m">${a}</span><h4>${b}</h4><p>${c}</p></div></div>`).join(''));
+// ---------- team ----------
+const TM=[['media/lab.jpg','Dr Rosa Ellis','Clinical director','BVSc MRCVS. Soft tissue surgery and the practice\'s cruciate repairs.','Rosa\'s dog, Pickle'],['media/frenchie.jpg','Dr Tom Haigh','Vet · cats & dentistry','BVM&S MRCVS. Runs the cat-friendly clinic and every dental list.','Tom\'s dog, Waffle'],['media/cateyes.jpg','Dr Priya Nair','Vet · rabbits & exotics','BVetMed MRCVS. Rabbits, guinea pigs and the odd tortoise.','Priya\'s cat, Moth'],['media/shihtzu.jpg','Sam Booth','Head nurse','RVN. Runs nurse clinics, puppy parties and the weight club.','Sam\'s dog, Dumpling']];
+$('#tm').innerHTML=TM.map(([im,n,r,p,pet])=>`<div class="card rv"><div class="in"><div class="f"><img src="${im}" alt="${pet}"><span>${pet}</span></div><div class="b"><h4>${n}</h4><span class="m">${r}</span><p>${p}</p></div></div></div>`).join('');
+// ---------- reviews ----------
+const RW=[['Pickle was walking properly six weeks after her op. Rosa rang us every evening that first week.','Hannah, Burley'],['They squeezed Moth in at 6.55pm on a Friday. Nobody made us feel silly.','Gareth, Ilkley'],['The cat waiting room is genius. First vet visit without a growl.','Louise, Addingham'],['Booked online at midnight after a worrying evening, seen at 8.40 the next morning.','Joe, Ben Rhydding'],['Clover the rabbit actually likes Priya. That is not a small thing.','Amira, Menston'],['Health plan pays for itself and the nurse checks catch things early.','Pete, Otley']];
+const star=`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="#ffc857"/></svg>`;
+const rc=r=>`<div class="rv-c"><div class="st">${star.repeat(5)}</div><p>"${r[0]}"</p><span class="m">${r[1]}</span></div>`;$('#mq1').innerHTML=[...RW,...RW].map(rc).join('');$('#mq2').innerHTML=[...RW.slice(3),...RW,...RW.slice(0,3)].map(rc).join('');$('#mq2').style.marginTop='18px';
+// ---------- faq ----------
+const FQ=[['Do I need to be registered to book?','No. New clients can book online straight away; we\'ll set up your pet\'s record when you arrive.'],['What happens if my pet is ill at night?','Ring 01943 608 214. A Pennyfield vet answers 24 hours a day and will meet you at the practice if your pet needs to be seen.'],['Can I spread the cost of treatment?','Our health plans spread routine care monthly, and we can arrange payment plans for bigger treatment.'],['Do you see rabbits and small pets?','Yes. Dr Priya Nair has a special interest in rabbits, guinea pigs and exotics.'],['Is there parking?','Free parking for clients behind the practice, with a ramp to the door.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+// ---------- map ----------
+$('#map').innerHTML=`<rect width="520" height="600" fill="#eef3e9"/><path d="M0 0 H520 V150 C420 190 300 120 180 160 S40 140 0 170Z" fill="#dce9d6"/>
+<path id="river" d="M-20 470 C90 430 160 520 270 480 S440 420 540 450" fill="none" stroke="#9cc9d6" stroke-width="34" stroke-linecap="round"/>
+<g stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-20 300 C140 290 300 320 540 300"/><path d="M150 620 C160 500 170 400 190 0"/><path d="M380 620 C370 470 350 360 330 300"/></g>
+<path id="route" d="M80 300 C140 296 170 300 186 300 C188 260 190 230 192 205" fill="none" stroke="#ff7a59" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g font-family="RMono" font-size="12" fill="#66706b" letter-spacing="1.5"><text x="22" y="285">THE GROVE</text><text x="200" y="120" transform="rotate(-86 200 120)">BROOK STREET</text><text x="300" y="520">RIVER WHARFE</text><text x="360" y="590">TO OTLEY</text></g>
+<g fill="#cfdcc8"><rect x="210" y="190" width="70" height="60" rx="8"/><rect x="40" y="200" width="90" height="70" rx="8"/><rect x="220" y="330" width="100" height="80" rx="8"/><rect x="40" y="330" width="80" height="60" rx="8"/></g>
+<text x="232" y="225" font-family="RMono" font-size="11" fill="#66706b">PARKING</text>
+<g id="pin" transform="translate(192 196)"><circle id="pr" r="18" fill="none" stroke="#ff7a59" stroke-width="3"/><path d="M0 0 C-16 -18 -20 -30 -20 -40 A20 20 0 0 1 20 -40 C20 -30 16 -18 0 0Z" fill="#14403c"/><circle cy="-40" r="8" fill="#ffc857"/></g>
+<g id="walker"><circle r="11" fill="#ff7a59"/><circle r="4" fill="#fff"/></g>`;
+// ---------- loop ----------
+const RV=$$('.rv');RV.forEach(e=>e._t=null);const CN=$$('[data-n]');const heroEl=$('#hero');
+const ICS=$$('.tile svg.ic *');const route=document.getElementById('route');let t0=null;
+function inview(el,f=.75){const r=el.getBoundingClientRect();return r.top<innerHeight*f&&r.bottom>0}
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000,vh=innerHeight,sy=scrollY;
+ hero(now,cl(sy/(heroEl.offsetHeight-vh)));
+ RV.forEach(e=>{const r=e.getBoundingClientRect();if(e._t===null&&r.top<vh*.9&&r.bottom>0)e._t=now;const k=e._t===null?0:eo((now-e._t)/900);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*50}px)`});
+ CN.forEach(c=>{const r=c.getBoundingClientRect();if(!c._t&&r.top<vh*.85)c._t=now;if(c._t){const k=eo((now-c._t)/1600),v=Math.round(+c.dataset.n*k);c.textContent=c.dataset.raw?v:v.toLocaleString('en-GB')}});
+ // ticker
+ $('#tk').style.transform=`translateX(${-(t*70)%($('#tk').scrollWidth/4)}px)`;
+ // badge spin
+ $('#badge svg').style.transform=`rotate(${t*20}deg)`;
+ // bento icons draw when in view
+ $$('.tile').forEach(ti=>{if(!ti._t&&inview(ti,.85))ti._t=now;if(ti._t)ti.querySelectorAll('svg.ic *').forEach(p=>p.style.strokeDashoffset=240*(1-eo((now-ti._t-300)/1400)))});
+ // plans: auto-advance through the tabs while in view, price rolls
+ const pls=$('#plans').getBoundingClientRect();if(!userP&&pls.top<vh*.5&&pls.bottom>vh*.5){showP(Math.min(2,Math.floor(cl((vh*.5-pls.top)/(pls.height*.9))*3)))}
+ pshow+=(ptarget-pshow)*.12;$('#pr').textContent='£'+pshow.toFixed(2);
+ $$('#inc li').forEach((li,i)=>{li.classList.toggle('on',now-incT>200+i*140)});
+ // booking demo plays itself when it comes into view
+ if(bkT===null&&inview($('#book .panel'),.7))bkT=now;
+ if(bkT!==null&&!userB){const a=(now-bkT)/1000;pick('pet',a>.5?0:-1);pick('why',a>1.1?1:-1);pick('days',a>1.7?1:-1);pick('times',a>2.6?3:-1);$('#ticket').classList.toggle('on',a>3.1);if(a>3.6&&!stampT)stampT=now}
+ $$('#times button').forEach((b,i)=>{if(bkT!==null&&(now-bkT)/1000>1.8+i*.06)b.classList.add('in')});
+ const st=$('#stamp');if(stampT){const k=(now-stampT)/450;st.style.opacity=cl(k*2);st.style.transform=`rotate(-14deg) scale(${k<1?3-2*back(k):1})`}
+ // emergency demo
+ if(erT===null&&inview($('#sym'),.7))erT=now;const SB=$$('#sym button');if(erT!==null&&!userE){const a=(now-erT)/1000;SB.forEach((b,i)=>b.classList.toggle('on',(i===1&&a>.8)||(i===3&&a>2.2)))}
+ const score=SB.reduce((s,b,i)=>s+(b.classList.contains('on')?SY[i][1]:0),0),target=-90+Math.min(180,score*28);ang+=(target-ang)*.08;$('#needle').setAttribute('transform',`rotate(${ang+Math.sin(t*9)*(score?1.2:.4)} 220 220)`);
+ const lvl=score>=5?2:score>=2?1:0;if($('#verdict')._l!==lvl){$('#verdict')._l=lvl;$('#verdict').textContent=['Probably fine','Ring us today','Call a vet now'][lvl];$('#verdict').style.color=['#7dffd6','#ffc857','#ff9f85'][lvl];$('#vsub').textContent=['Keep an eye on them and book a routine check-up.','Call reception and we will find a slot this afternoon.','Our 24/7 line is answered by a vet. Head over: we will be ready.'][lvl]}
+ // journey: scroll fills the line and walks the paw along
+ const jt=$('#jt').getBoundingClientRect(),mob=innerWidth<900,jp=cl((vh*.75-jt.top)/(jt.height+vh*.25));
+ if(mob){$('#jfill').style.height=(jp*100)+'%';$('#jdog').style.top=(jp*jt.height)+'px'}else{$('#jfill').style.width=(jp*96)+'%';$('#jdog').style.left=(jp*96)+'%';$('#jdog').style.transform=`translateY(${-Math.abs(Math.sin(jp*40))*10}px) rotate(${Math.sin(jp*40)*8}deg)`}
+ $$('.ms').forEach((m,i)=>m.classList.toggle('on',jp>i*.23+.02));
+ // team cards flip one by one as they arrive
+ $$('.card').forEach((c,i)=>{if(!c._t&&inview(c,.7))c._t=now;if(c._t){const a=(now-c._t)/1000-i*.25;c.classList.toggle('flip',a>1.2&&a<3.4)}});
+ // film words rise
+ const fh=$('#film').getBoundingClientRect(),fp=cl((vh-fh.top)/(vh*.8));$$('#fh span').forEach((s,i)=>{const k=eo(fp*2-i*.15);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*60}px)`});
+ // reviews marquee
+ $('#mq1').style.transform=`translateX(${-(t*40)%(398*6)}px)`;$('#mq2').style.transform=`translateX(${-398*6+(t*34)%(398*6)}px)`;
+ // parallax
+ $$('img.px').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;im.style.transform=`translateY(${((r.top+r.height/2-vh/2)/vh*-8-6).toFixed(2)}%)`});
+ // map: pulsing pin + a dot walking the route
+ const pk=(t%1.6)/1.6,pr=document.getElementById('pr');pr.setAttribute('r',18+pk*36);pr.setAttribute('opacity',1-pk);
+ const RL=route.getTotalLength(),q=route.getPointAtLength((t*40)%RL);document.getElementById('walker').setAttribute('transform',`translate(${q.x} ${q.y})`);route.style.strokeDashoffset=-t*20;
+ const fr=$('#huge').getBoundingClientRect();$('#huge').style.transform=`translateX(${Math.max(0,fr.top-vh*.4)*.25}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

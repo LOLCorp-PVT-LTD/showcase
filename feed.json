@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-06T10:20:00Z",
+ "updated": "2026-12-07T10:23:44Z",
  "items": [
+  {
+   "slug": "pennyfield",
+   "title": "Pennyfield Vets",
+   "kind": "Vets · Website",
+   "blurb": "A vet practice website where scrolling draws a heartbeat across the screen until it curls into a paw print, with online booking and an emergency checker.",
+   "url": "https://showcase.lolcorp.co.uk/pennyfield/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/pennyfield.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/pennyfield.jpg"
+  },
   {
    "slug": "holloway",
    "title": "Holloway &amp; Daughter",
