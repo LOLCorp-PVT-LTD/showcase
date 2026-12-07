@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:23:44Z",
+ "updated": "2026-12-07T14:49:26Z",
  "items": [
   {
    "slug": "pennyfield",
@@ -8,7 +8,8 @@
    "blurb": "A vet practice website where scrolling draws a heartbeat across the screen until it curls into a paw print, with online booking and an emergency checker.",
    "url": "https://showcase.lolcorp.co.uk/pennyfield/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/pennyfield.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/pennyfield.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/pennyfield.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/pennyfield.jpg"
   },
   {
    "slug": "holloway",
@@ -17,7 +18,8 @@
    "blurb": "A joinery website where a hand plane carves the homepage as you scroll, the shaving curling off and dropping to the floor.",
    "url": "https://showcase.lolcorp.co.uk/holloway/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/holloway.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/holloway.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/holloway.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/holloway.jpg"
   },
   {
    "slug": "curdlane",
@@ -26,7 +28,8 @@
    "blurb": "An online cheese shop where a cheese wire slices the homepage into wedges as you scroll, with a Christmas board builder.",
    "url": "https://showcase.lolcorp.co.uk/curdlane/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/curdlane.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/curdlane.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/curdlane.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/curdlane.jpg"
   },
   {
    "slug": "grimshaw",
@@ -35,7 +38,8 @@
    "blurb": "A ghost walk website where scrolling walks the tour: a lantern climbs from the harbour to the abbey, lighting Whitby as it goes.",
    "url": "https://showcase.lolcorp.co.uk/grimshaw/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/grimshaw.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/grimshaw.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/grimshaw.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/grimshaw.jpg"
   },
   {
    "slug": "cornerclub",
@@ -44,7 +48,8 @@
    "blurb": "A boxing gym website where every scroll throws a punch combo at a real swinging heavy bag, with a live timetable and a round timer.",
    "url": "https://showcase.lolcorp.co.uk/cornerclub/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/cornerclub.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/cornerclub.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/cornerclub.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/cornerclub.jpg"
   },
   {
    "slug": "fellrescue",
@@ -53,7 +58,8 @@
    "blurb": "A mountain rescue charity website where scrolling lowers a stretcher down a crag at dusk on a real simulated rope, swaying in the wind.",
    "url": "https://showcase.lolcorp.co.uk/fellrescue/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/fellrescue.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/fellrescue.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/fellrescue.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/fellrescue.jpg"
   },
   {
    "slug": "ashlar",
@@ -62,7 +68,8 @@
    "blurb": "An architecture studio website where sheets of tracing paper flutter onto the desk and draw themselves, until the finished model shows through.",
    "url": "https://showcase.lolcorp.co.uk/ashlar/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/ashlar.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/ashlar.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/ashlar.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/ashlar.jpg"
   },
   {
    "slug": "plink",
@@ -71,7 +78,8 @@
    "blurb": "A launch site where a cleaning tablet drops into a glass bottle, fizzes into spray as you scroll, then the trigger screws on and sprays.",
    "url": "https://showcase.lolcorp.co.uk/plink/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/plink.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/plink.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/plink.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/plink.jpg"
   },
   {
    "slug": "brigade",
@@ -80,7 +88,8 @@
    "blurb": "A rota app for independent restaurants: scroll and next week's shifts drop into the grid with gravity, a clash fixes itself and the week is sent to staff phones.",
    "url": "https://showcase.lolcorp.co.uk/brigade/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/brigade.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/brigade.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/brigade.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/brigade.jpg"
   },
   {
    "slug": "clackworks",
@@ -89,7 +98,8 @@
    "blurb": "A keyboard maker's website where the hero keyboard types the headline as you scroll, then pulls a keycap off and explodes the switch.",
    "url": "https://showcase.lolcorp.co.uk/clackworks/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/clackworks.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/clackworks.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/clackworks.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/clackworks.jpg"
   },
   {
    "slug": "reeve",
@@ -98,7 +108,8 @@
    "blurb": "A law firm website whose hero is a contract on the desk: scroll and a red pen highlights, strikes and annotates the bad clauses before the page is stamped.",
    "url": "https://showcase.lolcorp.co.uk/reeve/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/reeve.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/reeve.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/reeve.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/reeve.jpg"
   },
   {
    "slug": "tripwire",
@@ -107,7 +118,8 @@
    "blurb": "A fraud-detection web app whose homepage is a live payment network: scroll and a mule ring pulls together, flags red and freezes before the money leaves.",
    "url": "https://showcase.lolcorp.co.uk/tripwire/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/tripwire.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/tripwire.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/tripwire.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/tripwire.jpg"
   },
   {
    "slug": "lockhart",
@@ -116,7 +128,8 @@
    "blurb": "An escape room website that starts locked: scroll and a brass padlock's number wheels click onto the code until the shackle springs open.",
    "url": "https://showcase.lolcorp.co.uk/lockhart/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/lockhart.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/lockhart.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/lockhart.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/lockhart.jpg"
   },
   {
    "slug": "belfry",
@@ -125,7 +138,8 @@
    "blurb": "A community site for church bell ringers where scrolling pulls the ropes: six bells swing full circle and the method rings out row by row.",
    "url": "https://showcase.lolcorp.co.uk/belfry/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/belfry.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/belfry.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/belfry.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/belfry.jpg"
   },
   {
    "slug": "grafter",
@@ -134,7 +148,8 @@
    "blurb": "A jobs app for UK tradespeople where skills are liquid: when a job lands, the matching trades flow into it and merge.",
    "url": "https://showcase.lolcorp.co.uk/grafter/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/grafter.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/grafter.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/grafter.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/grafter.jpg"
   },
   {
    "slug": "lidolist",
@@ -143,7 +158,8 @@
    "blurb": "A directory of Britain's open-air pools whose hero is the pool itself: the name painted on the tiles wobbles under real wave physics, and scrolling swims a length.",
    "url": "https://showcase.lolcorp.co.uk/lidolist/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/lidolist.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/lidolist.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/lidolist.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/lidolist.jpg"
   },
   {
    "slug": "saltings",
@@ -152,7 +168,8 @@
    "blurb": "A Friday letter from the Norfolk salt marshes where scrolling turns the pages of a field notebook, with real geese flying in the taped-in photos.",
    "url": "https://showcase.lolcorp.co.uk/saltings/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/saltings.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/saltings.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/saltings.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/saltings.jpg"
   },
   {
    "slug": "tillwind",
@@ -161,7 +178,8 @@
    "blurb": "A community wind share offer where real turbine footage follows a storm day: blades speed up with the wind, then feather and park at 25 m/s.",
    "url": "https://showcase.lolcorp.co.uk/tillwind/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/tillwind.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/tillwind.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/tillwind.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/tillwind.jpg"
   },
   {
    "slug": "quoin",
@@ -170,7 +188,8 @@
    "blurb": "A letterpress shop where scrolling runs a print job: type drops, a roller inks it, the press comes down and out comes the poster.",
    "url": "https://showcase.lolcorp.co.uk/quoin/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/quoin.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/quoin.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/quoin.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/quoin.jpg"
   },
   {
    "slug": "millbrook",
@@ -179,7 +198,8 @@
    "blurb": "A village dentist where the practice sign swings in the breeze and a check-up plays out minute by minute as you scroll.",
    "url": "https://showcase.lolcorp.co.uk/millbrook/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/millbrook.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/millbrook.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/millbrook.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/millbrook.jpg"
   },
   {
    "slug": "longpound",
@@ -188,7 +208,8 @@
    "blurb": "A narrowboat hire site where scrolling works a canal lock: the gates close, the water rises and the boat lifts 2.4 m.",
    "url": "https://showcase.lolcorp.co.uk/longpound/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/longpound.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/longpound.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/longpound.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/longpound.jpg"
   },
   {
    "slug": "cloudline",
@@ -197,7 +218,8 @@
    "blurb": "A cliff house above the clouds where the year turns as you scroll: each season blooms out from the middle of the photo.",
    "url": "https://showcase.lolcorp.co.uk/cloudline/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/cloudline.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/cloudline.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/cloudline.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/cloudline.jpg"
   },
   {
    "slug": "tapehouse",
@@ -206,7 +228,8 @@
    "blurb": "A podcast editor where you delete words from the transcript and the tape is cut and spliced to match.",
    "url": "https://showcase.lolcorp.co.uk/tapehouse/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/tapehouse.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/tapehouse.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/tapehouse.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/tapehouse.jpg"
   },
   {
    "slug": "sillage",
@@ -215,7 +238,8 @@
    "blurb": "A perfume shop that bottles English weather: colour blooms into the footage like ink, and the notes evaporate as you scroll.",
    "url": "https://showcase.lolcorp.co.uk/sillage/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/sillage.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/sillage.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/sillage.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/sillage.jpg"
   },
   {
    "slug": "stillwater",
@@ -224,7 +248,8 @@
    "blurb": "A meditation app dealt like a hand of cards, where every out-breath ripples across the lake.",
    "url": "https://showcase.lolcorp.co.uk/stillwater/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/stillwater.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/stillwater.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/stillwater.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/stillwater.jpg"
   },
   {
    "slug": "slipway",
@@ -233,7 +258,8 @@
    "blurb": "A lesson you scrub with a pottery wheel that has real weight, and glaze tiles you dip.",
    "url": "https://showcase.lolcorp.co.uk/slipway/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/slipway.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/slipway.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/slipway.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/slipway.jpg"
   },
   {
    "slug": "hollinsbarn",
@@ -242,7 +268,8 @@
    "blurb": "A wedding barn that books like a flight: free Saturdays clatter in on a split-flap board.",
    "url": "https://showcase.lolcorp.co.uk/hollinsbarn/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/hollinsbarn.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/hollinsbarn.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/hollinsbarn.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/hollinsbarn.jpg"
   },
   {
    "slug": "rennick",
@@ -251,7 +278,8 @@
    "blurb": "A portfolio that is one big contact sheet: scroll and the camera flies to the circled frames.",
    "url": "https://showcase.lolcorp.co.uk/rennick/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/rennick.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/rennick.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/rennick.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/rennick.jpg"
   },
   {
    "slug": "wildacre",
@@ -260,7 +288,8 @@
    "blurb": "A magazine you scroll sideways, and an app that shows what crossed your acre at 2 am.",
    "url": "https://showcase.lolcorp.co.uk/wildacre/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/wildacre.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/wildacre.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/wildacre.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/wildacre.jpg"
   },
   {
    "slug": "brookwatch",
@@ -269,7 +298,8 @@
    "blurb": "One storm night: watch the river rise, draw the streets at risk, warn 3,412 people.",
    "url": "https://showcase.lolcorp.co.uk/brookwatch/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/brookwatch.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/brookwatch.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/brookwatch.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/brookwatch.jpg"
   },
   {
    "slug": "hallowfell",
@@ -278,7 +308,8 @@
    "blurb": "One night from sunset to the aurora, with a real star chart that turns as you scroll.",
    "url": "https://showcase.lolcorp.co.uk/hallowfell/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/hallowfell.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/hallowfell.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/hallowfell.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/hallowfell.jpg"
   },
   {
    "slug": "fiddlehead",
@@ -287,7 +318,8 @@
    "blurb": "A real fern unfurls as you scroll, then the app matches plants to your light.",
    "url": "https://showcase.lolcorp.co.uk/fiddlehead/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/fiddlehead.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/fiddlehead.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/fiddlehead.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/fiddlehead.jpg"
   },
   {
    "slug": "bramble",
@@ -296,7 +328,8 @@
    "blurb": "A dog's whole surgery day, from check-in to \"he's wagging!\", on one screen.",
    "url": "https://showcase.lolcorp.co.uk/bramble/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/bramble.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/bramble.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/bramble.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/bramble.jpg"
   },
   {
    "slug": "ironvale",
@@ -305,7 +338,8 @@
    "blurb": "Iron forged across the screen as you scroll, glowing white-hot then cooling to black.",
    "url": "https://showcase.lolcorp.co.uk/ironvale/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/ironvale.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/ironvale.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/ironvale.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/ironvale.jpg"
   },
   {
    "slug": "cimalta",
@@ -314,7 +348,8 @@
    "blurb": "Book every hut on a Dolomites high route in one tap, then beat the storm to the last one.",
    "url": "https://showcase.lolcorp.co.uk/cimalta/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/cimalta.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/cimalta.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/cimalta.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/cimalta.jpg"
   },
   {
    "slug": "pitchside",
@@ -323,7 +358,8 @@
    "blurb": "Live match intelligence: a goal broken down, pass by pass.",
    "url": "https://showcase.lolcorp.co.uk/pitchside/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/pitchside.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/pitchside.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/pitchside.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/pitchside.jpg"
   },
   {
    "slug": "halden",
@@ -332,7 +368,8 @@
    "blurb": "Walk from the cliff edge into the bedroom, all driven by your scroll.",
    "url": "https://showcase.lolcorp.co.uk/halden/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/halden.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/halden.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/halden.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/halden.jpg"
   },
   {
    "slug": "levain",
@@ -341,7 +378,8 @@
    "blurb": "Reserve a warm loaf, then watch it bake live on the oven cam.",
    "url": "https://showcase.lolcorp.co.uk/levain/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/levain.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/levain.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/levain.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/levain.jpg"
   },
   {
    "slug": "haulwise",
@@ -350,7 +388,8 @@
    "blurb": "A live control room for a UK freight fleet, plus the driver app in the cab.",
    "url": "https://showcase.lolcorp.co.uk/haulwise/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/haulwise.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/haulwise.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/haulwise.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/haulwise.jpg"
   },
   {
    "slug": "abyssal",
@@ -359,7 +398,8 @@
    "blurb": "An 11 km dive into the ocean, guided by a hand-animated jellyfish.",
    "url": "https://showcase.lolcorp.co.uk/abyssal/",
    "reel": "https://showcase.lolcorp.co.uk/reels/light/abyssal.mp4",
-   "poster": "https://showcase.lolcorp.co.uk/img/abyssal.jpg"
+   "poster": "https://showcase.lolcorp.co.uk/img/abyssal.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/abyssal.jpg"
   }
  ]
 }
