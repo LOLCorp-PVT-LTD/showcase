@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clutch &amp; Co. · Driving School, Leeds</title>
+<meta name="description" content="Manual and automatic driving lessons across north Leeds. 78% first-time pass rate, live availability and online booking.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:Bowl;src:url(assets/fonts/bowlby-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Sofia;font-weight:400;src:url(assets/fonts/sofia-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Sofia;font-weight:600;src:url(assets/fonts/sofia-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Sofia;font-weight:800;src:url(assets/fonts/sofia-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:CMono;font-weight:400;src:url(assets/fonts/chivo-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:CMono;font-weight:600;src:url(assets/fonts/chivo-mono-latin-600-normal.woff2) format("woff2")}
+:root{--tar:#1b1e21;--tar2:#272b2f;--paint:#f6f3ec;--red:#e2231a;--yel:#ffd23f;--blue:#1d5fbf;--grass:#3f7d4e;--mute:#8b9096;--ink:#15171a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paint);color:var(--ink);font:400 18px/1.55 Sofia,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+.b{font-family:Bowl,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
+.m{font-family:CMono,monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+h2.b{font-size:clamp(42px,5.4vw,82px)}h2 em{font-style:normal;color:var(--red)}
+.tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--red)}.tag:before{content:"L";display:grid;place-items:center;width:24px;height:24px;background:#fff;border:2px solid var(--red);border-radius:4px;font:400 14px Bowl;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yel);color:var(--ink);font:800 16px Sofia;padding:16px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;position:relative;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.red{background:var(--red);color:#fff}.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff70}
+section{position:relative;overflow-x:clip}
+.dash{height:10px;background:repeating-linear-gradient(90deg,var(--yel) 0 60px,transparent 60px 100px)}
+/* nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:26px;padding:14px 32px;color:#fff;transition:background .3s}
+#nav.s{background:#1b1e21ee;backdrop-filter:blur(8px)}
+#nav .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px Bowl;margin-right:auto}#nav .lg img{width:36px}
+#nav a.l{text-decoration:none;font-weight:600;font-size:15px;opacity:.85}#nav .btn{padding:11px 18px;font-size:15px}
+/* hero */
+#hero{height:460vh;background:var(--tar)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#24282c}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 70% at 50% 50%,#0000 40%,#0b0d0fcc)}
+.hl{position:absolute;left:5vw;top:15vh;color:#fff;z-index:3;pointer-events:none}
+.hl h1{font:400 clamp(56px,7.4vw,118px)/.9 Bowl;text-transform:uppercase;letter-spacing:-.01em}
+.hl h1 span{display:block;opacity:0;transform:translateX(-40px)}.hl h1 span:nth-child(2){color:var(--yel)}.hl h1 span:nth-child(3){color:#fff;-webkit-text-stroke:0}
+.hl h1 span.pass{color:var(--red);text-shadow:0 0 0 #000}
+.hl .sub{max-width:440px;font-size:20px;margin-top:20px;color:#d8dbde;opacity:0}.hl .ctas{display:flex;gap:12px;margin-top:24px;opacity:0;pointer-events:auto}
+.card{position:absolute;right:4vw;top:15vh;width:310px;z-index:3;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 30px 60px #0007;transform:rotate(2deg)}
+.card .m{color:var(--mute);font-size:11px}.card h4{font:400 22px Bowl;text-transform:uppercase;margin:6px 0 12px}
+.card ul{list-style:none;display:grid;gap:8px}.card li{display:flex;align-items:center;gap:10px;font-weight:600;color:#9aa0a6;transition:color .3s}
+.card li i{width:22px;height:22px;border-radius:6px;border:2px solid #d5d9dd;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff;transition:all .3s cubic-bezier(.2,.9,.3,1.5)}
+.card li.on{color:var(--ink)}.card li.on i{background:#16a34a;border-color:#16a34a;transform:scale(1.15)}
+.card .ft{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed #e3e6e9;margin-top:14px;padding-top:12px}.card .ft b{font:400 34px Bowl}
+.stampP{position:absolute;right:16px;bottom:56px;border:5px solid #16a34a;color:#16a34a;font:400 34px Bowl;padding:2px 12px;border-radius:10px;transform:rotate(-14deg) scale(3);opacity:0}
+.dist{position:absolute;left:5vw;bottom:5vh;color:#fff;z-index:3}.dist b{display:block;font:400 44px Bowl}
+.ind{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;gap:18px;z-index:3}
+.ind i{width:34px;height:34px;background:#ffffff18;border-radius:8px;display:grid;place-items:center;color:#ffffff40;font-style:normal;font-size:20px;transition:background .1s,color .1s}
+.ind i.on{background:#ffb020;color:#1b1e21;box-shadow:0 0 30px #ffb020}
+/* ticker */
+.tick{background:var(--yel);overflow:hidden;white-space:nowrap;padding:14px 0;font:400 26px Bowl;text-transform:uppercase}.tick div{display:inline-block}.tick span{margin:0 24px}.tick i{font-style:normal;color:var(--red)}
+/* stats */
+#stats{padding:130px 0 110px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.st p.l{font-size:21px;color:#3b4046;margin-top:22px}
+.dial{position:relative;background:var(--tar);border-radius:28px;padding:34px;color:#fff}
+.dial svg{width:100%}.dial .rd{position:absolute;left:0;right:0;top:56%;text-align:center}.dial .rd b{font:400 86px Bowl;color:var(--yel)}.dial .rd span{display:block;color:#c3c8cd}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}.nums div{border-top:4px solid var(--ink);padding-top:12px}.nums b{display:block;font:400 44px Bowl}.nums small{font-weight:600;color:var(--mute);font-size:14px}
+/* prices */
+#prices{background:var(--tar);color:#fff;padding:120px 0}
+#prices h2 em{color:var(--yel)}
+.sw{display:inline-flex;background:#ffffff14;border-radius:12px;padding:5px;margin-top:30px}
+.sw button{border:0;background:none;padding:12px 24px;border-radius:9px;font-weight:800;cursor:pointer;color:#fff;transition:background .3s,color .3s}.sw button.on{background:var(--yel);color:var(--ink)}
+.pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.pk{background:var(--tar2);border-radius:22px;padding:30px;position:relative;overflow:hidden;transition:transform .35s}
+.pk:hover{transform:translateY(-8px)}.pk.hot{background:var(--paint);color:var(--ink)}
+.pk h3{font:400 28px Bowl;text-transform:uppercase}.pk .pr{font:400 64px Bowl;margin:18px 0 4px}.pk .pr small{font:600 16px Sofia;color:var(--mute)}
+.pk ul{list-style:none;margin-top:16px;display:grid;gap:8px;font-size:16px}.pk li:before{content:"→ ";color:var(--yel);font-weight:800}.pk.hot li:before{color:var(--red)}
+.pk .flag{position:absolute;right:-38px;top:22px;transform:rotate(38deg);background:var(--red);color:#fff;font:600 11px CMono;padding:6px 44px;letter-spacing:.1em}
+/* booking */
+#book{padding:130px 0}
+.bk{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;margin-top:40px;align-items:start}
+.cal{background:#fff;border-radius:24px;padding:28px;box-shadow:0 2px 0 #0000000d}
+.inst{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.inst button{display:flex;align-items:center;gap:10px;border:2px solid #e4e1d9;background:#fff;border-radius:12px;padding:8px 14px 8px 8px;font-weight:800;cursor:pointer;transition:all .25s}
+.inst button i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;color:#fff;font:400 14px Bowl}
+.inst button.on{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:60px repeat(5,minmax(0,1fr));gap:6px}
+.grid .h{font:600 12px CMono;color:var(--mute);text-align:center;padding:6px 0}.grid .t{font:600 12px CMono;color:var(--mute);padding-top:10px}
+.slot{height:42px;border-radius:9px;background:#f1eee7;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.2,.9,.3,1.5),background .3s,opacity .3s;font:600 12px CMono;color:#0000}
+.slot.free{background:#dcf3e3;color:#16a34a}.slot.free:hover{transform:scale(1.06)}.slot.pick{background:var(--yel);color:var(--ink);transform:scale(1.1)}
+.slot.hid{opacity:0;transform:scale(.5)}
+.conf{background:var(--red);color:#fff;border-radius:24px;padding:28px;position:relative;transform:translateX(30px) rotate(3deg);opacity:.25;transition:all .7s cubic-bezier(.2,.9,.3,1.3)}
+.conf.on{transform:none;opacity:1}
+.conf h4{font:400 30px Bowl;text-transform:uppercase;margin:8px 0 16px}.conf dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px}.conf dt{font:600 11px CMono;opacity:.7;padding-top:4px}
+.conf .plate{position:absolute;right:20px;top:-24px;width:60px;height:60px;background:#fff;border:4px solid var(--red);border-radius:8px;display:grid;place-items:center;font:400 36px Bowl;color:var(--red);transform:rotate(12deg) scale(0)}
+/* routes */
+#routes{background:var(--blue);color:#fff;padding:120px 0}
+#routes h2 em{color:var(--yel)}
+.rt{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;margin-top:40px;align-items:center}
+.rtabs{display:grid;gap:10px}
+.rtabs button{text-align:left;background:#ffffff12;border:2px solid #ffffff22;border-radius:16px;padding:18px 20px;cursor:pointer;color:#fff;transition:all .3s}
+.rtabs button b{display:block;font:400 22px Bowl;text-transform:uppercase}.rtabs button span{font-size:15px;opacity:.8}
+.rtabs button.on{background:#fff;color:var(--blue);border-color:#fff;transform:translateX(10px)}
+.rmap{background:#15458f;border-radius:26px;overflow:hidden;aspect-ratio:4/3;position:relative}.rmap svg{width:100%;height:100%;display:block}
+.rmap .leg{position:absolute;left:16px;bottom:14px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font:600 12px CMono}
+/* signs quiz */
+#quiz{padding:130px 0}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.flip{perspective:1000px;aspect-ratio:3/4;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip.f .in{transform:rotateY(180deg)}
+.flip .fa,.flip .ba{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.flip .fa{background:#fff}.flip .fa svg{width:62%}.flip .fa p{margin-top:16px;font-weight:800}
+.flip .ba{background:var(--ink);color:#fff;transform:rotateY(180deg)}.flip .ba b{font:400 26px Bowl;text-transform:uppercase;color:var(--yel)}.flip .ba p{margin-top:10px;font-size:15px;color:#c9ced3}
+.score{margin-top:26px;display:flex;align-items:center;gap:16px;font-weight:800}.score .bar{flex:1;max-width:420px;height:14px;background:#e4e1d9;border-radius:99px;overflow:hidden}.score .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .6s}
+/* instructors */
+#team{padding:20px 0 130px}
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.ic{background:#fff;border-radius:22px;overflow:hidden;transition:transform .35s}.ic:hover{transform:translateY(-8px) rotate(-1deg)}
+.ic .top{height:130px;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff;font:400 54px Bowl}
+.ic .top svg{position:absolute;right:12px;bottom:12px;width:96px}
+.ic .bd{padding:18px 20px 22px}.ic h4{font:400 22px Bowl;text-transform:uppercase}.ic .m{color:var(--mute);display:block;margin:4px 0 10px;font-size:12px}.ic p{font-size:15px;color:#3b4046}
+.ic .pass{display:inline-block;margin-top:12px;background:#dcf3e3;color:#16a34a;font:600 12px CMono;padding:5px 10px;border-radius:99px}
+/* film */
+#film{height:84vh;min-height:520px;overflow:hidden;color:#fff}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#film:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 60%)}
+#film .tx{position:absolute;left:0;right:0;bottom:70px;z-index:2}#film h2{font-size:clamp(54px,8vw,130px)}#film h2 span{display:inline-block}
+/* reviews */
+#reviews{padding:120px 0;overflow:hidden}
+.mq{display:flex;gap:16px;width:max-content;margin-top:16px}
+.rc{width:360px;flex:none;background:#fff;border-radius:20px;padding:24px;position:relative}
+.rc .flt{position:absolute;right:18px;top:18px;background:var(--ink);color:var(--yel);font:600 11px CMono;padding:5px 9px;border-radius:99px}
+.rc p{font-size:17px;margin-top:22px}.rc .m{display:block;margin-top:12px;color:var(--mute)}
+/* faq */
+#faq{padding:30px 0 120px}.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:2px solid #e4e1d9}.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:20px 0;font:400 22px Bowl;text-transform:uppercase;text-align:left;cursor:pointer}
+.qa button i{flex:none;width:34px;height:34px;border-radius:8px;background:var(--yel);display:grid;place-items:center;font-style:normal;font-family:Sofia;font-weight:800;transition:transform .4s}
+.qa>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}.qa>div>p{overflow:hidden;color:#3b4046}.qa.open>div{grid-template-rows:1fr}.qa.open>div>p{padding-bottom:20px}.qa.open i{transform:rotate(45deg)}
+/* area + cta */
+#area{padding:0 0 120px}
+.ar{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.ph{position:relative;border-radius:28px;overflow:hidden;min-height:520px}.ph img{position:absolute;inset:0;width:100%;height:116%;object-fit:cover}
+.ph .lbl{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:14px;padding:14px 18px;font-weight:800}
+.pcs{background:var(--tar);color:#fff;border-radius:28px;padding:36px}
+.pcs h3{font:400 30px Bowl;text-transform:uppercase}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:#ffffff14;border:2px solid #ffffff26;border-radius:10px;padding:8px 14px;font:600 15px CMono;opacity:0;transform:translateY(16px) scale(.8);transition:all .45s cubic-bezier(.2,.9,.3,1.5)}
+.chips span.on{opacity:1;transform:none}.chips span.hot{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.cta{margin-top:24px;background:var(--red);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta b{font:400 clamp(32px,4vw,54px)/1 Bowl;text-transform:uppercase}
+footer{background:var(--tar);color:#c9ced3;padding:80px 0 36px;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:15px}.fg h5{font:600 12px CMono;color:var(--yel);margin-bottom:12px;letter-spacing:.1em}.fg a{display:block;text-decoration:none;margin:4px 0}
+#huge{font:400 clamp(90px,15vw,240px)/.9 Bowl;color:#fff;white-space:nowrap;margin-top:56px;text-transform:uppercase}#huge span{color:var(--yel)}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:13px;opacity:.8}
+#first{padding:0 0 130px}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.fs{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;color:#fff}
+.fs img{position:absolute;inset:0;width:100%;height:118%;object-fit:cover}
+.fs:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 55%)}
+.fs .n{position:absolute;left:18px;top:16px;z-index:2;width:46px;height:46px;border-radius:10px;background:var(--yel);color:var(--ink);display:grid;place-items:center;font:400 24px Bowl}
+.fs .tx{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}.fs h3{font:400 28px Bowl;text-transform:uppercase}.fs p{font-size:15px;color:#dfe3e6;margin-top:6px}
+#prices{background:linear-gradient(#1b1e21f0,#1b1e21f5),url(media/trails.jpg) center/cover}
+@media (max-width:900px){#shade{background:linear-gradient(0deg,#14171ae6 0,#14171aaa 40%,#14171a00 70%)!important}.fl{grid-template-columns:minmax(0,1fr)}.fs{aspect-ratio:4/3}}
+.rv{opacity:0}
+@media (max-width:900px){
+ .wrap{padding:0 20px}body{font-size:17px}
+ #nav{padding:12px 16px;gap:10px}#nav a.l{display:none}#nav .lg{font-size:17px}
+ .hl{left:20px;right:20px;top:auto;bottom:16vh}.hl h1{font-size:52px}.hl .sub{font-size:16px;margin-top:12px}.hl .ctas .btn{padding:12px 16px;font-size:14px}
+ .card{right:16px;left:auto;top:76px;width:200px;padding:12px 14px;transform:rotate(2deg) scale(.92);transform-origin:top right}.card h4{font-size:15px;margin:2px 0 6px}.card li{font-size:13px;gap:7px}.card li i{width:16px;height:16px;font-size:10px}.card .ft b{font-size:22px}.card ul{gap:4px}.stampP{font-size:22px;bottom:40px}
+ .dist{display:none}.ind{bottom:3vh}.hl .tag{display:none}.nums b{font-size:32px}.nums{gap:10px}
+ .st,.bk,.rt,.fq,.ar{grid-template-columns:minmax(0,1fr);gap:34px}
+ .pc{grid-template-columns:minmax(0,1fr)}.sg,.tm{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .grid{grid-template-columns:44px repeat(5,minmax(0,1fr));gap:4px}.slot{height:34px}.cal,.conf{padding:20px}
+ .flip .fa,.flip .ba{padding:14px}.flip .ba b{font-size:18px}.flip .ba p{font-size:13px}
+ .ic .top{height:100px;font-size:40px}.ic .top svg{width:70px}
+ .rc{width:290px}.qa button{font-size:18px}.ph{min-height:420px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stats,#prices,#book,#routes,#quiz,#reviews{padding:90px 0}
+}
+</style></head><body>
+<nav id="nav"><a class="lg" href="#"><img src="src/img/logo.svg" alt="">Clutch &amp; Co.</a><a class="l" href="#prices">Prices</a><a class="l" href="#routes">Test routes</a><a class="l" href="#team">Instructors</a><a class="l" href="#area">Areas</a><a class="btn" href="#book">Book a lesson</a></nav>
+
+<section id="hero"><div class="stick">
+ <svg id="world"><g id="cam"><g id="roads"></g><path id="trail" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path id="route" fill="none" stroke="none"/><g id="car"></g></g></svg>
+ <div class="vig"></div><div id="shade" style="position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,#14171acc 0,#14171a99 40%,#14171a00 65%);opacity:0"></div>
+ <div class="hl"><span class="tag m" style="color:var(--yel)">Driving school · North Leeds · since 2009</span><h1><span>Mirror.</span><span>Signal.</span><span class="pass">Pass.</span></h1>
+  <p class="sub">Manual and automatic lessons from instructors who've taken over 1,900 learners through their test. See live availability and book in seconds.</p>
+  <div class="ctas"><a class="btn" href="#book">Book your first lesson</a><a class="btn line" href="#prices">Prices from £38</a></div></div>
+ <div class="card" id="sc"><span class="m">Practical test · Route 3 · Horsforth</span><h4>Your test, live</h4><ul id="chk"></ul><div class="ft"><span class="m">Driving faults</span><b id="faults">0</b></div><div class="stampP" id="passed">Passed</div></div>
+ <div class="dist"><span class="m">Miles driven by our learners this year</span><b id="miles">0</b></div>
+ <div class="ind"><i id="il">◀</i><i id="ir">▶</i></div>
+</div></section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section id="stats"><div class="wrap st">
+ <div class="rv"><span class="tag m">Why Clutch &amp; Co.</span><h2 class="b">Pass first time, <em>not fourth.</em></h2>
+ <p class="l">Five instructors, five dual-control cars and one rule: we don't put you in for your test until you're ready. That's why 78% of our learners pass first time, against 48% nationally.</p>
+ <div class="nums"><div><b data-n="1940">0</b><small>Learners passed</small></div><div><b data-n="32">0</b><small>Average lessons to pass</small></div><div><b data-n="17">0</b><small>Years on the road</small></div></div></div>
+ <div class="dial rv"><svg viewBox="0 0 400 240"><path d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="#ffffff1a" stroke-width="26" stroke-linecap="round"/><path id="arc" d="M40 210 A160 160 0 0 1 360 210" fill="none" stroke="#ffd23f" stroke-width="26" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><g id="ticks"></g><g id="ndl"><path d="M196 210 L200 70 L204 210Z" fill="#e2231a"/></g><circle cx="200" cy="210" r="14" fill="#fff"/></svg><div class="rd"><b id="pct">0%</b><span>first-time pass rate</span></div></div>
+</div></section>
+<section id="first"><div class="wrap"><div class="rv"><span class="tag m">Your first lesson</span><h2 class="b">From the kerb <em>to the open road.</em></h2></div>
+ <div class="fl"><div class="fs rv"><img src="media/car.jpg" alt="White learner car with an L plate on a terraced street" class="px"><span class="n">1</span><div class="tx"><h3>We pick you up</h3><p>From home, work or college, in a dual-control car with the L plates already on.</p></div></div>
+ <div class="fs rv"><img src="media/cabin.jpg" alt="View from the back seat towards a country road" class="px"><span class="n">2</span><div class="tx"><h3>Quiet roads first</h3><p>An empty estate road, the controls, moving off and stopping. No traffic until you're ready.</p></div></div>
+ <div class="fs rv"><img src="media/country.jpg" alt="A small car on a curving country road" class="px"><span class="n">3</span><div class="tx"><h3>Then the real stuff</h3><p>Junctions, roundabouts and the test routes, one lesson at a time.</p></div></div></div></div></section>
+<div class="dash"></div>
+
+<section id="prices"><div class="wrap"><div class="rv"><span class="tag m" style="color:var(--yel)">Prices</span><h2 class="b">Straight answers, <em>straight prices.</em></h2>
+ <div class="sw" id="sw"><button class="on">Manual</button><button>Automatic</button></div></div>
+ <div class="pc"><div class="pk rv"><h3>Single lesson</h3><div class="pr"><span data-p="38,40">£38</span> <small>/ hour</small></div><ul><li>Pick-up from home, work or college</li><li>Pay as you go</li><li>Lesson notes in the app</li></ul></div>
+ <div class="pk hot rv"><span class="flag">MOST POPULAR</span><h3>Block of 10</h3><div class="pr"><span data-p="350,370">£350</span> <small>/ 10 hours</small></div><ul><li>Save £30 on single lessons</li><li>Same instructor every week</li><li>Free mock test at lesson 8</li></ul></div>
+ <div class="pk rv"><h3>Intensive</h3><div class="pr"><span data-p="1150,1210">£1,150</span> <small>/ 30 hours</small></div><ul><li>Two weeks, test at the end</li><li>Theory coaching included</li><li>Test-day car hire included</li></ul></div></div></div></section>
+
+<section id="book"><div class="wrap"><div class="rv"><span class="tag m">Live availability</span><h2 class="b">Book yourself in, <em>day or night.</em></h2></div>
+ <div class="bk"><div class="cal rv"><div class="inst" id="inst"></div><div class="grid" id="grid"></div></div>
+ <div class="conf rv" id="conf"><div class="plate" id="plate">L</div><span class="m">Lesson booked</span><h4 id="cw">Wed · 15:30</h4><dl><dt>WITH</dt><dd id="ci">Jas · manual</dd><dt>PICK-UP</dt><dd>Leeds Trinity, Horsforth</dd><dt>FOCUS</dt><dd>Roundabouts &amp; the Ring Road</dd></dl></div></div></div></section>
+
+<section id="routes"><div class="wrap"><div class="rv"><span class="tag m" style="color:var(--yel)">Test routes</span><h2 class="b">Know the route <em>before the test.</em></h2></div>
+ <div class="rt"><div class="rtabs rv" id="rtabs"></div><div class="rmap rv"><svg id="rsvg" viewBox="0 0 600 450"></svg><span class="leg" id="leg">Route 1 · 9.4 miles · 38 min</span></div></div></div></section>
+
+<section id="quiz"><div class="wrap"><div class="rv"><span class="tag m">Theory warm-up</span><h2 class="b">Know your <em>signs?</em></h2><p style="margin-top:14px;color:#3b4046">Tap a sign to check. Every learner gets free access to our theory app.</p></div>
+ <div class="sg" id="sg"></div><div class="score rv"><span id="sc2">0 / 4</span><div class="bar"><i id="scb"></i></div><span class="m" style="color:var(--mute)">signs right</span></div></div></section>
+
+<section id="team"><div class="wrap"><div class="rv"><span class="tag m">Instructors</span><h2 class="b">Five calm people. <em>Five dual-control cars.</em></h2></div><div class="tm" id="tm"></div></div></section>
+
+<section id="film"><video src="media/drive.mp4" muted loop autoplay playsinline></video><div class="tx wrap"><span class="tag m" style="color:var(--yel)">Motorway lessons after you pass</span><h2 class="b" id="fh"><span>First</span> <span>time.</span> <span style="color:var(--yel)">Every</span> <span style="color:var(--yel)">time.</span></h2></div></section>
+
+<section id="reviews"><div class="wrap rv"><span class="tag m">4.9 from 640 reviews</span><h2 class="b">Passed <em>&amp; proud.</em></h2></div><div class="mq" id="mq1" style="margin-top:40px"></div><div class="mq" id="mq2"></div></section>
+
+<section id="faq"><div class="wrap fq"><div class="rv"><span class="tag m">Questions</span><h2 class="b">Before your <em>first lesson.</em></h2></div><div class="rv" id="faqs"></div></div></section>
+
+<section id="area"><div class="wrap"><div class="ar"><div class="ph rv"><img src="media/roundabout.jpg" alt="Aerial view of a suburban roundabout" class="px"><span class="lbl">The Horsforth roundabout: we'll do it till it's boring</span></div>
+ <div class="pcs rv"><span class="tag m" style="color:var(--yel)">Where we teach</span><h3>Pick-ups across north Leeds</h3><div class="chips" id="chips"></div></div></div>
+ <div class="cta rv"><div><span class="m">First lesson £30 · this month</span><br><b>Ready when you are.</b></div><a class="btn" href="#book">Book your first lesson</a></div></div></section>
+
+<footer><div class="wrap"><div class="fg"><div><a style="display:flex;align-items:center;gap:10px;font:400 24px Bowl;color:#fff;text-decoration:none"><img src="src/img/logo.svg" alt="" width="40">Clutch &amp; Co.</a><p style="margin-top:14px;max-width:320px">Independent driving school for north Leeds. DVSA approved driving instructors, manual and automatic.</p></div>
+ <div><h5>Learn</h5><a href="#prices">Prices</a><a href="#book">Book a lesson</a><a href="#routes">Test routes</a></div><div><h5>Us</h5><a href="#team">Instructors</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div><div><h5>Contact</h5><a href="tel:01132587419">0113 258 7419</a><a href="#area">Horsforth, Leeds LS18</a><a href="#book">Book online</a></div></div>
+ <div id="huge">Clutch <span>&amp; Co.</span></div><div class="fb"><span>© 2026 Clutch &amp; Co. Driving School</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),lerp=(a,b,t)=>a+(b-a)*t,back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const NS='http://www.w3.org/2000/svg';
+// ---------- hero world: roads, route, learner car ----------
+const R='M160 1200 L820 1200 Q900 1200 900 1120 L900 800 A150 150 0 1 1 1050 600 L1620 600 Q1700 600 1700 680 L1700 1040';
+$('#roads').innerHTML=`<rect x="-2000" y="-2000" width="6000" height="6000" fill="#2d4a33"/>
+${Array.from({length:60},(_,i)=>`<rect x="${(i*373)%2600-200}" y="${(i*719)%2000-200}" width="${120+(i*37)%140}" height="${90+(i*53)%120}" rx="10" fill="${['#c9b9a0','#b9a68a','#d6cbb8','#a99a83'][i%4]}" opacity=".9"/>`).join('')}
+${Array.from({length:90},(_,i)=>`<circle cx="${(i*211)%2700-250}" cy="${(i*487)%2100-250}" r="${26+(i*13)%30}" fill="${i%3?'#2f6b3b':'#3c7f47'}"/>`).join('')}
+<g stroke="#3a3f44" stroke-width="150" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-400 1200 H2600"/><path d="M900 1200 V780"/><path d="M1050 600 H2600"/><path d="M750 600 H-400"/><path d="M900 450 V-400"/><path d="M1700 600 V1600"/></g>
+<circle cx="900" cy="600" r="150" fill="none" stroke="#3a3f44" stroke-width="150"/><circle cx="900" cy="600" r="78" fill="#3f8a4c" stroke="#f6f3ec" stroke-width="6"/>
+<g stroke="#f6f3ec" stroke-width="6" fill="none" stroke-dasharray="40 34"><path d="M-400 1200 H2600"/><path d="M900 1130 V790"/><path d="M1060 600 H2600"/><path d="M740 600 H-400"/><path d="M900 440 V-400"/><path d="M1700 610 V1600"/></g>
+<circle cx="900" cy="600" r="150" fill="none" stroke="#f6f3ec" stroke-width="5" stroke-dasharray="20 20"/>
+<g fill="#f6f3ec"><rect x="828" y="1120" width="64" height="8"/><path d="M880 820 l20 -36 l20 36z" fill="none" stroke="#f6f3ec" stroke-width="6"/></g>
+<g>${[0,1,2,3,4].map(i=>`<rect x="${1785}" y="${900+i*90}" width="120" height="80" fill="none" stroke="#f6f3ec" stroke-width="5"/>`).join('')}<rect x="1792" y="997" width="106" height="66" rx="8" fill="#ffd23f33"/></g>
+<g font-family="CMono" font-size="22" fill="#f6f3ecaa" letter-spacing="3"><text x="200" y="1150">STATION ROAD</text><text x="1150" y="560">KING EDWARD AVENUE</text><text x="1730" y="880">BAYS</text></g>
+<g>${[[620,1080,'#e2231a'],[1300,660,'#1d5fbf'],[1580,520,'#f6f3ec'],[1000,1260,'#ffd23f']].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><rect x="-38" y="-20" width="76" height="40" rx="12" fill="${c}"/><rect x="-14" y="-16" width="26" height="32" rx="6" fill="#0005"/></g>`).join('')}</g>`;
+$('#car').innerHTML=`<g transform="scale(1.25)"><ellipse cx="0" cy="6" rx="58" ry="32" fill="#0006"/><path id="beam" d="M40 -16 L220 -90 L220 90 L40 16Z" fill="url(#bm)" opacity=".5"/>
+<defs><linearGradient id="bm"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
+<rect x="-50" y="-26" width="100" height="52" rx="16" fill="#f6f3ec"/><rect x="-18" y="-22" width="40" height="44" rx="8" fill="#2b3a47"/><rect x="26" y="-20" width="14" height="40" rx="4" fill="#9cc3dd"/><rect x="-40" y="-20" width="12" height="40" rx="3" fill="#9cc3dd"/>
+<rect x="-6" y="-10" width="20" height="20" fill="#fff" stroke="#e2231a" stroke-width="2"/><path d="M0 -6 v12 h8" stroke="#e2231a" stroke-width="3" fill="none"/>
+<circle id="iL1" cx="44" cy="-22" r="5" fill="#ffb02000"/><circle id="iL2" cx="-46" cy="-22" r="5" fill="#ffb02000"/><circle id="iR1" cx="44" cy="22" r="5" fill="#ffb02000"/><circle id="iR2" cx="-46" cy="22" r="5" fill="#ffb02000"/>
+<rect x="-52" y="-20" width="4" height="12" rx="2" fill="#e2231a"/><rect x="-52" y="8" width="4" height="12" rx="2" fill="#e2231a"/></g>`;
+const route=$('#route');route.setAttribute('d',R);const RL=route.getTotalLength();$('#trail').setAttribute('d',R);$('#trail').style.strokeDasharray=RL;
+const CHK=[['Mirrors & moving off',.02],['Junction: left turn',.17],['Roundabout',.38],['Exit & signal',.58],['Right turn',.8],['Reverse bay park',.97]];
+$('#chk').innerHTML=CHK.map(([s])=>`<li><i>✓</i>${s}</li>`).join('');
+const HS=$$('.hl h1 span');let passT=0,cam={x:700,y:1100,s:.5};
+function hero(now,hp){const t=now/1000,W=innerWidth,H=innerHeight,mob=W<900;
+ const dp=eo(cl(hp/.86))*.0+cl(hp/.86),L=RL*dp,p=route.getPointAtLength(L),q=route.getPointAtLength(Math.min(RL,L+4)),ang=Math.atan2(q.y-p.y,q.x-p.x)*57.3;
+ // look ahead for the indicator
+ const a1=route.getPointAtLength(Math.min(RL,L+150)),a2=route.getPointAtLength(Math.min(RL,L+154));let turn=((Math.atan2(a2.y-a1.y,a2.x-a1.x)*57.3-ang+540)%360)-180;
+ const blink=Math.floor(t*3)%2===0,iL=turn<-25&&dp<.99,iR=turn>25&&dp<.99;['iL1','iL2'].forEach(id=>document.getElementById(id).setAttribute('fill',iL&&blink?'#ffb020':'#ffb02000'));['iR1','iR2'].forEach(id=>document.getElementById(id).setAttribute('fill',iR&&blink?'#ffb020':'#ffb02000'));
+ $('#il').classList.toggle('on',iL&&blink);$('#ir').classList.toggle('on',iR&&blink);
+ $('#car').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang})`);$('#trail').style.strokeDashoffset=RL-L;
+ // camera: overview, then follow close, then pull back over the whole route
+ const zIn=eo(cl(hp/.12)),zOut=eo(cl((hp-.86)/.12)),base=mob?.62:.9,ov=mob?.3:.5;const s=lerp(lerp(ov,base,zIn),ov*1.05,zOut);
+ const tx=lerp(lerp(930,p.x,zIn),930,zOut),ty=lerp(lerp(820,p.y,zIn),860,zOut);cam.x+=(tx-cam.x)*.2;cam.y+=(ty-cam.y)*.2;cam.s+=(s-cam.s)*.2;
+ const ox=mob?W*.5:W*.56,oy=mob?H*.52:H*.5;$('#cam').setAttribute('transform',`translate(${ox} ${oy}) scale(${cam.s}) translate(${-cam.x} ${-cam.y})`);
+ // checklist + headline beats
+ $$('#chk li').forEach((li,i)=>li.classList.toggle('on',dp>=CHK[i][1]));
+ const beats=[.17,.58,.97];HS.forEach((sp,i)=>{const k=eo((dp-beats[i])/.06);sp.style.opacity=k;sp.style.transform=`translateX(${(1-k)*-40}px)`});
+ const done=dp>=.97;if(done&&!passT)passT=now;if(!done)passT=0;const pk=passT?(now-passT)/450:0;$('#passed').style.opacity=cl(pk*2);$('#passed').style.transform=`rotate(-14deg) scale(${passT?(pk<1?3-2*back(pk):1):3})`;
+ const sk=cl((hp-.88)/.08);$('#shade').style.opacity=Math.max(cl((hp-.12)/.1)*.55,sk);$('.hl .sub').style.opacity=sk;$('.hl .ctas').style.opacity=cl((hp-.92)/.06);
+ $('#miles').textContent=Math.round(38000+hp*14420).toLocaleString('en-GB')}
+// ---------- ticker ----------
+const TK=['Manual & automatic','Intensive courses','Mock tests','Pass Plus','Motorway lessons','Refresher lessons','Theory coaching'];$('#tk').innerHTML=Array(4).fill(TK.map(s=>`<span>${s}</span><i>●</i>`).join('')).join('');
+$('#ticks').innerHTML=Array.from({length:21},(_,i)=>{const a=Math.PI*(1-i/20),r1=128,r2=i%5?118:108;return `<line x1="${200+Math.cos(a)*r1}" y1="${210-Math.sin(a)*r1}" x2="${200+Math.cos(a)*r2}" y2="${210-Math.sin(a)*r2}" stroke="#ffffff66" stroke-width="${i%5?2:4}"/>`}).join('');
+// ---------- prices ----------
+let auto=0,userSw=false;$$('#sw button').forEach((b,i)=>b.onclick=()=>{userSw=true;setSw(i)});function setSw(i){auto=i;$$('#sw button').forEach((x,j)=>x.classList.toggle('on',j===i))}
+const PV=$$('[data-p]').map(e=>({e,v:+e.dataset.p.split(',')[0],to:e.dataset.p.split(',').map(Number)}));
+// ---------- booking ----------
+const INS=[['Jas','manual','#e2231a'],['Mel','automatic','#1d5fbf'],['Ade','manual','#16a34a'],['Kit','automatic','#8b5cf6']];
+$('#inst').innerHTML=INS.map(([n,k,c])=>`<button><i style="background:${c}">${n[0]}</i>${n} · ${k}</button>`).join('');
+const D=['Mon','Tue','Wed','Thu','Fri'],T=['08:30','10:00','11:30','13:30','15:30','17:00'];
+$('#grid').innerHTML='<span></span>'+D.map(d=>`<span class="h">${d}</span>`).join('')+T.map((t,r)=>`<span class="t">${t}</span>`+D.map((d,c)=>`<button class="slot hid" data-r="${r}" data-c="${c}">${t}</button>`).join('')).join('');
+const SL=$$('.slot');let ins=0,bkT=null,userB=false,plateT=null,pick=-1;
+function freeSet(i){return SL.map((s,k)=>((k*7+i*5)%11)<4)}
+function setIns(i){ins=i;$$('#inst button').forEach((b,j)=>b.classList.toggle('on',j===i));const f=freeSet(i);SL.forEach((s,k)=>{s.classList.toggle('free',f[k]);s.classList.remove('pick')})}
+$$('#inst button').forEach((b,i)=>b.onclick=()=>{userB=true;setIns(i)});
+SL.forEach((s,k)=>s.onclick=()=>{if(!s.classList.contains('free'))return;userB=true;bookSlot(k)});
+function bookSlot(k){SL.forEach(x=>x.classList.remove('pick'));SL[k].classList.add('pick');pick=k;$('#cw').textContent=`${D[+SL[k].dataset.c]} · ${T[+SL[k].dataset.r]}`;$('#ci').textContent=`${INS[ins][0]} · ${INS[ins][1]}`;$('#conf').classList.add('on');plateT=performance.now()}
+setIns(0);
+// ---------- routes ----------
+const RTS=[['Route 1 · Horsforth','Ring Road roundabouts and a hill start on Low Lane','9.4 miles · 38 min','M60 380 C120 300 140 220 220 210 S360 260 380 180 S470 70 540 90'],['Route 2 · Headingley','Narrow terraced streets and a reverse park on Cardigan Road','7.8 miles · 36 min','M70 120 C160 140 200 240 300 230 S420 330 520 300 S560 180 500 120'],['Route 3 · Pudsey','Dual carriageway at 50, then the tricky Owlcotes junction','11.2 miles · 41 min','M60 260 C160 260 180 120 280 110 S420 200 460 300 S540 400 560 360']];
+$('#rtabs').innerHTML=RTS.map(([a,b])=>`<button><b>${a}</b><span>${b}</span></button>`).join('');
+$('#rsvg').innerHTML=`<rect width="600" height="450" fill="#174a96"/>${Array.from({length:14},(_,i)=>`<path d="M${-40+i*50} 0 C${i*50} 150 ${60+i*40} 300 ${20+i*48} 450" stroke="#ffffff14" stroke-width="${i%3?3:8}" fill="none"/>`).join('')}${Array.from({length:10},(_,i)=>`<path d="M0 ${20+i*48} C200 ${i*40} 400 ${60+i*44} 600 ${30+i*46}" stroke="#ffffff14" stroke-width="${i%4?3:9}" fill="none"/>`).join('')}<path id="rp" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/><circle id="rs" r="10" fill="#fff"/><g id="rc"><circle r="16" fill="#e2231a"/><text y="6" text-anchor="middle" font-family="Bowl" font-size="16" fill="#fff">L</text></g><g id="rf"><rect x="-14" y="-30" width="4" height="30" fill="#fff"/><path d="M-10 -30 h24 l-6 8 l6 8 h-24z" fill="#16a34a"/></g>`;
+let rti=-1,rtT=0,userR=false;function setR(i){if(i===rti)return;rti=i;rtT=performance.now();$$('#rtabs button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#rp').setAttribute('d',RTS[i][3]);const P=$('#rp'),l=P.getTotalLength();P.style.strokeDasharray=l;$('#leg').textContent=RTS[i][0].split(' · ')[0]+' · '+RTS[i][2];const a=P.getPointAtLength(0),b=P.getPointAtLength(l);$('#rs').setAttribute('cx',a.x);$('#rs').setAttribute('cy',a.y);$('#rf').setAttribute('transform',`translate(${b.x} ${b.y})`)}
+$$('#rtabs button').forEach((b,i)=>b.onclick=()=>{userR=true;setR(i)});setR(0);
+// ---------- signs quiz ----------
+const SG=[[`<svg viewBox="0 0 100 90"><path d="M50 84 L4 6 H96Z" fill="#fff" stroke="#e2231a" stroke-width="9" stroke-linejoin="round"/></svg>`,'Give way','Give way to traffic on the major road.'],[`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#e2231a"/><rect x="18" y="42" width="64" height="16" fill="#fff"/></svg>`,'No entry','No entry for vehicular traffic.'],[`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1d5fbf"/><g fill="none" stroke="#fff" stroke-width="7"><path d="M50 22 A28 28 0 0 1 78 50"/><path d="M78 50 A28 28 0 0 1 50 78"/><path d="M50 78 A28 28 0 0 1 22 50"/></g><g fill="#fff"><path d="M68 40 l12 12 l8 -16z"/><path d="M60 70 l-14 10 l14 8z"/><path d="M30 62 l-10 -14 l-10 14z"/></g></svg>`,'Mini-roundabout','Give way to traffic from the right, go clockwise.'],[`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#e2231a" stroke-width="9"/><text x="50" y="66" text-anchor="middle" font-family="Bowl" font-size="44" fill="#15171a">30</text></svg>`,'30 limit','Maximum speed 30 mph.']];
+$('#sg').innerHTML=SG.map(([s,a,b])=>`<div class="flip rv"><div class="in"><div class="fa">${s}<p>What does this mean?</p></div><div class="ba"><b>${a}</b><p>${b}</p></div></div></div>`).join('');
+let userQ=false;$$('.flip').forEach(f=>f.onclick=()=>{userQ=true;f.classList.toggle('f')});
+// ---------- instructors ----------
+const TM=[['Jas','Jasbir Kaur','Manual · Horsforth','Fourteen years teaching. The calmest voice in Leeds on the Ring Road.','#e2231a','83%'],['Mel','Mel Ashworth','Automatic · Headingley','Specialises in nervous drivers and people who\'ve had a bad first instructor.','#1d5fbf','79%'],['Ade','Ade Okafor','Manual · Pudsey','Ex-HGV driver. Motorway and Pass Plus lessons after your test.','#16a34a','76%'],['Kit','Kit Lomas','Automatic · Moortown','Intensive courses and test-in-two-weeks plans.','#8b5cf6','74%']];
+const carIc=c=>`<svg viewBox="0 0 120 60"><rect x="6" y="18" width="108" height="28" rx="12" fill="#fff"/><path d="M28 18 L40 4 H80 L94 18Z" fill="#fff"/><path d="M44 8 H58 V18 H34Z M62 8 H78 L88 18 H62Z" fill="${c}" opacity=".5"/><circle cx="32" cy="48" r="10" fill="#15171a"/><circle cx="88" cy="48" r="10" fill="#15171a"/><rect x="50" y="24" width="16" height="16" fill="#fff" stroke="#e2231a" stroke-width="2"/><path d="M55 27 v10 h7" stroke="#e2231a" stroke-width="2.5" fill="none"/></svg>`;
+$('#tm').innerHTML=TM.map(([i,n,k,p,c,ps])=>`<div class="ic rv"><div class="top" style="background:${c}">${i}${carIc(c)}</div><div class="bd"><h4>${n}</h4><span class="m">${k}</span><p>${p}</p><span class="pass">${ps} first-time passes</span></div></div>`).join('');
+// ---------- reviews ----------
+const RW=[['Passed first time with 2 minors. Jas made the Ring Road feel like nothing.','Aisha, Horsforth',2],['Failed twice with another school. Passed with Mel in eight weeks.','Tom, Headingley',1],['Booked lessons at 11pm on the website, picked up from college next morning.','Ellie, Rawdon',0],['The test route videos meant nothing surprised me on the day.','Sam, Pudsey',3],['Intensive with Kit, passed in two weeks before uni.','Priya, Moortown',4],['Nervous driver, now driving to work every day. Thank you Mel.','Dawn, Guiseley',1]];
+const rc=r=>`<div class="rc"><span class="flt">${r[2]} FAULT${r[2]===1?'':'S'}</span><span style="color:#ffb020;letter-spacing:2px">★★★★★</span><p>"${r[0]}"</p><span class="m">${r[1]}</span></div>`;$('#mq1').innerHTML=[...RW,...RW].map(rc).join('');$('#mq2').innerHTML=[...RW.slice(3),...RW,...RW.slice(0,3)].map(rc).join('');$('#mq2').style.marginTop='16px';
+// ---------- faq ----------
+const FQ=[['Do I need my provisional licence?','Yes. Bring your provisional licence to your first lesson and we\'ll check it before you drive.'],['Manual or automatic?','Automatic is quicker to learn but an automatic licence only covers automatics. We\'ll help you decide on your first lesson.'],['Can you book my test?','We help you book it and keep an eye on cancellations, so you\'re not waiting months.'],['Can I use your car for the test?','Yes, test-day car hire is included in the intensive and costs £70 otherwise.'],['Do you pick up from college?','We pick up from home, work, college or Leeds Trinity across north Leeds.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+const PCs=['LS18 Horsforth','LS19 Rawdon','LS20 Guiseley','LS16 Adel','LS6 Headingley','LS17 Moortown','LS28 Pudsey','LS13 Bramley','LS5 Kirkstall','LS21 Otley'];$('#chips').innerHTML=PCs.map((p,i)=>`<span class="${i===0?'hot':''}">${p}</span>`).join('');
+// ---------- loop ----------
+const RV=$$('.rv');RV.forEach(e=>e._t=null);const CN=$$('[data-n]');const heroEl=$('#hero'),nav=$('#nav');let t0=null,pctV=0;
+const inview=(el,f=.75)=>{const r=el.getBoundingClientRect();return r.top<innerHeight*f&&r.bottom>0};
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000,vh=innerHeight,sy=scrollY;
+ nav.classList.toggle('s',sy>heroEl.offsetHeight-vh-60);
+ hero(now,cl(sy/(heroEl.offsetHeight-vh)));
+ RV.forEach(e=>{const r=e.getBoundingClientRect();if(e._t===null&&r.top<vh*.9&&r.bottom>0)e._t=now;const k=e._t===null?0:eo((now-e._t)/900);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*50}px)`});
+ CN.forEach(c=>{const r=c.getBoundingClientRect();if(!c._t&&r.top<vh*.85)c._t=now;if(c._t)c.textContent=Math.round(+c.dataset.n*eo((now-c._t)/1600)).toLocaleString('en-GB')});
+ $('#tk').style.transform=`translateX(${-(t*80)%($('#tk').scrollWidth/4)}px)`;
+ // speedo dial
+ const dl=$('.dial');if(!dl._t&&inview(dl,.8))dl._t=now;const dk=dl._t?eo((now-dl._t)/2000):0;const pv=78*dk;$('#arc').style.strokeDashoffset=100-pv;$('#ndl').setAttribute('transform',`rotate(${-90+pv/100*180+Math.sin(t*14)*(dk<1?0:.6)} 200 210)`);$('#pct').textContent=Math.round(pv)+'%';
+ // prices: flip manual/auto while in view; numbers roll
+ const pr=$('#prices').getBoundingClientRect();if(!userSw&&pr.top<vh*.6&&pr.bottom>vh*.4)setSw(Math.floor(t/2.6)%2);
+ PV.forEach(o=>{o.v+=(o.to[auto]-o.v)*.12;o.e.textContent='£'+Math.round(o.v).toLocaleString('en-GB')});
+ // booking demo
+ if(bkT===null&&inview($('.cal'),.7))bkT=now;
+ SL.forEach((s,k)=>{if(bkT!==null&&(now-bkT)/1000>.2+((+s.dataset.c)*.08+(+s.dataset.r)*.05))s.classList.remove('hid')});
+ if(bkT!==null&&!userB){const a=(now-bkT)/1000;if(a>1.4&&ins!==0)setIns(0);if(a>2.2&&ins===0&&!$('#inst button').classList.contains('x')){$$('#inst button')[0].classList.add('x');setIns(0)}if(a>2.4&&pick<0){const f=freeSet(0);const k=f.findIndex((v,i)=>v&&i>12);bookSlot(k)}}
+ const pl=$('#plate');if(plateT){const k=(now-plateT)/500;pl.style.transform=`rotate(12deg) scale(${k<1?back(k):1})`}
+ // routes: auto-advance while in view, draw route and drive the dot
+ const rs=$('#routes').getBoundingClientRect();if(!userR&&rs.top<vh*.5&&rs.bottom>vh*.5)setR(Math.min(2,Math.floor(cl((vh*.5-rs.top)/(rs.height*.85))*3)));
+ {const P=$('#rp'),l=P.getTotalLength(),k=eo((now-rtT)/1600);P.style.strokeDashoffset=l*(1-k);const q=P.getPointAtLength(l*k);$('#rc').setAttribute('transform',`translate(${q.x} ${q.y})`)}
+ // signs flip one by one in view
+ let right=0;$$('.flip').forEach((f,i)=>{if(!f._t&&inview(f,.7))f._t=now;if(!userQ&&f._t)f.classList.toggle('f',(now-f._t)/1000-i*.45>1.1);if(f.classList.contains('f'))right++});$('#sc2').textContent=right+' / 4';$('#scb').style.width=(right*25)+'%';
+ // film words
+ const fh=$('#film').getBoundingClientRect(),fp=cl((vh-fh.top)/(vh*.8));$$('#fh span').forEach((s,i)=>{const k=eo(fp*2-i*.15);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*60}px) rotate(${(1-k)*-6}deg)`});
+ $('#mq1').style.transform=`translateX(${-(t*40)%(376*6)}px)`;$('#mq2').style.transform=`translateX(${-376*6+(t*32)%(376*6)}px)`;
+ const ch=$('#chips');if(!ch._t&&inview(ch,.8))ch._t=now;$$('#chips span').forEach((s,i)=>s.classList.toggle('on',!!ch._t&&now-ch._t>i*110));
+ $$('img.px').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;im.style.transform=`translateY(${((r.top+r.height/2-vh/2)/vh*-8-6).toFixed(2)}%)`});
+ const fr=$('#huge').getBoundingClientRect();$('#huge').style.transform=`translateX(${Math.max(0,fr.top-vh*.4)*.25}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

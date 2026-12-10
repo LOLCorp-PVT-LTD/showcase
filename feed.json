@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-07T14:49:26Z",
+ "updated": "2026-12-10T10:18:44Z",
  "items": [
+  {
+   "slug": "clutchco",
+   "title": "Clutch &amp; Co.",
+   "kind": "Driving school · Website",
+   "blurb": "A driving school website where scrolling drives a learner car through a test route, indicators blinking, until the scorecard stamps PASSED.",
+   "url": "https://showcase.lolcorp.co.uk/clutchco/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/clutchco.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/clutchco.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/clutchco.jpg"
+  },
   {
    "slug": "pennyfield",
    "title": "Pennyfield Vets",
