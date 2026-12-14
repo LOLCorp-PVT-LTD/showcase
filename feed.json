@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-10T10:18:44Z",
+ "updated": "2026-12-14T10:23:29Z",
  "items": [
+  {
+   "slug": "gullbatter",
+   "title": "Gull &amp; Batter",
+   "kind": "Fish &amp; chips · Website",
+   "blurb": "A harbour chippy website where scrolling batters a haddock, fries it golden, then wraps it in paper with chips, salt and vinegar.",
+   "url": "https://showcase.lolcorp.co.uk/gullbatter/",
+   "reel": "https://showcase.lolcorp.co.uk/reels/light/gullbatter.mp4",
+   "poster": "https://showcase.lolcorp.co.uk/img/gullbatter.jpg",
+   "shot": "https://showcase.lolcorp.co.uk/img/shots/gullbatter.jpg"
+  },
   {
    "slug": "clutchco",
    "title": "Clutch &amp; Co.",
