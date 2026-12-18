@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velvet &amp; Shears · Hair salon, Montpellier Quarter, Harrogate</title>
+<meta name="description" content="Cuts, colour and balayage in Harrogate's Montpellier Quarter. See your shade before you book, choose your stylist and book online with a small deposit.">
+<link rel="icon" href="src/img/logo.svg">
+<style>
+@font-face{font-family:RH;font-weight:800;src:url(assets/fonts/red-hat-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:RH;font-weight:300;font-style:italic;src:url(assets/fonts/red-hat-display-latin-300-italic.woff2) format("woff2")}
+@font-face{font-family:Afa;font-weight:400;src:url(assets/fonts/afacad-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Afa;font-weight:600;src:url(assets/fonts/afacad-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:SM;src:url(assets/fonts/syne-mono-latin-400-normal.woff2) format("woff2")}
+:root{--plum:#3b2230;--deep:#24141d;--blush:#f4dcd6;--blush2:#ead0c8;--rose:#c96f7b;--copper:#c0703f;--cream:#fbf5f0;--ink:#2a1b1f;--mute:#7b6a6e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:400 19px/1.55 Afa,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+.h{font-family:RH,sans-serif;font-weight:800;line-height:.92;letter-spacing:-.035em}
+.h em,.it{font-family:RH;font-weight:300;font-style:italic;letter-spacing:-.02em}
+.m{font-family:SM,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+h2.h{font-size:clamp(46px,6.2vw,96px)}h2.h em{color:var(--rose)}
+.eb{display:inline-flex;align-items:center;gap:10px;color:var(--rose);margin-bottom:18px}.eb:before{content:"";width:28px;height:2px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:#fff;font:600 17px Afa;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:var(--copper)}.btn.out{background:transparent;color:var(--blush);box-shadow:inset 0 0 0 1.5px #f4dcd688}.btn.dk{background:var(--plum)}
+section{position:relative;overflow-x:clip}
+/* nav */
+#nav{position:fixed;left:18px;right:18px;top:14px;z-index:50;display:flex;align-items:center;gap:26px;padding:10px 12px 10px 16px;border-radius:999px;color:var(--blush);transition:background .35s}
+#nav.s{background:#24141dee;backdrop-filter:blur(10px)}
+#nav .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px RH;letter-spacing:-.03em;margin-right:auto}#nav .lg img{width:36px}
+#nav a.n{text-decoration:none;font-size:16px;opacity:.85}#nav .btn{padding:10px 18px;font-size:15px}
+#nav .fre{display:flex;align-items:center;gap:8px;font:12px SM;color:#f0b49a}#nav .fre i{width:8px;height:8px;border-radius:50%;background:#8fd0a8;animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #8fd0a8aa}100%{box-shadow:0 0 0 10px #8fd0a800}}
+/* hero */
+#hero{height:460vh;background:var(--deep)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hl{position:absolute;left:5.5vw;top:20vh;color:var(--blush);z-index:3;max-width:500px}
+.hl h1{font:800 clamp(62px,8.4vw,136px)/.88 RH;letter-spacing:-.045em}
+.hl h1 span{display:block;opacity:0;transform:translateX(-40px)}.hl h1 span:nth-child(2){color:var(--copper)}.hl h1 span:nth-child(3){font-weight:300;font-style:italic;color:#f2a7b0;font-size:.82em}
+.hl .sub{font-size:20px;margin-top:22px;color:#e6cfd0;opacity:0}.hl .ctas{display:flex;gap:12px;margin-top:26px;opacity:0;flex-wrap:wrap}
+.snip{position:absolute;right:4.5vw;top:22vh;z-index:3;color:var(--blush);text-align:right}.snip b{display:block;font:800 64px RH;letter-spacing:-.04em;color:#f2a7b0}
+.shade{position:absolute;right:4.5vw;bottom:7vh;z-index:3;color:var(--blush);display:flex;align-items:center;gap:12px;opacity:0}.shade i{width:44px;height:44px;border-radius:50%;border:2px solid var(--blush)}
+/* ticker */
+.tick{background:var(--blush);overflow:hidden;white-space:nowrap;padding:18px 0;font:800 30px RH;letter-spacing:-.03em;color:var(--plum)}.tick div{display:inline-block}.tick span{margin:0 22px}.tick i{font-style:normal;color:var(--rose)}
+/* price list */
+#menu{padding:140px 0 120px}
+.pg{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.lvl{display:inline-flex;background:var(--blush);border-radius:99px;padding:5px;margin-top:30px;position:relative}
+.lvl button{position:relative;z-index:2;border:0;background:none;padding:11px 20px;font:600 16px Afa;cursor:pointer;border-radius:99px;transition:color .3s}
+.lvl button.on{color:#fff}.lvl .pill{position:absolute;z-index:1;top:5px;bottom:5px;border-radius:99px;background:var(--plum);transition:left .45s cubic-bezier(.3,1.4,.5,1),width .45s}
+.lv-note{margin-top:16px;color:var(--mute);font-size:17px;min-height:52px}
+.pl{background:#fff;border-radius:28px;padding:16px 30px;box-shadow:0 30px 70px #3b223014}
+.pr{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #f0e2dd}
+.pr:last-child{border:0}.pr h4{font:800 23px RH;letter-spacing:-.02em}.pr small{display:block;color:var(--mute);font-size:15px}
+.pr .p{font:800 30px RH;letter-spacing:-.03em;color:var(--plum);min-width:90px;text-align:right}.pr .p sup{font:12px SM;color:var(--mute);margin-right:4px;vertical-align:middle}
+.pr .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+/* booking */
+#book{background:var(--plum);color:var(--blush);padding:130px 0}
+#book h2 em{color:#f2a7b0}
+.bk{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin-top:46px;align-items:start}
+.stp{background:#ffffff0c;border:1px solid #ffffff18;border-radius:24px;padding:24px;margin-bottom:16px;transition:border-color .4s,background .4s}
+.stp.on{border-color:#f2a7b0;background:#ffffff14}
+.stp .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.stp .hd b{font:800 22px RH;letter-spacing:-.02em}.stp .hd .m{color:#f0b49a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:9px 15px;border-radius:99px;background:#ffffff14;font-size:16px;cursor:pointer;transition:all .3s}.chips span.on{background:var(--blush);color:var(--plum);transform:scale(1.05)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.days span{border-radius:14px;background:#ffffff10;text-align:center;padding:9px 0;font-size:14px;cursor:pointer;transition:all .3s}.days span b{display:block;font:800 22px RH}.days span.x{opacity:.3}.days span.on{background:var(--copper);color:#fff}
+.tix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tix span{text-align:center;padding:9px 0;border-radius:10px;background:#ffffff10;font:13px SM;cursor:pointer;transition:all .3s}.tix span.x{text-decoration:line-through;opacity:.3}.tix span.on{background:var(--blush);color:var(--plum)}
+.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:28px;position:sticky;top:110px;overflow:hidden}
+.card h3{font:800 30px RH;letter-spacing:-.03em}.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:18px 0;font-size:17px}.card dt{color:var(--mute)}.card dd{font-weight:600;text-align:right;transition:opacity .3s}
+.dep{background:var(--blush);border-radius:16px;padding:14px 16px;margin-bottom:18px}.dep .bar{height:8px;background:#fff;border-radius:9px;overflow:hidden;margin-top:8px}.dep .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--copper))}
+.stamp{position:absolute;right:18px;top:18px;background:#3f8f63;color:#fff;font:800 18px RH;padding:8px 14px;border-radius:12px;transform:rotate(8deg) scale(0)}
+.card img{border-radius:18px;aspect-ratio:16/8;object-fit:cover;width:100%;margin-top:6px}
+/* shade try-on */
+#shade{padding:140px 0}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.lock{position:relative;background:var(--blush);border-radius:36px;aspect-ratio:1/1.05;overflow:hidden}
+.lock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;mix-blend-mode:multiply}
+#lk{position:absolute;inset:0;width:100%;height:100%}
+.lock .nm{position:absolute;left:24px;bottom:22px;background:#fff;border-radius:14px;padding:10px 16px}.lock .nm b{display:block;font:800 24px RH;letter-spacing:-.02em}
+.sw{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 22px}
+.sw button{width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;position:relative;transition:transform .3s;box-shadow:inset 0 -8px 14px #0002}
+.sw button.on{transform:scale(1.15)}.sw button.on:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--plum)}
+.sw button:hover{transform:scale(1.1)}
+.meta{display:flex;gap:26px;flex-wrap:wrap}.meta div b{display:block;font:800 34px RH;letter-spacing:-.03em;color:var(--plum)}
+/* chair strip */
+#chair{height:360vh;background:var(--deep)}
+#chair .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+#strip{display:flex;gap:28px;padding:0 6vw;will-change:transform}
+.pn{flex:none;width:min(540px,78vw);height:70vh;border-radius:32px;overflow:hidden;position:relative;color:var(--blush)}
+.pn img{position:absolute;inset:0;width:120%;height:100%;object-fit:cover}
+.pn:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#24141df2,#24141d00 58%)}
+.pn .tx{position:absolute;left:28px;right:28px;bottom:28px;z-index:2}.pn .n{font:13px SM;color:#f0b49a}.pn h3{font:800 44px RH;letter-spacing:-.035em;margin:6px 0}.pn p{color:#e6cfd0;font-size:17px}
+.pn.intro{width:min(460px,80vw);display:flex;flex-direction:column;justify-content:center}.pn.intro:after{display:none}.pn.intro h2{color:var(--blush)}
+/* team */
+#team{padding:130px 0 110px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:46px}
+.tm{border-radius:26px;padding:24px;background:#fff;min-height:330px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .4s}
+.tm:hover{transform:translateY(-8px)}
+.tm .mono{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:800 34px RH;color:#fff;margin-bottom:auto}
+.tm h4{font:800 28px RH;letter-spacing:-.03em;margin-top:20px}.tm small{color:var(--mute);font-size:15px}.tm .lv{font:12px SM;color:var(--rose);margin-top:4px}
+.tm .nx{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:var(--blush);padding:7px 12px;border-radius:99px;font:12px SM;align-self:flex-start}.tm .nx i{width:7px;height:7px;border-radius:50%;background:#3f8f63}
+.tm svg{position:absolute;right:-30px;top:-30px;width:170px;opacity:.5}
+/* film */
+#film{height:84vh;min-height:520px;overflow:hidden;color:var(--blush)}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) sepia(.15)}#film:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#24141de0,#3b223033 65%)}
+#film .tx{position:absolute;left:0;right:0;bottom:70px;z-index:2}#film h2{font-size:clamp(56px,8.4vw,136px)}#film h2 span{display:inline-block}
+#film .ring{position:absolute;z-index:2;right:8vw;top:14vh;width:170px;height:170px}
+/* reviews */
+#reviews{padding:130px 0 110px;overflow:hidden}
+.mq{display:flex;gap:16px;width:max-content;margin-top:16px}
+.rc{width:370px;flex:none;background:#fff;border-radius:24px;padding:26px}.rc p{font-size:18px;margin-top:8px}.rc .m{display:block;margin-top:12px;color:var(--mute)}.rc .s{color:var(--copper);letter-spacing:3px}
+/* faq */
+#faq{padding:20px 0 120px}.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:1px solid var(--blush2)}.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:22px 0;font:800 24px RH;letter-spacing:-.02em;text-align:left;cursor:pointer;color:var(--plum)}
+.qa button i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-style:normal;transition:transform .4s,background .4s}
+.qa>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}.qa>div>p{overflow:hidden;color:#5a4a4e}.qa.open>div{grid-template-rows:1fr}.qa.open>div>p{padding-bottom:22px}.qa.open i{transform:rotate(45deg);background:var(--rose);color:#fff}
+/* visit */
+#visit{padding:0 0 120px}
+.vs{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.fr{position:relative;border-radius:32px;overflow:hidden;min-height:560px}.fr img{position:absolute;inset:0;width:100%;height:116%;object-fit:cover}
+.fr .vc{position:absolute;left:22px;right:22px;bottom:22px;background:var(--cream);border-radius:24px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vc h3{font:800 30px RH;letter-spacing:-.03em;color:var(--plum)}.vc p,.vc dl{font-size:16px}.vc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px}.vc dt{font-weight:600}
+.opn{display:inline-flex;align-items:center;gap:8px;background:#e4f2e9;color:#2f6e4b;font:12px SM;padding:6px 12px;border-radius:99px;margin-bottom:10px}.opn i{width:8px;height:8px;border-radius:50%;background:#3f8f63;animation:pl 1.4s infinite}
+.mapw{background:#f1e4de;border-radius:32px;overflow:hidden}#map{width:100%;height:100%;display:block}
+footer{background:var(--deep);color:#d9c3c6;padding:80px 0 36px;overflow:hidden}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:16px}.fg h5{font:12px SM;color:#f0b49a;letter-spacing:.1em;margin-bottom:12px}.fg a{display:block;text-decoration:none;margin:4px 0}
+#huge{font:800 clamp(90px,15vw,250px)/.9 RH;letter-spacing:-.05em;color:var(--blush);white-space:nowrap;margin-top:56px}#huge span{font-weight:300;font-style:italic;color:var(--rose)}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:14px;opacity:.8}
+.rv{opacity:0}
+@media (max-width:900px){
+ .wrap{padding:0 20px}body{font-size:17px}
+ #nav{gap:10px;left:10px;right:10px}#nav a.n,#nav .fre{display:none}#nav .lg{font-size:19px}#nav .lg img{width:32px}
+ .hl{left:20px;right:20px;top:auto;bottom:11vh}.hl h1{font-size:60px}.hl .sub{font-size:16px;margin-top:12px}.hl .ctas .btn{padding:12px 16px;font-size:15px}.hl .eb{display:none}
+ .snip{top:auto;bottom:auto;right:20px;top:86px}.snip b{font-size:40px}.shade{display:none}
+ .pg,.bk,.sg,.fq,.vs{grid-template-columns:minmax(0,1fr);gap:36px}
+ .pl{padding:6px 20px}.pr h4{font-size:19px}.pr .p{font-size:24px;min-width:70px}.lvl button{padding:10px 13px;font-size:15px}
+ #menu,#book,#shade,#team,#reviews{padding:90px 0}.card{position:relative;top:0}
+ .tix{grid-template-columns:repeat(3,minmax(0,1fr))}.days span{font-size:11px}.days span b{font-size:17px}
+ .tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tm{min-height:270px;padding:18px}.tm .mono{width:62px;height:62px;font-size:24px}.tm h4{font-size:22px}
+ .pn{height:62vh}.pn h3{font-size:34px}.rc{width:290px}.qa button{font-size:20px}#film .ring{width:110px;height:110px}
+ .fr{min-height:660px}.fr .vc{grid-template-columns:minmax(0,1fr)}.mapw{height:380px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sw button{width:50px;height:50px}
+}
+</style></head><body>
+<nav id="nav"><a class="lg" href="#"><img src="src/img/logo.svg" alt="">Velvet &amp; Shears</a><a class="n" href="#menu">Prices</a><a class="n" href="#shade">Try a shade</a><a class="n" href="#team">Stylists</a><a class="n" href="#visit">Find us</a><span class="fre"><i></i>2 chairs free today</span><a class="btn" href="#book">Book online</a></nav>
+
+<section id="hero"><div class="stick"><canvas id="cv"></canvas>
+ <div class="hl"><span class="eb m" style="color:#f0b49a">Montpellier Quarter · Harrogate</span><h1><span>Cut.</span><span>Colour.</span><span>Confidence.</span></h1>
+ <p class="sub">Precision cuts, lived-in colour and balayage from six stylists who'd rather listen than talk you into something. See your shade, pick your stylist, book in a minute.</p>
+ <div class="ctas"><a class="btn" href="#book">Book a chair</a><a class="btn out" href="#shade">Try a shade</a></div></div>
+ <div class="snip"><span class="m">Snips this morning</span><b id="sn">0</b></div>
+ <div class="shade" id="shd"><i id="shi"></i><span class="m" id="shn">Natural brunette</span></div>
+</div></section>
+
+<div class="tick"><div id="tk"></div></div>
+
+<section id="menu"><div class="wrap pg">
+ <div class="rv"><span class="eb m">The price list</span><h2 class="h">Honest prices, <em>whoever's chair.</em></h2><p style="font-size:21px;color:#5a4a4e;margin-top:20px">Every price is on the page. Pick a stylist level and watch it change, no surprises at the till.</p>
+ <div class="lvl" id="lvl"><span class="pill" id="pill"></span><button class="on">Stylist</button><button>Senior</button><button>Director</button></div>
+ <p class="lv-note" id="lvn"></p></div>
+ <div class="pl rv" id="pl"></div>
+</div></section>
+
+<section id="book"><div class="wrap"><div class="rv"><span class="eb m" style="color:#f0b49a">Book online · 24/7</span><h2 class="h">Your slot. <em>Your stylist.</em> Done.</h2></div>
+ <div class="bk"><div class="rv">
+  <div class="stp" id="s1"><div class="hd"><b>1 · What are we doing?</b><span class="m">Service</span></div><div class="chips" id="svc"></div></div>
+  <div class="stp" id="s2"><div class="hd"><b>2 · Who with?</b><span class="m">Stylist</span></div><div class="chips" id="sty"></div></div>
+  <div class="stp" id="s3"><div class="hd"><b>3 · When?</b><span class="m">December</span></div><div class="days" id="days"></div><div class="tix" id="tix" style="margin-top:10px"></div></div>
+ </div>
+ <div class="card rv"><span class="stamp" id="stamp">Booked ✓</span><span class="m" style="color:var(--rose)">Your appointment</span><h3 id="cs">Choose a service</h3>
+  <dl><dt>Stylist</dt><dd id="cst">–</dd><dt>When</dt><dd id="cw">–</dd><dt>Takes</dt><dd id="cd">–</dd><dt>Total</dt><dd id="ct">–</dd></dl>
+  <div class="dep"><div style="display:flex;justify-content:space-between"><b>£20 deposit</b><span class="m" id="dps">to secure</span></div><div class="bar"><i id="dpb"></i></div></div>
+  <a class="btn dk" href="#book" style="width:100%;justify-content:center">Pay deposit &amp; book</a>
+  <img src="media/hero.jpg" alt="Inside the salon: blush velvet chairs and round mirrors" style="margin-top:18px"></div>
+ </div></div></section>
+
+<section id="shade"><div class="wrap sg">
+ <div class="lock rv"><img src="media/flat.jpg" alt=""><svg id="lk" viewBox="0 0 500 520"></svg><div class="nm"><span class="m" style="color:var(--mute)">Your shade</span><b id="snm">Copper glow</b></div></div>
+ <div class="rv"><span class="eb m">Try before you book</span><h2 class="h">See the colour <em>before the chair.</em></h2><p style="font-size:21px;color:#5a4a4e;margin-top:20px">Tap a shade and watch it on a real lock. Book it straight from here, and your colourist gets the swatch with your booking.</p>
+ <div class="sw" id="sw"></div>
+ <div class="meta"><div><b id="sh-t">2h 30</b><span class="m">in the chair</span></div><div><b id="sh-p">£145</b><span class="m">from</span></div><div><b id="sh-u">10 wks</b><span class="m">between visits</span></div></div>
+ <a class="btn" href="#book" style="margin-top:28px">Book this shade</a></div>
+</div></section>
+
+<section id="chair"><div class="stk"><div id="strip">
+ <div class="pn intro"><span class="eb m" style="color:#f0b49a">An hour in the chair</span><h2 class="h">Slow down. <em>We've got you.</em></h2><p style="color:#e6cfd0;margin-top:16px">Scroll on: this is every appointment, start to finish.</p></div>
+ <div class="pn"><img src="media/colour.jpg" alt="Hair colour being mixed in a bowl"><div class="tx"><span class="n">01 · Consult</span><h3>Talk first</h3><p>Ten minutes, a coffee, and a proper look at your hair in daylight before anything gets mixed.</p></div></div>
+ <div class="pn"><img src="media/basin.jpg" alt="A row of salon basins"><div class="tx"><span class="n">02 · Wash</span><h3>The good basin</h3><p>Reclining massage basins and a scalp treatment you'll pretend you didn't fall asleep in.</p></div></div>
+ <div class="pn"><img src="media/shears.jpg" alt="Hairdressing scissors and comb"><div class="tx"><span class="n">03 · Cut</span><h3>Dry, then wet</h3><p>We cut to how your hair actually falls, then refine it, so it looks right on day five too.</p></div></div>
+ <div class="pn"><img src="media/brush.jpg" alt="A round brush and hairdryer"><div class="tx"><span class="n">04 · Finish</span><h3>Leave glowing</h3><p>A blow-dry lesson with every cut, and your aftercare written into your booking.</p></div></div>
+</div></div></section>
+
+<section id="team"><div class="wrap"><div class="rv"><span class="eb m">Six chairs, six stylists</span><h2 class="h">Pick your <em>person.</em></h2></div>
+ <div class="tg" id="tg"></div></div></section>
+
+<section id="film"><video src="media/salon.mp4" muted loop autoplay playsinline></video>
+ <svg class="ring" viewBox="0 0 170 170"><circle cx="85" cy="85" r="78" fill="none" stroke="#f4dcd655" stroke-width="2"/><g id="rt"><text font-family="SM" font-size="13" fill="#f4dcd6" letter-spacing="3"><textPath href="#rp">MONTPELLIER QUARTER · HARROGATE · SINCE 2011 ·</textPath></text></g><path id="rp" d="M85 85 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" fill="none"/></svg>
+ <div class="tx wrap"><span class="eb m" style="color:#f0b49a">14 Montpellier Parade</span><h2 class="h" id="fh"><span>Come</span> <span>in</span> <span>tired,</span> <span><em style="color:#f2a7b0">leave</em></span> <span><em style="color:#f2a7b0">glowing.</em></span></h2></div></section>
+
+<section id="reviews"><div class="wrap rv"><span class="eb m">4.9 from 860 reviews</span><h2 class="h">Words from <em>the chair.</em></h2></div><div class="mq" id="mq1" style="margin-top:40px"></div><div class="mq" id="mq2"></div></section>
+
+<section id="faq"><div class="wrap fq"><div class="rv"><span class="eb m">Good to know</span><h2 class="h">Before you <em>book.</em></h2></div><div class="rv" id="faqs"></div></div></section>
+
+<section id="visit"><div class="wrap"><div class="vs">
+ <div class="fr rv"><img src="media/front.jpg" alt="The salon's stone shopfront with a striped awning" class="px"><div class="vc"><div><span class="opn"><i></i>Open today · till 19:00</span><h3>14 Montpellier Parade</h3><p>Harrogate HG1 2TJ<br>Opposite the Stray, two minutes from the Pump Room.</p></div><dl><dt>Tue–Wed</dt><dd>09:00–17:30</dd><dt>Thu–Fri</dt><dd>09:00–19:00</dd><dt>Saturday</dt><dd>08:30–16:00</dd><dt>Sun–Mon</dt><dd>Closed</dd></dl></div></div>
+ <div class="mapw rv"><svg id="map" viewBox="0 0 520 600" preserveAspectRatio="xMidYMid slice"></svg></div></div></div></section>
+
+<footer><div class="wrap"><div class="fg"><div><a style="display:flex;align-items:center;gap:10px;font:800 26px RH;letter-spacing:-.03em;color:var(--blush);text-decoration:none"><img src="src/img/logo.svg" alt="" width="40">Velvet &amp; Shears</a><p style="margin-top:14px;max-width:320px">Cuts, colour and balayage in Harrogate's Montpellier Quarter since 2011.</p></div>
+ <div><h5>Salon</h5><a href="#menu">Prices</a><a href="#book">Book online</a><a href="#shade">Try a shade</a></div><div><h5>Us</h5><a href="#team">Stylists</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div><div><h5>Find us</h5><a href="#visit">14 Montpellier Parade, HG1 2TJ</a><a href="tel:01423560417">01423 560 417</a></div></div>
+ <div id="huge">Velvet <span>&amp; Shears</span></div><div class="fb"><span>© 2026 Velvet &amp; Shears</span><span>Site by LOLCorp PVT LTD</span></div></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),4),ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t,back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const hx=c=>{if(Array.isArray(c))return c;const a=parseInt(c.slice(1),16);return[a>>16,a>>8&255,a&255]},mixA=(c1,c2,t)=>{const a=hx(c1),b=hx(c2);return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]},mix=(c1,c2,t)=>{const m=mixA(c1,c2,t);return `rgb(${m[0]|0},${m[1]|0},${m[2]|0})`};
+// ---------- hero canvas: long hair, scissors snip a bob, colour sweeps through ----------
+const cv=$('#cv'),x=cv.getContext('2d');let W,H,D=Math.min(devicePixelRatio||1,2);
+function rs(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const N=64,ST=Array.from({length:N},(_,i)=>{const u=i/(N-1);return{u,a:Math.PI*(1.06-u*1.12),ph:(i*2.399)%6.28,w:1.6+((i*7)%5)*.5,sh:((i*31)%17)/17,fx:((i*53)%41-20)/20,fr:((i*29)%13-6)/3}});
+function hero(now,hp){const t=now/1000,mob=W<900;
+ // backdrop: plum room with a soft spotlight
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2c1822');bg.addColorStop(1,'#1a0e14');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const cx=mob?W*.5:W*.64,cy=mob?H*.27:H*.34,R=mob?Math.min(W*.2,92):Math.min(H*.16,138);
+ const sp=x.createRadialGradient(cx,cy+R,10,cx,cy+R,Math.max(W,H)*.6);sp.addColorStop(0,'rgba(244,190,180,.22)');sp.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sp;x.fillRect(0,0,W,H);
+ // the mirror ring draws itself around her at the end
+ const mk=ease(cl((hp-.72)/.16));if(mk>0){x.save();x.strokeStyle='#e9c3a8';x.lineWidth=mob?6:9;x.lineCap='round';x.beginPath();x.arc(cx,cy+R*.95,R*2.45,-Math.PI/2,-Math.PI/2+mk*Math.PI*2);x.stroke();x.globalAlpha=.25*mk;x.fillStyle='#f4dcd6';x.beginPath();x.arc(cx,cy+R*.95,R*2.45,0,7);x.fill();x.restore()}
+ // floor line and fallen hair
+ const floor=mob?H*.62:H*.9;
+ // cape + shoulders
+ x.fillStyle='#c96f7b';x.beginPath();x.moveTo(cx-R*2.3,floor+40);x.quadraticCurveTo(cx-R*2.1,cy+R*1.75,cx-R*.5,cy+R*1.45);x.lineTo(cx+R*.5,cy+R*1.45);x.quadraticCurveTo(cx+R*2.1,cy+R*1.75,cx+R*2.3,floor+40);x.closePath();x.fill();
+ x.fillStyle='#b25e6a';x.beginPath();x.ellipse(cx,cy+R*1.5,R*.55,R*.16,0,0,7);x.fill();
+ // neck
+ x.fillStyle='#e7b49c';x.fillRect(cx-R*.32,cy+R*.6,R*.64,R*.9);
+ // cut timing: scissors travel across the cut line
+ const cutY=cy+R*1.08,longY=cy+R*3.1,sk=cl((hp-.1)/.34),scX=lerp(cx-R*2.6,cx+R*2.6,ease(sk));
+ const colK=i=>cl((hp-.46-(1-ST[i].u)*.12)/.1);
+ const base='#3f2a22',tone=c=>mix(base,'#b8602f',c);
+ // hair cap
+ const capC=colK(N>>1);x.fillStyle=tone(capC);x.beginPath();x.ellipse(cx,cy,R*1.06,R*1.1,0,0,7);x.fill();
+ // strands
+ x.lineCap='round';
+ ST.forEach((s,i)=>{const rx=cx+Math.cos(s.a)*R*1.02,ry=cy-Math.sin(s.a)*R*1.05*.55;const side=Math.cos(s.a);
+  const sw=Math.sin(t*1.3+s.ph)*R*.05;const ox=cx+side*R*(1.15+.1*s.sh);
+  const cutAt=cx-R*2.6+((ox-(cx-R*2.6))/(R*5.2))*R*5.2,cutK=ease(sk)*R*5.2+(cx-R*2.6)>ox;
+  const endY=cutK?cutY+Math.abs(side)*R*.08:longY+s.sh*R*.3;
+  const c=colK(i);const shine=hp>.7?.25*Math.max(0,Math.sin(t*2+i*.3)):0;
+  x.strokeStyle=mix(mixA(base,'#b8602f',c),'#f3d0b0',shine+s.sh*.12);
+  x.lineWidth=s.w*(mob?1.1:1.5);x.beginPath();x.moveTo(rx,ry);x.bezierCurveTo(ox+sw*.3,ry+R*.3,ox+sw,lerp(ry,endY,.6),ox+sw*1.4-side*R*.06,endY);x.stroke();
+  // the falling offcut for this strand
+  if(cutK){const ct=(ox-(cx-R*2.6))/(R*5.2),ch=.1+.34*ct,k=cl((hp-ch)/.14);if(k<1||hp<.6){const py=lerp(cutY,floor-6+s.fx*8,k*k),px=ox+sw+s.fx*R*.5*k,rot=s.fr*k*1.4;x.save();x.translate(px,py);x.rotate(rot);x.strokeStyle=mix(base,'#5a3c2e',.2);x.lineWidth=s.w*(mob?1:1.3);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(R*.08,R*.9,0,(longY-cutY)*.9);x.globalAlpha=k<1?1:cl(1-(hp-ch-.14)/.1);x.stroke();x.restore();x.globalAlpha=1}}
+ });
+ // pile of offcuts on the floor
+ const pile=cl((hp-.16)/.32);if(pile>0&&hp<.7){x.save();x.globalAlpha=Math.min(1,pile*2)*cl((.7-hp)/.05);x.strokeStyle='#4a3128';x.lineWidth=2;for(let i=0;i<Math.round(36*pile);i++){const px=cx-R*2+((i*67)%40)/40*R*4,py=floor+((i*13)%7)*2;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+14,py-6,px+30+(i%5)*4,py+2);x.stroke()}x.restore()}
+ // scissors
+ if(hp>.06&&hp<.5){const fade=cl((hp-.06)/.04)*cl((.5-hp)/.04),op=.42*Math.abs(Math.sin(t*12)),sc=R/120;x.save();x.globalAlpha=fade;x.translate(scX,cutY);x.scale(sc,sc);x.rotate(-.08);
+  [1,-1].forEach(d=>{x.save();x.rotate(d*op);x.fillStyle='#d9dde0';x.beginPath();x.moveTo(0,-4*d);x.lineTo(150,-2*d);x.lineTo(0,10*d);x.closePath();x.fill();x.strokeStyle='#c0703f';x.lineWidth=9;x.beginPath();x.ellipse(-62,d*22,30,18,d*.3,0,7);x.stroke();x.beginPath();x.moveTo(-34,d*14);x.lineTo(0,0);x.stroke();x.restore()});
+  x.fillStyle='#c0703f';x.beginPath();x.arc(0,0,6,0,7);x.fill();x.restore();
+  // snip sparks
+  if(Math.sin(t*12)>.9){x.fillStyle='#fff';for(let k=0;k<5;k++){x.globalAlpha=.7;x.fillRect(scX+R*1.2+k*6,cutY-12+((k*7)%5)*5,3,3)}x.globalAlpha=1}}
+ // colour brush sweeps through
+ if(hp>.42&&hp<.72){const k=ease(cl((hp-.44)/.24)),bx=lerp(cx+R*1.9,cx-R*1.9,k),by=cy-R*.6+Math.sin(k*Math.PI*3)*R*.35,f=cl((hp-.42)/.03)*cl((.72-hp)/.03);x.save();x.globalAlpha=f;x.translate(bx,by);x.rotate(-.5+Math.sin(t*3)*.1);x.fillStyle='#24141d';x.fillRect(-R*.08,-R*1.2,R*.16,R*.9);x.fillStyle='#c0703f';x.beginPath();x.moveTo(-R*.2,-R*.3);x.lineTo(R*.2,-R*.3);x.lineTo(R*.14,R*.05);x.lineTo(-R*.14,R*.05);x.closePath();x.fill();x.restore();
+  for(let k2=0;k2<6;k2++){x.fillStyle=`rgba(192,112,63,${.5*f})`;x.beginPath();x.arc(bx+Math.sin(t*5+k2)*R*.3,by+R*.1+k2*R*.08,R*.03,0,7);x.fill()}}
+ // gloss sparkles at the end
+ if(hp>.78){const g=cl((hp-.78)/.1);for(let i=0;i<14;i++){const a=i*2.4+t*.6,rr=R*(1.2+((i*7)%5)*.25),px=cx+Math.cos(a)*rr,py=cy+R*.8+Math.sin(a)*rr*.9,s2=(2+Math.sin(t*4+i)*2)*g;x.fillStyle='#fff1e2';x.beginPath();x.moveTo(px,py-s2*3);x.lineTo(px+s2,py);x.lineTo(px,py+s2*3);x.lineTo(px-s2,py);x.closePath();x.fill()}}
+ // vignette + mobile text fade
+ const vg=x.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(18,8,13,.65)');x.fillStyle=vg;x.fillRect(0,0,W,H);
+ if(mob){const g2=x.createLinearGradient(0,H*.55,0,H);g2.addColorStop(0,'rgba(36,20,29,0)');g2.addColorStop(.35,'rgba(36,20,29,.94)');g2.addColorStop(1,'rgba(36,20,29,1)');x.fillStyle=g2;x.fillRect(0,H*.55,W,H*.45)}
+ // UI
+ const S=$$('.hl h1 span'),beats=[.3,.62,.9];S.forEach((sp,i)=>{const k=eo((hp-beats[i])/.05);sp.style.opacity=k;sp.style.transform=`translateX(${(1-back(k))*-40}px)`});
+ const sk2=cl((hp-.93)/.05);$('.hl .sub').style.opacity=sk2;$('.hl .ctas').style.opacity=sk2;
+ $('#sn').textContent=Math.round(ease(sk)*N*3+212);$('.snip').style.opacity=hp<.55?1:cl(1-(hp-.55)/.05);
+ const ck=cl((hp-.46)/.22);$('#shd').style.opacity=hp>.44&&hp<.9?1:0;$('#shi').style.background=mix(base,'#b8602f',ck);$('#shn').textContent=ck<.5?'Natural brunette':'Copper glow'}
+// ---------- ticker ----------
+const TK=['Cuts','Colour','Balayage','Blow-dries','Bridal','Gloss','Curly cuts','Harrogate since 2011'];$('#tk').innerHTML=Array(4).fill(TK.map(s=>`<span>${s}</span><i>✂</i>`).join('')).join('');
+// ---------- price list ----------
+const PL=[['Cut & finish','Consult, wash, cut, blow-dry',[48,58,72],'#c96f7b'],['Restyle','A big change, extra time',[62,74,92],'#c96f7b'],['Blow-dry','Smooth, bouncy or undone',[30,34,40],'#e7b49c'],['Root colour','Single process, up to 6 wks',[62,70,82],'#c0703f'],['Full head highlights','Foils, toner included',[118,132,156],'#c0703f'],['Balayage','Hand-painted, glossed',[145,165,195],'#c0703f'],['Gloss & toner','Shine and tone refresh',[38,42,48],'#e7b49c'],['Bridal trial','Up-do or soft waves',[65,75,95],'#3b2230']];
+const LVN=['Trained here, cutting for 2+ years. Brilliant for regular cuts and blow-dries.','Five years plus. Restyles, curls and colour corrections.','Our founders. Big transformations and bridal parties.'];
+$('#pl').innerHTML=PL.map(([n,d],i)=>`<div class="pr"><div><h4><span class="dot" style="background:${PL[i][3]}"></span>${n}</h4><small>${d}</small></div><span class="p"><sup>from</sup>£<span class="v">0</span></span></div>`).join('');
+let lv=0,lvShow=PL.map(()=>0),userL=false,menT=null;const pill=$('#pill');
+function setL(i){lv=i;$$('#lvl button').forEach((b,j)=>b.classList.toggle('on',j===i));const b=$$('#lvl button')[i];pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';$('#lvn').textContent=LVN[i]}
+$$('#lvl button').forEach((b,i)=>b.onclick=()=>{userL=true;setL(i)});setL(0);
+// ---------- booking ----------
+const SV=[['Cut & finish','1h',58],['Balayage','2h 30',165],['Blow-dry','45m',34],['Root colour','1h 30',70]],SY=['Amara','Jess','Priya','Tom','Any'],DY=[['Tue',22],['Wed',23],['Thu',24],['Fri',25],['Sat',26],['Sun',27],['Tue',29]],TX=['09:00','09:30','10:30','11:00','12:30','14:00','15:30','17:00'];
+$('#svc').innerHTML=SV.map(s=>`<span>${s[0]}</span>`).join('');$('#sty').innerHTML=SY.map(s=>`<span>${s}</span>`).join('');
+$('#days').innerHTML=DY.map(([d,n],i)=>`<span class="${i===3||i===5?'x':''}">${d}<b>${n}</b></span>`).join('');$('#tix').innerHTML=TX.map((s,i)=>`<span class="${[0,3,5].includes(i)?'x':''}">${s}</span>`).join('');
+const bk={s:-1,y:-1,d:-1,t:-1};let userB=false,bkT=null,paidT=null;
+function rb(){$$('#svc span').forEach((e,i)=>e.classList.toggle('on',i===bk.s));$$('#sty span').forEach((e,i)=>e.classList.toggle('on',i===bk.y));$$('#days span').forEach((e,i)=>e.classList.toggle('on',i===bk.d));$$('#tix span').forEach((e,i)=>e.classList.toggle('on',i===bk.t));
+ $('#cs').textContent=bk.s<0?'Choose a service':SV[bk.s][0];$('#cst').textContent=bk.y<0?'–':SY[bk.y];$('#cw').textContent=bk.d<0?'–':`${DY[bk.d][0]} ${DY[bk.d][1]} Dec${bk.t<0?'':' · '+TX[bk.t]}`;$('#cd').textContent=bk.s<0?'–':SV[bk.s][1];$('#ct').textContent=bk.s<0?'–':'£'+SV[bk.s][2];
+ $('#s1').classList.toggle('on',bk.s<0);$('#s2').classList.toggle('on',bk.s>=0&&bk.y<0);$('#s3').classList.toggle('on',bk.y>=0&&bk.t<0)}
+[['#svc','s'],['#sty','y'],['#days','d'],['#tix','t']].forEach(([s,k])=>$$(s+' span').forEach((e,i)=>e.onclick=()=>{if(e.classList.contains('x'))return;userB=true;bk[k]=i;rb();if(bk.t>=0&&!paidT)paidT=performance.now()}));rb();
+// ---------- shade try-on ----------
+const SH=[['Copper glow','#b8602f','#e08a4c','2h 30',145,'10 wks'],['Honey blonde','#c8954a','#ecc77e','3h',165,'12 wks'],['Rose gold','#c07a74','#eab0a2','2h 45',155,'8 wks'],['Espresso','#3a2219','#6b4030','1h 30',70,'6 wks'],['Icy ash','#9c968d','#d9d5cc','3h 30',195,'8 wks']];
+$('#sw').innerHTML=SH.map((s,i)=>`<button aria-label="${s[0]}" style="background:radial-gradient(circle at 35% 30%,${s[2]},${s[1]})" class="${i===0?'on':''}"></button>`).join('');
+// draw a lock of hair as many strands
+const LK=Array.from({length:46},(_,i)=>{const u=i/45;return{x0:210+u*80,x1:120+u*260+Math.sin(i*1.7)*12,cp:((i*37)%23-11)*3,w:2+((i*13)%4)}});
+$('#lk').innerHTML=`<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop id="lg1" offset="0" stop-color="#3f2a22"/><stop id="lg2" offset="1" stop-color="#b8602f"/></linearGradient></defs><rect x="196" y="40" width="108" height="34" rx="12" fill="#3b2230"/><g id="strs" fill="none" stroke="url(#lg)" stroke-linecap="round">${LK.map((s,i)=>`<path stroke-width="${s.w}" d="M${s.x0} 70 C${s.x0+s.cp} 220 ${s.x1-s.cp} 340 ${s.x1} 470"/>`).join('')}</g><g id="gls" stroke="#fff" stroke-linecap="round" fill="none" opacity=".5">${LK.filter((_,i)=>i%5===0).map(s=>`<path stroke-width="1.4" d="M${s.x0+4} 120 C${s.x0+s.cp} 200 ${s.x1-s.cp} 280 ${s.x1+2} 330"/>`).join('')}</g>`;
+let shI=0,shCur=hx('#b8602f'),userS=false,shT=null,shLast=0;
+function setS(i){shI=i;$$('#sw button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#snm').textContent=SH[i][0];$('#sh-t').textContent=SH[i][3];$('#sh-p').textContent='£'+SH[i][4];$('#sh-u').textContent=SH[i][5]}
+$$('#sw button').forEach((b,i)=>b.onclick=()=>{userS=true;setS(i)});
+// ---------- team ----------
+const TM=[['Amara','Director · Colour','Balayage, colour corrections','#c0703f','Sat 10:30'],['Jess','Senior · Cut','Short cuts, curls, restyles','#c96f7b','Thu 14:00'],['Priya','Senior · Bridal','Up-dos, wedding parties','#3b2230','Fri 09:30'],['Tom','Stylist','Fades, texture, men\'s cuts','#8f6a5c','Today 15:30']];
+$('#tg').innerHTML=TM.map(([n,l,d,c,nx])=>`<div class="tm rv"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="1"/><circle cx="50" cy="50" r="28" fill="none" stroke="${c}" stroke-width="1"/></svg><span class="mono" style="background:${c}">${n[0]}</span><h4>${n}</h4><span class="lv m">${l}</span><small>${d}</small><span class="nx"><i></i>Next free · ${nx}</span></div>`).join('');
+// ---------- reviews / faq / map ----------
+const RW=[['Saw the copper on the website, booked it, and it came out exactly like the swatch.','Hannah, Harrogate'],['Booked at midnight with a baby on my lap. Deposit paid, done.','Laura, Knaresborough'],['Amara fixed a box-dye disaster I\'d been hiding for a year.','Sophie, Ripon'],['Every price on the site. No till surprises, finally.','Kate, Leeds'],['The basin massage alone is worth the trip.','Megan, York'],['Priya did our whole bridal party. Seven up-dos, zero stress.','Ellie, Harrogate']];
+const rc=r=>`<div class="rc"><span class="s">★★★★★</span><p>"${r[0]}"</p><span class="m">${r[1]}</span></div>`;$('#mq1').innerHTML=[...RW,...RW].map(rc).join('');$('#mq2').innerHTML=[...RW.slice(3),...RW,...RW.slice(0,3)].map(rc).join('');$('#mq2').style.marginTop='16px';
+const FQ=[['Why is there a deposit?','A £20 deposit holds your chair and comes off your bill. Move or cancel up to 48 hours before and it\'s refunded.'],['Do I need a patch test?','Yes, for any colour if you\'re new to us or it\'s been six months. Book a free one online, 48 hours before.'],['Is the shade try-on accurate?','It\'s a guide. Your colourist checks it against your hair at the consult and tweaks it with you.'],['Can I book for a wedding party?','Yes. Pick Bridal and Priya will call you to plan the morning, trial and timings.'],['Do you cut curly hair?','Jess is a trained curly cutter. Choose "Curly cut" and come with your hair dry and unstyled.']];
+$('#faqs').innerHTML=FQ.map(([q,a])=>`<div class="qa"><button>${q}<i>+</i></button><div><p>${a}</p></div></div>`).join('');$$('.qa button').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));$$('.qa')[0].classList.add('open');
+$('#map').innerHTML=`<rect width="520" height="600" fill="#f1e4de"/><path d="M300 0 H520 V600 H380 C360 420 330 260 300 0Z" fill="#cfe2c8"/><text x="420" y="300" font-family="SM" font-size="13" fill="#5c7a56" letter-spacing="2" transform="rotate(80 420 300)">THE STRAY</text>
+<g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M0 180 C120 170 220 200 300 190"/><path d="M60 0 C80 140 110 300 90 600"/><path d="M200 0 C210 120 230 260 250 600"/><path d="M0 420 C120 400 220 430 340 410"/></g>
+<g fill="#e3d0c8"><rect x="110" y="60" width="70" height="90" rx="8"/><rect x="110" y="220" width="110" height="150" rx="8"/><rect x="0" y="230" width="60" height="120" rx="8"/><rect x="110" y="450" width="100" height="100" rx="8"/></g>
+<circle cx="150" cy="105" r="22" fill="#d7c1b8"/><g font-family="SM" font-size="12" fill="#7b6a6e" letter-spacing="1.5"><text x="105" y="165">PUMP ROOM</text><text x="10" y="200">MONTPELLIER PDE</text><text x="20" y="440">PARLIAMENT ST</text></g>
+<g id="pin" transform="translate(212 186)"><circle id="pr" r="18" fill="none" stroke="#c96f7b" stroke-width="3"/><path d="M0 0 C-16 -18 -20 -30 -20 -40 A20 20 0 0 1 20 -40 C20 -30 16 -18 0 0Z" fill="#3b2230"/><circle cy="-40" r="8" fill="#c96f7b"/></g>`;
+// ---------- loop ----------
+const RV=$$('.rv');RV.forEach(e=>e._t=null);const heroEl=$('#hero'),nav=$('#nav');let t0=null;
+const inview=(el,f=.75)=>{const r=el.getBoundingClientRect();return r.top<innerHeight*f&&r.bottom>0};
+function loop(now){if(t0===null)t0=now;const t=(now-t0)/1000,vh=innerHeight,sy=scrollY;
+ nav.classList.toggle('s',sy>heroEl.offsetHeight-vh-60);
+ hero(now,cl(sy/(heroEl.offsetHeight-vh)));
+ RV.forEach(e=>{const r=e.getBoundingClientRect();if(e._t===null&&r.top<vh*.9&&r.bottom>0)e._t=now;const k=e._t===null?0:eo((now-e._t)/900);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*50}px)`});
+ $('#tk').style.transform=`translateX(${-(t*70)%($('#tk').scrollWidth/4)}px)`;
+ // price list: auto-cycles levels, prices roll
+ if(menT===null&&inview($('#pl'),.8))menT=now;
+ if(menT!==null&&!userL){const a=(now-menT)/1000,want=a<2.2?0:a<4.4?1:a<6.6?2:Math.floor((a-6.6)/2.6+0)%3;if(want!==lv)setL(want)}
+ {const b=$$('#lvl button')[lv];pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+ $$('#pl .v').forEach((v,i)=>{const tg=menT===null?0:PL[i][2][lv];lvShow[i]+=(tg-lvShow[i])*.12;v.textContent=Math.round(lvShow[i])});
+ // booking demo
+ if(bkT===null&&inview($('.card'),.75))bkT=now;
+ if(bkT!==null&&!userB){const a=(now-bkT)/1000,st=[[.7,'s',1],[1.6,'y',0],[2.5,'d',4],[3.3,'t',2]];let ch=false;st.forEach(([tt,k,v])=>{const want=a>tt?v:-1;if(bk[k]!==want){bk[k]=want;ch=true}});if(ch)rb();if(a>3.6&&!paidT)paidT=now}
+ const pk2=paidT?cl((now-paidT)/1100):0;$('#dpb').style.width=(ease(pk2)*100)+'%';$('#dps').textContent=pk2>=1?'paid ✓':'to secure';$('#stamp').style.transform=`rotate(8deg) scale(${pk2>=1?back((now-paidT-1100)/500):0})`;
+ // shade try-on: auto-cycle, smooth recolour
+ if(shT===null&&inview($('.lock'),.8)){shT=now;shLast=now}
+ if(shT!==null&&!userS&&now-shLast>2400){shLast=now;setS((shI+1)%SH.length)}
+ const sc=SH[shI];shCur=mixA(shCur,sc[1],.08);$('#lg2').setAttribute('stop-color',mix(shCur,shCur,0));$('#lg1').setAttribute('stop-color',mix('#3f2a22',shCur,.35));
+ $$('#strs path').forEach((p,i)=>{p.setAttribute('transform',`rotate(${Math.sin(t*1.2+i*.2)*1.2} 250 70)`)});$('#gls').setAttribute('opacity',(.35+.25*Math.sin(t*2)).toFixed(2));
+ // horizontal strip
+ const st=$('#chair').getBoundingClientRect(),sp=cl(-st.top/(st.height-vh)),strip=$('#strip');strip.style.transform=`translateX(${-sp*(strip.scrollWidth-innerWidth)}px)`;$$('.pn img').forEach((im,i)=>im.style.transform=`translateX(${(-sp*12+i*3-6)}%)`);
+ // film words + rotating ring
+ const fh=$('#film').getBoundingClientRect(),fp=cl((vh-fh.top)/(vh*.8));$$('#fh>span').forEach((s,i)=>{const k=eo(fp*2-i*.15);s.style.opacity=k;s.style.transform=`translateY(${(1-k)*60}px)`});$('#rt').setAttribute('transform',`rotate(${t*14} 85 85)`);
+ $('#mq1').style.transform=`translateX(${-(t*40)%(386*6)}px)`;$('#mq2').style.transform=`translateX(${-386*6+(t*32)%(386*6)}px)`;
+ $$('img.px').forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;im.style.transform=`translateY(${((r.top+r.height/2-vh/2)/vh*-8-6).toFixed(2)}%)`});
+ const pk=(t%1.6)/1.6,pr=document.getElementById('pr');pr.setAttribute('r',18+pk*36);pr.setAttribute('opacity',1-pk);
+ const fr=$('#huge').getBoundingClientRect();$('#huge').style.transform=`translateX(${Math.max(0,fr.top-vh*.4)*.25}px)`;
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
